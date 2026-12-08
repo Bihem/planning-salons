@@ -129,6 +129,65 @@ dialog::backdrop{background:rgba(0,0,0,.28);backdrop-filter:blur(4px)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
 .acts .btn{height:48px;justify-content:center}
 @media(max-width:720px){.nav b{min-width:0;font-size:15px}.pl .who{width:140px}.person .av{display:none}.mday{min-height:84px}.mchip{font-size:10px}}
+/* --- finitions premium --- */
+body{background:var(--bg)}
+h1{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em}
+.wrap{padding-top:34px}
+.card,.sheet,.req{box-shadow:0 0 0 .5px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.03),0 12px 32px rgba(0,0,0,.04)}
+.sh{border:0;border-left:3px solid;border-radius:8px;padding:8px 9px 8px 8px;transition:transform .12s ease}
+.cellbtn:hover .sh{transform:translateY(-1px)}
+.sh.draft{background:#fff!important;outline:1.5px dashed;outline-offset:-1.5px}
+.tag.late{background:var(--orange-bg);color:var(--orange)}
+.btn,.round,.bell,.seg button,.preset,.cand{transition:background .15s ease,box-shadow .15s ease,border-color .15s ease}
+.btn:active,.round:active,.preset:active,.cand:active{transform:scale(.98)}
+.ic-btn svg{flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;background:var(--gray);font-weight:500;font-size:14px;cursor:pointer}
+.chip input:checked+span{background:var(--blue);color:#fff}
+.chip input:focus-visible+span{outline:3px solid rgba(0,113,227,.45);outline-offset:2px}
+.sheet-grab{display:none}
+.tabbar{display:none}
+.daystrip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px 14px;scrollbar-width:none}
+.daystrip::-webkit-scrollbar{display:none}
+.dayb{flex:1 0 46px;border:0;background:#fff;border-radius:16px;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.04)}
+.dayb span{font-size:11.5px;color:var(--sub);font-weight:500}.dayb b{font-size:18px;font-weight:600}
+.dayb i{width:5px;height:5px;border-radius:9px;background:transparent}.dayb i.on{background:var(--orange)}
+.dayb.sel{background:var(--blue)}.dayb.sel span,.dayb.sel b{color:#fff}
+.dayb.today:not(.sel) b{color:var(--blue)}
+.mcard{background:#fff;border-radius:20px;padding:6px 16px;margin-bottom:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.04),0 2px 6px rgba(0,0,0,.03),0 12px 32px rgba(0,0,0,.04)}
+.mcard-h{display:flex;align-items:center;gap:8px;padding:12px 0 8px;font-weight:600}
+.mcard-h small{margin-left:auto;font-weight:500;color:var(--sub);font-size:13px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:12px 0;border-top:1px solid var(--soft);text-align:left}
+.mrow .grow b{display:block;font-weight:600;font-size:15px}.mrow .grow small{color:var(--sub);font-size:12.5px}
+.mrow .val{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.mrow .sh{width:auto;font-size:13.5px}
+.mrow .add{color:var(--blue);font-weight:500;font-size:14px}
+.mrow .off{color:var(--dim);font-size:14px}
+@media(max-width:760px){
+  .top .seg[aria-label=Menu]{display:none}
+  .top-in{padding:10px 16px;flex-wrap:nowrap}
+  .brand{font-size:16px;white-space:nowrap}
+  .brand svg{width:26px;height:26px}
+  .right{gap:8px}
+  .right .seg button{padding:6px 10px}
+  .wrap{padding:22px 16px calc(96px + env(safe-area-inset-bottom))}
+  .bar{gap:10px}
+  .bar .seg[aria-label=Salon]{width:100%;overflow-x:auto}
+  .bar .seg[aria-label=Salon] button{flex:1;justify-content:center;padding:7px 10px}
+  .nav b{min-width:0;font-size:16px}
+  .hide-m{display:none!important}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(250,250,252,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.08);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--dim);padding:4px 0;position:relative}
+  .tabbar button[aria-current=true]{color:var(--blue)}
+  .tabbar .badge{top:-2px;right:calc(50% - 22px);border-color:#fafafc}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:92vh}
+  .modal{border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:92vh}
+  .sheet-grab{display:block;width:38px;height:5px;border-radius:9px;background:#d1d1d6;margin:0 auto 12px}
+  .presets{grid-template-columns:1fr 1fr}
+  .req{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -160,11 +219,18 @@ const HOL = { '2026-12-25': 'Noël', '2027-01-01': 'Jour de l’an', '2027-03-29
 const PRESETS = [['Journée', '09:00', '17:30', 60], ['Fermeture', '10:30', '19:00', 60], ['Matin', '09:00', '13:00', 0], ['Après-midi', '14:00', '19:00', 0]];
 const PAL = [['#dbeafe', '#93c5fd', '#1e40af'], ['#ede9fe', '#c4b5fd', '#5b21b6'], ['#dcfce7', '#86efac', '#166534'], ['#ffedd5', '#fdba74', '#9a3412'], ['#fce7f3', '#f9a8d4', '#9d174d'], ['#fef9c3', '#fde047', '#854d0e'], ['#ccfbf1', '#5eead4', '#115e59'], ['#fee2e2', '#fca5a5', '#991b1b'], ['#e0e7ff', '#a5b4fc', '#3730a3']];
 const LTYPES = { cp: 'Congés payés', rtt: 'RTT', ss: 'Sans solde', autre: 'Autre' };
-const ATYPES = { maladie: 'Maladie', retard: 'Retard', imprevu: 'Imprévu' };
+const ATYPES = { maladie: 'Maladie', imprevu: 'Imprévu', autre: 'Autre motif' };
+const LATE = [5, 10, 15, 20, 30, 45, 60];
+const fmtMin = (m) => (m >= 60 ? (m / 60) + ' h' : m + ' min');
+const addMin = (t, m) => { const x = mins(t) + Number(m); return pad(Math.floor(x / 60) % 24) + ':' + pad(x % 60); };
 const ICON = {
   bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
   cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
   swap: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>',
+  clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  tPlan: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg>',
+  tLeave: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  tTeam: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>',
   ok: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
   warn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 21h20zM12 10v5M12 18v.5"/></svg>',
 };
@@ -188,19 +254,21 @@ function seed() {
     { id: uid(), pid: 'p4', start: d(10), end: d(10), type: 'rtt', status: 'wait', note: '' },
   ];
   const absences = [{ id: uid(), pid: 'p1', date: d(4), type: 'maladie', note: '' }];
+  const lates = [{ id: uid(), pid: 'p6', date: d(2), minutes: 15, note: 'RER en retard' }, { id: uid(), pid: 'p0', date: d(1), minutes: 10, note: '' }];
   const notifs = [
     { id: uid(), to: 'boss', text: 'Inès Moreau demande un congé du ' + dShort(d(21)) + ' au ' + dShort(d(26)) + '.', at: now - 3600e3, read: false, kind: 'cal' },
     { id: uid(), to: 'boss', text: 'Karim Benali est absent vendredi (maladie). Son horaire est à remplacer.', at: now - 1800e3, read: false, kind: 'warn' },
     { id: uid(), to: 'p0', text: 'Nouveau planning disponible pour la semaine du ' + dShort(W), at: now - 7200e3, read: false, kind: 'cal' },
     { id: uid(), to: 'p5', text: 'Votre demande de congés est validée.', at: now - 9000e3, read: false, kind: 'ok' },
   ];
-  return { salons, people, shifts, leaves, absences, notifs };
+  notifs.push({ id: uid(), to: 'boss', text: 'Nadia Haddad sera en retard de 15 min mercredi (RER en retard).', at: now - 600e3, read: false, kind: 'clock' });
+  return { salons, people, shifts, leaves, absences, lates, notifs };
 }
-function load() { try { D = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { D = null; } if (!D || !D.salons) { D = seed(); save(); } ['absences', 'notifs'].forEach((k) => { D[k] = D[k] || []; }); }
+function load() { try { D = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { D = null; } if (!D || !D.salons) { D = seed(); save(); } ['absences', 'notifs', 'lates'].forEach((k) => { D[k] = D[k] || []; }); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
 load();
 
-const ui = { tab: 'planning', mode: 'boss', view: 'week', week: monday(today()), month: today().slice(0, 8) + '01', salon: 'a', me: 'p0' };
+const ui = { day: today(), tab: 'planning', mode: 'boss', view: 'week', week: monday(today()), month: today().slice(0, 8) + '01', salon: 'a', me: 'p0' };
 try { const s = JSON.parse(localStorage.getItem(KEY + '-ui') || '{}'); ['tab', 'mode', 'view', 'salon', 'me'].forEach((k) => { if (s[k]) ui[k] = s[k]; }); } catch (e) {}
 const saveUi = () => { try { localStorage.setItem(KEY + '-ui', JSON.stringify({ tab: ui.tab, mode: ui.mode, view: ui.view, salon: ui.salon, me: ui.me })); } catch (e) {} };
 
@@ -212,6 +280,8 @@ const pal = (pid) => PAL[(P(pid) || { c: 0 }).c % PAL.length];
 const avatar = (p, size) => '<span class="av" style="background:' + PAL[p.c % PAL.length][0] + ';color:' + PAL[p.c % PAL.length][2] + (size ? ';width:' + size + 'px;height:' + size + 'px' : '') + '">' + esc(ini(p)) + '</span>';
 const leaveOn = (pid, date) => D.leaves.find((l) => l.pid === pid && l.status === 'ok' && l.start <= date && l.end >= date);
 const absentOn = (pid, date) => D.absences.find((a) => a.pid === pid && a.date === date);
+const lateOn = (pid, date) => D.lates.find((a) => a.pid === pid && a.date === date);
+const isMobile = () => window.matchMedia('(max-width:760px)').matches;
 const shiftsOf = (pid, date) => D.shifts.filter((s) => s.pid === pid && s.date === date);
 const isOpen = (date) => wd(date) !== 6 && !HOL[date];
 const weekHours = (pid, W) => D.shifts.filter((o) => o.pid === pid && monday(o.date) === W).reduce((a, o) => a + hours(o), 0);
@@ -232,18 +302,23 @@ const myKey = () => (ui.mode === 'boss' ? 'boss' : ui.me);
 const myNotifs = () => D.notifs.filter((n) => n.to === myKey());
 
 /* ---------- En-tête ---------- */
-const logo = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0071e3"/><rect x="6" y="8" width="7" height="5" rx="2" fill="#fff"/><rect x="15" y="8" width="7" height="5" rx="2" fill="#fff" opacity=".6"/><rect x="6" y="15" width="7" height="5" rx="2" fill="#fff" opacity=".6"/><rect x="15" y="15" width="7" height="5" rx="2" fill="#fff"/></svg>';
+const logo = '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="8" r="6" fill="#4FD69C"/><circle cx="8" cy="20" r="6" fill="#7DB4FF" fill-opacity=".9"/><circle cx="22" cy="20" r="6" fill="#C79BFF" fill-opacity=".9"/></svg>';
 function render() {
   if (!SAL(ui.salon) && ui.salon !== 'all') ui.salon = D.salons[0] ? D.salons[0].id : 'all';
   if (!P(ui.me)) ui.me = D.people[0] ? D.people[0].id : null;
   const v = ui.mode === 'staff' ? staffView : ({ planning, conges, equipe }[ui.tab] || planning);
-  $app.innerHTML = topBar() + '<main class="wrap">' + v() + '</main>';
+  $app.innerHTML = topBar() + '<main class="wrap">' + v() + '</main>' + tabBar();
 }
 function topBar() {
   const waiting = D.leaves.filter((l) => l.status === 'wait').length;
   const unread = myNotifs().filter((n) => !n.read).length;
   const tabs = ui.mode === 'boss' ? '<nav class="seg" aria-label="Menu">' + [['planning', 'Planning'], ['conges', 'Congés et absences' + (waiting ? ' · ' + waiting : '')], ['equipe', 'Équipe']].map(([k, l]) => '<button data-a="tab" data-v="' + k + '" aria-current="' + (ui.tab === k) + '">' + l + '</button>').join('') + '</nav>' : '';
   return '<div class="top"><div class="top-in"><div class="brand">' + logo + 'Planning salons</div>' + tabs + '<div class="right"><button class="bell" data-a="notifs" aria-label="Notifications, ' + unread + ' non lues">' + ICON.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</button><div class="seg sm" role="group" aria-label="Espace"><button data-a="mode" data-v="boss" aria-pressed="' + (ui.mode === 'boss') + '">Gérant</button><button data-a="mode" data-v="staff" aria-pressed="' + (ui.mode === 'staff') + '">Salarié</button></div></div></div></div>';
+}
+function tabBar() {
+  if (ui.mode !== 'boss') return '';
+  const waiting = D.leaves.filter((l) => l.status === 'wait').length;
+  return '<nav class="tabbar" aria-label="Menu">' + [['planning', 'Planning', ICON.tPlan, 0], ['conges', 'Congés', ICON.tLeave, waiting], ['equipe', 'Équipe', ICON.tTeam, 0]].map(([k, l, ic, n]) => '<button data-a="tab" data-v="' + k + '" aria-current="' + (ui.tab === k) + '">' + ic + l + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('') + '</nav>';
 }
 function salonSeg() { return '<div class="seg" role="group" aria-label="Salon">' + D.salons.map((s) => '<button data-a="salon" data-v="' + s.id + '" aria-pressed="' + (ui.salon === s.id) + '"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + '</button>').join('') + '<button data-a="salon" data-v="all" aria-pressed="' + (ui.salon === 'all') + '">Tous</button></div>'; }
 
@@ -258,11 +333,11 @@ function planning() {
   const r = range();
   const draft = D.shifts.filter((s) => s.date >= r[0] && s.date <= r[1] && !s.pub && shown.some((x) => x.id === s.sid)).length;
   let html = '<div class="bar"><h1>Planning</h1><span class="grow"></span>' + salonSeg() + '</div>'
-    + '<div class="bar"><div class="nav"><button class="round" data-a="prev" aria-label="Précédent">‹</button><b>' + esc(lbl) + '</b><button class="round" data-a="next" aria-label="Suivant">›</button></div><button class="btn sm" data-a="now">Aujourd’hui</button>'
+    + '<div class="bar"><div class="nav"><button class="round" data-a="prev" aria-label="Précédent">‹</button><b>' + esc(lbl) + '</b><button class="round" data-a="next" aria-label="Suivant">›</button></div><button class="btn sm hide-m" data-a="now">Aujourd’hui</button>'
     + '<div class="seg sm" role="group" aria-label="Affichage"><button data-a="view" data-v="week" aria-pressed="' + isWeek + '">Semaine</button><button data-a="view" data-v="month" aria-pressed="' + !isWeek + '">Mois</button></div>'
-    + '<span class="grow"></span>' + (isWeek ? '<button class="btn" data-a="copy">Copier la semaine dernière</button>' : '') + '<button class="btn blue" data-a="publish">Publier' + (draft ? ' (' + draft + ')' : '') + '</button></div>';
+    + '<span class="grow"></span>' + (isWeek ? '<button class="btn" data-a="copy">' + (isMobile() ? 'Copier sem. passée' : 'Copier la semaine dernière') + '</button>' : '') + '<button class="btn blue" data-a="publish">Publier' + (draft ? ' (' + draft + ')' : '') + '</button></div>';
   if (draft) html += '<div class="notice">' + ICON.warn + draft + ' horaire' + (draft > 1 ? 's' : '') + ' pas encore envoyé' + (draft > 1 ? 's' : '') + ' aux salariés. Cliquez sur « Publier » quand c’est prêt.</div>';
-  return html + (isWeek ? weekGrid(shown) : monthGrid(shown));
+  return html + (isWeek ? (isMobile() ? dayList(shown) : weekGrid(shown)) : monthGrid(shown));
 }
 function weekGrid(shown) {
   const W = ui.week, days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i)), t = today();
@@ -274,7 +349,7 @@ function weekGrid(shown) {
     return (shown.length > 1 ? '<tr class="grp"><th colspan="8"><span class="dot" style="background:' + s.color + ';margin-right:8px"></span>' + esc(s.name) + '</th></tr>' : '') + rows + tot;
   }).join('');
   return '<div class="sheet"><div class="scroll"><table class="pl">' + head + '<tbody>' + body + '</tbody></table></div></div>'
-    + '<p class="legend"><span><i style="background:#dbeafe"></i>Publié</span><span><i style="background:#fff;border:1.5px dashed #93c5fd"></i>Pas encore publié</span><span><i style="background:#e8f7ee"></i>Congé</span><span><i style="background:var(--red-bg)"></i>Absent</span><span><i style="box-shadow:0 0 0 2px var(--orange)"></i>À vérifier</span></p>';
+    + '<p class="legend"><span><i style="background:#dbeafe;border-left:3px solid #93c5fd"></i>Publié</span><span><i style="background:var(--orange-bg)"></i>Retard</span><span><i style="background:#fff;border:1.5px dashed #93c5fd"></i>Pas encore publié</span><span><i style="background:#e8f7ee"></i>Congé</span><span><i style="background:var(--red-bg)"></i>Absent</span><span><i style="box-shadow:0 0 0 2px var(--orange)"></i>À vérifier</span></p>';
 }
 function cell(p, s, d) {
   const lv = leaveOn(p.id, d), ab = absentOn(p.id, d);
@@ -284,9 +359,31 @@ function cell(p, s, d) {
   let inner = here.map((x) => { const pb = problems(x), c = pal(x.pid); return '<span class="sh' + (x.pub ? '' : ' draft') + (pb.length ? ' warn' : '') + '" style="background:' + c[0] + ';border-color:' + c[1] + ';color:' + c[2] + '">' + x.start + ' - ' + x.end + '<span>' + fmtH(hours(x)) + '</span></span>' + (pb.length ? '<span class="why">' + esc(pb[0]) + '</span>' : ''); }).join('');
   inner += away.map((x) => '<span class="tag">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · ' + x.start + '</span>').join('');
   if (lv) inner += '<span class="tag lv">' + (lv.type === 'cp' ? 'Congé' : esc(LTYPES[lv.type])) + '</span>';
-  if (ab) inner += '<span class="tag ab">Absent · ' + esc(ATYPES[ab.type]) + '</span>';
+  if (ab) inner += '<span class="tag ab">Absent · ' + esc(ATYPES[ab.type] || 'Absent') + '</span>';
+  const lt = lateOn(p.id, d); if (lt) inner += '<span class="tag late">Retard ' + fmtMin(lt.minutes) + '</span>';
   if (!here.length && !lv && !ab) inner += '<span class="plus" aria-hidden="true">+</span>';
   return '<td><button class="cellbtn" data-a="cell" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '" aria-label="' + esc(name(p.id) + ', ' + dLong(d) + (here.length ? ', ' + here.map((x) => x.start + ' à ' + x.end).join(', ') : ', ajouter un horaire')) + '">' + inner + '</button></td>';
+}
+function dayList(shown) {
+  const W = ui.week, days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i)), t = today();
+  if (monday(ui.day) !== W) ui.day = days.includes(t) ? t : W;
+  const d = ui.day;
+  const strip = '<div class="daystrip" role="group" aria-label="Jour">' + days.map((x) => { const warn = isOpen(x) && D.shifts.some((s) => s.date === x && shown.some((y) => y.id === s.sid)) && shown.some((s) => present(s.id, x) < s.min); return '<button class="dayb' + (x === d ? ' sel' : '') + (x === t ? ' today' : '') + '" data-a="day" data-d="' + x + '" aria-pressed="' + (x === d) + '"><span>' + DAYS[wd(x)] + '</span><b>' + parse(x).getDate() + '</b><i class="' + (warn ? 'on' : '') + '"></i></button>'; }).join('') + '</div>';
+  const cards = shown.map((s) => {
+    const n = present(s.id, d), h = D.shifts.filter((x) => x.sid === s.id && x.date === d).reduce((a, x) => a + hours(x), 0);
+    const rows = D.people.filter((p) => p.salon === s.id).map((p) => {
+      const here = shiftsOf(p.id, d).filter((x) => x.sid === s.id), lv = leaveOn(p.id, d), ab = absentOn(p.id, d), lt = lateOn(p.id, d);
+      let val = here.map((x) => { const c = pal(x.pid), pb = problems(x); return '<span class="sh' + (x.pub ? '' : ' draft') + (pb.length ? ' warn' : '') + '" style="background:' + c[0] + ';border-color:' + c[1] + ';color:' + c[2] + '">' + x.start + ' - ' + x.end + '</span>'; }).join('');
+      if (lv) val += '<span class="tag lv">Congé</span>';
+      if (ab) val += '<span class="tag ab">Absent</span>';
+      if (lt) val += '<span class="tag late">Retard ' + fmtMin(lt.minutes) + '</span>';
+      if (!val) val = isOpen(d) ? '<span class="add">+ Ajouter</span>' : '<span class="off">Fermé</span>';
+      const tot = weekHours(p.id, W);
+      return '<button class="mrow" data-a="cell" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '">' + avatar(p, 38) + '<span class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b><small' + (tot > p.hours ? ' style="color:var(--orange)"' : '') + '>' + fmtH(tot) + ' / ' + p.hours + 'h cette semaine</small></span><span class="val">' + val + '</span></button>';
+    }).join('');
+    return '<div class="mcard"><div class="mcard-h"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + '<small>' + (isOpen(d) ? fmtH(h) + ' · <span style="' + (n < s.min ? 'color:var(--orange)' : '') + '">' + n + '/' + s.min + ' présents</span>' : 'Fermé') + '</small></div>' + rows + (isOpen(d) && n < s.min ? '<button class="mrow" data-a="replaceday" data-s="' + s.id + '" data-d="' + d + '" style="color:var(--orange);font-weight:600">' + ICON.warn + 'Il manque ' + (s.min - n) + ' personne' + (s.min - n > 1 ? 's' : '') + ' · Trouver quelqu’un</button>' : '') + '</div>';
+  }).join('');
+  return strip + '<h2 style="margin:4px 2px 12px">' + esc(dLong(d)) + (HOL[d] ? ' · ' + esc(HOL[d]) : '') + '</h2>' + cards;
 }
 function monthGrid(shown) {
   const m0 = parse(ui.month), start = monday(ui.month), t = today();
@@ -310,9 +407,11 @@ function conges() {
   const done = D.leaves.filter((l) => l.status !== 'wait' && P(l.pid)).sort((a, b) => b.start.localeCompare(a.start));
   const abs = D.absences.filter((a) => P(a.pid)).sort((a, b) => b.date.localeCompare(a.date));
   const ndays = (l) => { let n = 0; for (let d = l.start; d <= l.end; d = addDays(d, 1)) if (isOpen(d)) n++; return n; };
-  return '<div class="bar"><h1>Congés et absences</h1><span class="grow"></span><button class="btn" data-a="newabs">Déclarer une absence</button><button class="btn blue" data-a="newleave">Ajouter un congé</button></div>'
+  const lates = D.lates.filter((a) => P(a.pid)).sort((a, b) => b.date.localeCompare(a.date));
+  return '<div class="bar"><h1>Congés et absences</h1><span class="grow"></span><button class="btn" data-a="newlate">' + ICON.clock + 'Retard</button><button class="btn" data-a="newabs">Absence</button><button class="btn blue" data-a="newleave">Ajouter un congé</button></div>'
     + '<h2>Demandes à valider</h2><div class="grid g2" style="margin-bottom:28px">' + (wait.length ? wait.map((l) => { const p = P(l.pid), s = SAL(p.salon); const others = D.leaves.filter((o) => o.id !== l.id && o.status !== 'no' && P(o.pid) && P(o.pid).salon === p.salon && o.start <= l.end && o.end >= l.start).map((o) => P(o.pid).first); const n = ndays(l); return '<div class="req"><div class="row">' + avatar(p) + '<span class="st">' + esc(s ? s.name : '') + ' · ' + esc(LTYPES[l.type]) + '</span></div><h3>' + esc(name(l.pid)) + '</h3><p>Du ' + esc(dLong(l.start)) + ' au ' + esc(dLong(l.end)) + ' · ' + n + ' jour' + (n > 1 ? 's' : '') + '</p>' + (others.length ? '<p style="color:var(--orange)">Aussi absent' + (others.length > 1 ? 's' : '') + ' : ' + esc(others.join(', ')) + '</p>' : '<p>Personne d’autre du salon absent ces jours-là.</p>') + (l.note ? '<p>« ' + esc(l.note) + ' »</p>' : '') + '<div class="row" style="margin-top:14px"><button class="btn blue" data-a="approve" data-id="' + l.id + '">Accepter</button><button class="btn" data-a="refuse" data-id="' + l.id + '">Refuser</button></div></div>'; }).join('') : '<div class="card empty">Aucune demande en attente.</div>') + '</div>'
     + '<div class="grid g2"><div class="card"><h2>Absences déclarées</h2>' + (abs.length ? abs.map((a) => { const sh = shiftsOf(a.pid, a.date); return '<div class="li">' + avatar(P(a.pid)) + '<div class="grow"><b>' + esc(name(a.pid)) + '</b><div class="small muted">' + esc(dLong(a.date)) + ' · ' + esc(ATYPES[a.type]) + '</div></div>' + (sh.length ? '<button class="btn ghost sm" data-a="replace" data-id="' + sh[0].id + '">Remplacer</button>' : '<span class="st ok">Remplacé</span>') + '<button class="btn sm" data-a="delabs" data-id="' + a.id + '" aria-label="Supprimer l’absence">×</button></div>'; }).join('') : '<p class="empty">Aucune absence.</p>') + '</div>'
+    + '<div class="card"><h2>Retards signalés</h2>' + (lates.length ? lates.map((a) => { const sh = shiftsOf(a.pid, a.date)[0]; return '<div class="li">' + avatar(P(a.pid)) + '<div class="grow"><b>' + esc(name(a.pid)) + '</b><div class="small muted">' + esc(dLong(a.date)) + ' · ' + fmtMin(a.minutes) + (sh ? ' · arrivée vers ' + addMin(sh.start, a.minutes) : '') + (a.note ? ' · « ' + esc(a.note) + ' »' : '') + '</div></div><span class="st wait">' + fmtMin(a.minutes) + '</span><button class="btn sm" data-a="dellate" data-id="' + a.id + '" aria-label="Supprimer le retard">×</button></div>'; }).join('') : '<p class="empty">Aucun retard.</p>') + '</div>'
     + '<div class="card"><h2>Historique des congés</h2>' + (done.length ? done.map((l) => '<div class="li">' + avatar(P(l.pid)) + '<div class="grow"><b>' + esc(name(l.pid)) + '</b><div class="small muted">' + esc(dShort(l.start)) + ' → ' + esc(dShort(l.end)) + ' · ' + esc(LTYPES[l.type]) + '</div></div><span class="st ' + (l.status === 'ok' ? 'ok' : 'no') + '">' + (l.status === 'ok' ? 'Accepté' : 'Refusé') + '</span></div>').join('') : '<p class="empty">Rien pour l’instant.</p>') + '</div></div>';
 }
 
@@ -321,7 +420,7 @@ function equipe() {
   const W = monday(today());
   return '<div class="bar"><h1>Équipe</h1><span class="grow"></span><button class="btn blue" data-a="person">Ajouter un employé</button></div><div class="grid g2">'
     + D.salons.map((s) => '<div class="card"><div class="row" style="margin-bottom:4px"><span class="dot" style="background:' + s.color + '"></span><h2 style="margin:0" class="grow">' + esc(s.name) + '</h2><button class="btn ghost sm" data-a="salonedit" data-id="' + s.id + '">Modifier</button></div><p class="small muted" style="margin:0 0 6px">Au moins ' + s.min + ' personnes par jour · heures de cette semaine</p>'
-      + (D.people.filter((p) => p.salon === s.id).map((p) => { const h = weekHours(p.id, W), over = h > p.hours; return '<div class="li">' + avatar(p) + '<div class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b><div class="small' + (over ? '' : ' muted') + '"' + (over ? ' style="color:var(--orange)"' : '') + '>' + fmtH(h) + ' planifiées sur ' + p.hours + 'h de contrat' + (over ? ' · ' + fmtH(h - p.hours) + ' en plus' : '') + '</div></div><button class="btn ghost sm" data-a="person" data-id="' + p.id + '">Modifier</button></div>'; }).join('') || '<p class="empty">Personne pour l’instant.</p>')
+      + (D.people.filter((p) => p.salon === s.id).map((p) => { const h = weekHours(p.id, W), over = h > p.hours; return '<div class="li">' + avatar(p) + '<div class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b><div class="small' + (over ? '' : ' muted') + '"' + (over ? ' style="color:var(--orange)"' : '') + '>' + fmtH(h) + ' planifiées sur ' + p.hours + 'h de contrat' + (over ? ' · ' + fmtH(h - p.hours) + ' en plus' : '') + (() => { const m = today().slice(0, 7), n = D.lates.filter((x) => x.pid === p.id && x.date.slice(0, 7) === m).length; return n ? ' · ' + n + ' retard' + (n > 1 ? 's' : '') + ' ce mois' : ''; })() + '</div></div><button class="btn ghost sm" data-a="person" data-id="' + p.id + '">Modifier</button></div>'; }).join('') || '<p class="empty">Personne pour l’instant.</p>')
       + '</div>').join('') + '</div>'
     + '<div class="card" style="margin-top:16px"><div class="row"><div class="grow"><b>Données</b><div class="small muted">Version de démonstration : les données sont enregistrées dans ce navigateur.</div></div><button class="btn sm danger" data-a="reset">Revenir aux données d’exemple</button></div></div>';
 }
@@ -336,19 +435,19 @@ function staffView() {
   const mine = D.leaves.filter((l) => l.pid === p.id).sort((a, b) => b.start.localeCompare(a.start)).slice(0, 4);
   const tot = D.shifts.filter((x) => x.pid === p.id && monday(x.date) === W && x.pub).reduce((a, x) => a + hours(x), 0);
   return '<div class="phone"><label class="who-sel">Démo : je suis <select data-c="me" aria-label="Choisir le salarié">' + D.people.map((x) => '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.first + ' ' + x.last) + '</option>').join('') + '</select></label>'
-    + '<div class="hello">Bonjour ' + esc(p.first) + '</div>'
+    + '<div class="hello">Bonjour ' + esc(p.first) + '</div>' + (() => { const sh = shiftsOf(p.id, t).filter((x) => x.pub)[0], lt = lateOn(p.id, t); if (!sh || leaveOn(p.id, t) || absentOn(p.id, t)) return ''; return '<div class="card" style="margin-bottom:14px;padding:16px"><div class="row"><div class="grow"><div class="small muted">Aujourd’hui</div><div style="font-size:22px;font-weight:700;letter-spacing:-.02em">' + sh.start + ' - ' + sh.end + '</div><div class="small muted">' + esc(SAL(sh.sid).name) + (lt ? ' · <span style="color:var(--orange);font-weight:600">retard signalé : ' + fmtMin(lt.minutes) + '</span>' : '') + '</div></div><button class="btn' + (lt ? '' : ' blue') + '" data-a="newlate" data-p="' + p.id + '">' + ICON.clock + (lt ? 'Modifier' : 'Je serai en retard') + '</button></div></div>'; })()
     + (notes.length ? '<div class="card" style="margin-bottom:14px;padding:14px"><h2 style="font-size:15px;margin-bottom:8px">Informations</h2>' + notes.map(notifHtml).join('') + '</div>' : '')
     + '<div class="card" style="margin-bottom:14px;padding:14px"><div class="row"><div class="grow"><h2 style="font-size:15px;margin:0">Vos collègues aujourd’hui</h2><div class="small muted">' + esc(SAL(p.salon) ? SAL(p.salon).name : '') + '</div></div><div class="colls">' + (colls.length ? colls.map((x) => avatar(x, 34)).join('') : '<span class="small muted">Personne</span>') + '</div></div></div>'
     + '<div class="bar" style="margin:18px 0 10px"><h2 style="margin:0" class="grow">Horaires de la semaine</h2><span class="muted small">' + fmtH(tot) + '</span></div>'
     + '<div class="bar"><div class="nav"><button class="round" data-a="prev" aria-label="Semaine précédente">‹</button><b style="min-width:0;font-size:15px">' + esc(dShort(W) + ' – ' + dShort(addDays(W, 6))) + '</b><button class="round" data-a="next" aria-label="Semaine suivante">›</button></div></div>'
-    + days.map((d) => { const sh = shiftsOf(p.id, d).filter((x) => x.pub), lv = leaveOn(p.id, d), ab = absentOn(p.id, d); const on = sh.length && !lv && !ab; return '<div class="wshift' + (on ? '' : ' off') + (d === t ? ' today' : '') + '" style="' + (on ? 'background:' + c[0] + ';color:' + c[2] : '') + '"><div class="d"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div><div class="grow">' + (lv ? '<div class="h" style="color:var(--green)">Congé</div>' : ab ? '<div class="h" style="color:var(--red)">Absence signalée</div>' : sh.length ? sh.map((x) => '<div class="h">' + x.start + ' - ' + x.end + '</div><div class="s">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · pause ' + x.pause + ' min</div>').join('') : '<div class="h" style="font-weight:400">' + (isOpen(d) ? 'Repos' : 'Fermé') + '</div>') + '</div>' + (on ? '<b>' + fmtH(sh.reduce((a, x) => a + hours(x), 0)) + '</b>' : '') + '</div>'; }).join('')
-    + '<div class="acts"><button class="btn blue" data-a="newleave" data-p="' + p.id + '">Demander un congé</button><button class="btn" data-a="newabs" data-p="' + p.id + '">Signaler une absence</button></div>'
+    + days.map((d) => { const sh = shiftsOf(p.id, d).filter((x) => x.pub), lv = leaveOn(p.id, d), ab = absentOn(p.id, d); const on = sh.length && !lv && !ab; return '<div class="wshift' + (on ? '' : ' off') + (d === t ? ' today' : '') + '" style="' + (on ? 'background:' + c[0] + ';color:' + c[2] : '') + '"><div class="d"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div><div class="grow">' + (lv ? '<div class="h" style="color:var(--green)">Congé</div>' : ab ? '<div class="h" style="color:var(--red)">Absence signalée</div>' : sh.length ? sh.map((x) => '<div class="h">' + x.start + ' - ' + x.end + '</div><div class="s">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · pause ' + x.pause + ' min' + (lateOn(p.id, d) ? ' · retard ' + fmtMin(lateOn(p.id, d).minutes) : '') + '</div>').join('') : '<div class="h" style="font-weight:400">' + (isOpen(d) ? 'Repos' : 'Fermé') + '</div>') + '</div>' + (on ? '<b>' + fmtH(sh.reduce((a, x) => a + hours(x), 0)) + '</b>' : '') + '</div>'; }).join('')
+    + '<div class="acts"><button class="btn blue" style="grid-column:1/-1" data-a="newleave" data-p="' + p.id + '">Demander un congé</button><button class="btn" data-a="newlate" data-p="' + p.id + '">' + ICON.clock + 'Signaler un retard</button><button class="btn" data-a="newabs" data-p="' + p.id + '">Signaler une absence</button></div>'
     + '<div class="card"><h2 style="font-size:15px">Mes demandes</h2>' + (mine.length ? mine.map((l) => '<div class="li"><div class="grow"><b>' + esc(dShort(l.start)) + ' → ' + esc(dShort(l.end)) + '</b><div class="small muted">' + esc(LTYPES[l.type]) + '</div></div><span class="st ' + ({ ok: 'ok', no: 'no', wait: 'wait' }[l.status]) + '">' + ({ ok: 'Acceptée', no: 'Refusée', wait: 'En attente' }[l.status]) + '</span></div>').join('') : '<p class="empty">Aucune demande.</p>') + '</div></div>';
 }
 function notifHtml(n) { return '<div class="notif' + (n.read ? '' : ' new') + '"><span class="ic" style="color:' + (n.kind === 'warn' ? 'var(--orange)' : n.kind === 'ok' ? 'var(--green)' : 'var(--blue)') + '">' + (ICON[n.kind] || ICON.cal) + '</span><div class="grow"><div class="small">' + esc(n.text) + '</div><div class="small muted" style="font-size:12px">' + esc(new Date(n.at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</div></div></div>'; }
 
 /* ---------- Fenêtres ---------- */
-function openM(html) { dlg.innerHTML = '<div class="modal">' + html + '</div>'; if (!dlg.open) dlg.showModal(); }
+function openM(html) { dlg.innerHTML = '<div class="modal"><div class="sheet-grab" aria-hidden="true"></div>' + html + '</div>'; if (!dlg.open) dlg.showModal(); }
 function closeM() { if (dlg.open) dlg.close(); }
 const mhead = (title, sub) => '<div class="row" style="align-items:flex-start"><div class="grow"><h2 id="dlg-t">' + esc(title) + '</h2>' + (sub ? '<p class="muted small" style="margin:4px 0 0">' + esc(sub) + '</p>' : '') + '</div><button class="round" data-a="close" aria-label="Fermer">×</button></div>';
 function cellModal(pid, sid, date) {
@@ -400,6 +499,14 @@ function absModal(pid) {
     + '<form data-f="abs" style="margin-top:16px">' + (pid ? '<input type="hidden" name="pid" value="' + pid + '">' : '<div class="f"><label for="ap">Employé</label><select id="ap" name="pid">' + D.people.map((p) => '<option value="' + p.id + '">' + esc(p.first + ' ' + p.last) + '</option>').join('') + '</select></div>')
     + '<div class="f2"><div class="f"><label for="ad">Jour</label><input id="ad" name="date" type="date" required value="' + today() + '"></div><div class="f"><label for="at">Motif</label><select id="at" name="type">' + Object.entries(ATYPES).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select></div></div>'
     + '<div class="row"><span class="grow"></span><button class="btn blue" type="submit">Envoyer</button></div></form>');
+}
+function lateModal(pid) {
+  const t = today(), sh = pid ? shiftsOf(pid, t)[0] : null;
+  openM(mhead(pid ? 'Signaler un retard' : 'Enregistrer un retard', sh ? 'Aujourd’hui, début prévu à ' + sh.start + '. Le gérant est prévenu tout de suite.' : 'Le gérant est prévenu tout de suite.')
+    + '<form data-f="late" style="margin-top:16px">' + (pid ? '<input type="hidden" name="pid" value="' + pid + '">' : '<div class="f"><label for="rp">Employé</label><select id="rp" name="pid">' + D.people.map((p) => '<option value="' + p.id + '">' + esc(p.first + ' ' + p.last) + '</option>').join('') + '</select></div>')
+    + '<div class="f" style="margin-bottom:4px"><label>Retard estimé</label></div><div class="chips" role="radiogroup" aria-label="Retard estimé">' + LATE.map((m, i) => '<label class="chip"><input type="radio" name="minutes" value="' + m + '"' + (m === 15 ? ' checked' : '') + '><span>' + fmtMin(m) + '</span></label>').join('') + '</div>'
+    + '<div class="f2"><div class="f"><label for="rd">Jour</label><input id="rd" name="date" type="date" required value="' + t + '"></div><div class="f"><label for="rn">Message (facultatif)</label><input id="rn" name="note" maxlength="140" placeholder="Ex. : transports"></div></div>'
+    + '<div class="row"><span class="grow"></span><button class="btn blue" type="submit">Prévenir le gérant</button></div></form>');
 }
 function personModal(id) {
   const p = id ? P(id) : { first: '', last: '', salon: ui.salon !== 'all' ? ui.salon : D.salons[0].id, hours: 35 };
@@ -464,6 +571,9 @@ const A = {
   },
   newleave(d) { leaveModal(d.p); },
   newabs(d) { absModal(d.p); },
+  newlate(d) { lateModal(d.p); },
+  dellate(d) { D.lates = D.lates.filter((x) => x.id !== d.id); save(); render(); },
+  day(d) { ui.day = d.d; render(); },
   delabs(d) { D.absences = D.absences.filter((x) => x.id !== d.id); save(); render(); },
   approve(d) { const l = D.leaves.find((x) => x.id === d.id); if (!l) return; l.status = 'ok'; const before = D.shifts.length; D.shifts = D.shifts.filter((s) => !(s.pid === l.pid && s.date >= l.start && s.date <= l.end)); notify(l.pid, 'Votre demande de congés du ' + dShort(l.start) + ' au ' + dShort(l.end) + ' est validée.', 'ok'); save(); render(); const r = before - D.shifts.length; toast('Congé accepté' + (r ? ', ' + r + ' horaire' + (r > 1 ? 's' : '') + ' retiré' + (r > 1 ? 's' : '') + ' du planning' : '') + '. Le salarié est prévenu.'); },
   refuse(d) { const l = D.leaves.find((x) => x.id === d.id); if (!l) return; l.status = 'no'; notify(l.pid, 'Votre demande de congés du ' + dShort(l.start) + ' est refusée. Parlez-en avec votre gérant.', 'warn'); save(); render(); toast('Demande refusée. Le salarié est prévenu.'); },
@@ -484,6 +594,13 @@ const F = {
     else { D.shifts = D.shifts.filter((s) => !(s.pid === pid && s.date >= a && s.date <= b)); notify(pid, 'Un congé a été ajouté du ' + dShort(a) + ' au ' + dShort(b) + '.', 'ok'); }
     save(); closeM(); render(); toast(mine ? 'Demande envoyée au gérant.' : 'Congé ajouté.');
   },
+  late(f, fd) {
+    const pid = fd.get('pid'), date = fd.get('date'), minutes = Number(fd.get('minutes')) || 15, note = String(fd.get('note') || '').trim(); if (!date) return;
+    const old = lateOn(pid, date); if (old) Object.assign(old, { minutes, note }); else D.lates.push({ id: uid(), pid, date, minutes, note });
+    const sh = shiftsOf(pid, date)[0];
+    notify('boss', name(pid) + ' sera en retard de ' + fmtMin(minutes) + (date === today() ? ' aujourd’hui' : ' le ' + dLong(date)) + (sh ? ' (arrivée vers ' + addMin(sh.start, minutes) + ')' : '') + (note ? ' : ' + note : '') + '.', 'clock');
+    save(); closeM(); render(); toast(ui.mode === 'staff' ? 'Retard signalé. Le gérant est prévenu.' : 'Retard enregistré.');
+  },
   abs(f, fd) {
     const pid = fd.get('pid'), date = fd.get('date'), type = fd.get('type'); if (!date) return;
     if (absentOn(pid, date)) { toast('Absence déjà déclarée ce jour-là.'); return; }
@@ -503,6 +620,7 @@ document.addEventListener('click', (e) => { const t = e.target.closest('[data-a]
 document.addEventListener('submit', (e) => { const f = e.target.closest('form[data-f]'); if (!f) return; e.preventDefault(); F[f.dataset.f](f, new FormData(f)); });
 document.addEventListener('change', (e) => { if (e.target.dataset.c === 'me') { ui.me = e.target.value; saveUi(); render(); } });
 dlg.addEventListener('click', (e) => { if (e.target === dlg) closeM(); });
+let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
 render();
 </script>
 </body>
