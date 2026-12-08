@@ -1,8 +1,7 @@
-# Planning 3 salons
+# Planning salons
 
-Interface en ligne du logiciel de planning, congés et équipe pour une entreprise de coiffure à 3 salons.
+Logiciel de planning simple pour 3 salons de coiffure : planning de la semaine, congés, équipe, espace salarié.
 
-Site : https://bihem.github.io/planning-salons/
+Site : https://dikengadesign.fr/planning-salons/
 
-Version de démonstration : les données sont enregistrées dans le navigateur de chaque visiteur.
-La version complète (comptes, rôles, base partagée Supabase) est dans le dépôt privé `planning-3-salons`.
+Les données sont enregistrées dans le navigateur de chaque utilisateur (version de démonstration).

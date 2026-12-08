@@ -3,819 +3,365 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Planning 3 salons</title>
-<meta name="claude:search" content="Logiciel de gestion pour une entreprise de coiffure à trois salons : plannings de la semaine, congés, absences, remplacements entre salons et notifications. La direction, les responsables et les collaborateurs ont chacun leur espace. Interface sombre et arrondie, façon SaaS, aussi utilisable sur téléphone.">
+<title>Planning salons</title>
+<meta name="theme-color" content="#0e1111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Direction artistique : SaaS sombre, cartes très arrondies, pilules, bande turquoise, créneaux hachurés, carte de détail en dégradé vert. */
-:root{color-scheme:dark;--bg:#08090a;--shell:#0e1111;--panel:#141818;--card:#191d1e;--pillc:#1f2425;--pillh:#272d2e;--line:rgba(255,255,255,.07);--dash:rgba(255,255,255,.06);--ink:#f2f4f3;--muted:#8b9592;--dim:#5f6866;--teal:#1d4d52;--teal-hi:#3cc6d0;--green:#74e2a4;--warn:#f0b062;--warn-bg:rgba(240,176,98,.1);--brown:#5b3a22;--brown-line:#80552f;--acc:#74e2a4;--acc-ink:#74e2a4;--soft:#1f2425}
+:root{color-scheme:dark;--bg:#08090a;--shell:#0e1111;--panel:#141818;--card:#191d1e;--pill:#1f2425;--pillh:#272d2e;--line:rgba(255,255,255,.07);--dash:rgba(255,255,255,.06);--ink:#f2f4f3;--muted:#8b9592;--dim:#5f6866;--teal:#1d4d52;--teal-hi:#3cc6d0;--green:#74e2a4;--warn:#f0b062;--red:#ff8f80}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-button,input,select,textarea{font:inherit;color:inherit}a{color:inherit;text-decoration:none}
+body{font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
 :focus-visible{outline:2px solid var(--teal-hi);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1320px;margin:0 auto;min-height:100vh;padding:20px clamp(12px,2.4vw,32px) 60px;background:radial-gradient(900px 500px at 0% 0%,rgba(60,198,208,.07),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(116,226,164,.06),transparent 60%),var(--shell)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
+.tabs{display:flex;gap:2px;background:var(--pill);border:1px solid var(--line);border-radius:999px;padding:5px}
+.tabs button{border:0;background:none;padding:10px 20px;border-radius:999px;color:#d4d9d7;font-size:15px}
+.tabs button:hover{background:var(--pillh)}.tabs button[aria-current=true]{background:rgba(255,255,255,.12);color:#fff;font-weight:500}
+.mode{display:flex;gap:2px;background:var(--pill);border:1px solid var(--line);border-radius:999px;padding:4px}
+.mode button{border:0;background:none;padding:8px 14px;border-radius:999px;font-size:13px;color:var(--muted)}
+.mode button[aria-pressed=true]{background:var(--green);color:#06120d;font-weight:600}
+h1{font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.025em;margin:0;line-height:1.1}
+h2{font-size:18px;font-weight:500;margin:0 0 14px}
+.btn{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--pill);font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#e9edeb}
+.btn:hover{background:var(--pillh)}
+.btn.white{background:#fff;color:#0b0d0d;border-color:#fff;font-weight:600}.btn.white:hover{background:#e6ebe9}
+.btn.green{background:var(--green);color:#06120d;border-color:var(--green);font-weight:600}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red)}
+.btn.sm{height:36px;padding:0 14px;font-size:13px}
+.round{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--pill);display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:#e6eae8}
+.round:hover{background:var(--pillh)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}
+.grow{flex:1}
+.week{display:flex;align-items:center;gap:8px}.week b{font-weight:600;min-width:170px;text-align:center}
+.seg{display:flex;gap:2px;background:var(--pill);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:999px;font-size:14px;color:#cfd5d3;display:inline-flex;align-items:center;gap:7px}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.12);color:#fff}
+.dot{width:9px;height:9px;border-radius:999px;display:inline-block;flex:none}
+.notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(240,176,98,.1);color:#ffd9a8;border-radius:16px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.scroll{overflow-x:auto}
+table.pl{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.pl th,.pl td{border-bottom:1px dashed var(--dash);border-left:1px dashed var(--dash);padding:8px;vertical-align:top}
+.pl thead th{font-weight:500;color:#c9d0cd;text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.pl thead th .n{color:var(--muted);margin-left:4px}
+.pl thead th.today{color:var(--teal-hi)}.pl thead th.today .n{color:var(--teal-hi)}
+.pl .hol{font-size:11px;color:var(--warn);margin-top:2px}
+.pl .who{width:210px;position:sticky;left:0;background:var(--panel);z-index:1;border-left:0;text-align:left;font-weight:400}
+.person{display:flex;gap:10px;align-items:center}
+.av{width:34px;height:34px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0b0d0d;flex:none}
+.person b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person small{color:var(--muted);font-size:12px}.person small.over{color:var(--warn)}
+.grp th{background:rgba(255,255,255,.02);text-align:left;font-weight:600;padding:12px 14px!important;border-left:0}
+.cellbtn{display:flex;flex-direction:column;gap:6px;width:100%;min-height:52px;border:0;background:none;padding:0;text-align:left;align-items:stretch;border-radius:14px}
+.cellbtn .plus{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;color:transparent;font-size:22px;border:1px dashed transparent}
+.cellbtn:hover .plus,.cellbtn:focus-visible .plus{color:var(--teal-hi);border-color:rgba(60,198,208,.4);background:rgba(60,198,208,.05)}
+.sh{display:block;width:100%;border-radius:14px;padding:9px 10px;font-weight:600;font-size:13.5px;background:#163f44;border:1px solid #2a6a70;color:#fff;text-align:left;white-space:nowrap}
+.sh small{display:block;font-weight:400;font-size:11.5px;color:#b9d3d0;margin-top:2px}
+.sh.draft{background:transparent;border-style:dashed;border-color:#3d8d93}
+.sh.warn{border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn)}
+.tag{display:block;border-radius:14px;padding:9px 10px;font-size:13px;font-weight:500;background:rgba(116,226,164,.1);color:var(--green);border:1px solid rgba(116,226,164,.25)}
+.tag.away{background:rgba(255,255,255,.03);color:var(--muted);border-color:var(--line)}
+td.closed{background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 6px,transparent 6px 14px);color:var(--dim);font-size:12px}
+.count td,.count th{border-bottom:1px solid var(--line)}
+.cnt{font-size:12.5px;color:var(--muted)}.cnt.low{color:var(--warn);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:13px;margin:14px 4px 0}
+.legend i{display:inline-block;width:22px;height:12px;border-radius:5px;margin-right:6px;vertical-align:-1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.req{border-radius:22px;padding:20px;background:radial-gradient(140% 100% at 100% 0%,rgba(126,214,164,.5),rgba(46,110,82,.25) 45%,transparent 70%),linear-gradient(160deg,#0f1513,#102019);border:1px solid rgba(160,235,195,.18)}
+.req h3{margin:6px 0 8px;font-size:20px;font-weight:500}
+.req p{margin:0 0 4px;color:#c3d6cc;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--dash)}
+.li:last-child{border-bottom:0}
+.pillst{font-size:12px;border-radius:999px;padding:5px 10px;background:var(--pill);border:1px solid var(--line);white-space:nowrap}
+.pillst.ok{color:var(--green)}.pillst.no{color:var(--red)}.pillst.wait{color:var(--warn)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.empty{color:var(--muted);font-size:14px;padding:6px 0}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(480px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px}
+.modal h2{font-size:22px;margin:0}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.preset{border:1px solid var(--line);background:var(--pill);border-radius:18px;padding:14px;text-align:left}
+.preset:hover{border-color:var(--teal-hi)}.preset.on{border-color:var(--green);background:rgba(116,226,164,.08)}
+.preset b{display:block;font-weight:600}.preset span{color:var(--muted);font-size:13px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.f label{font-size:13px;color:var(--muted)}
+.f input,.f select{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--pill);padding:10px 14px;font-size:16px;outline:none}
+.f input:focus,.f select:focus{border-color:var(--teal-hi)}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.sep{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:4px 0 12px}.sep::before,.sep::after{content:'';flex:1;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#0b0d0d;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;z-index:60;max-width:92vw}
+.me{max-width:640px;margin:0 auto}
+.day{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.day.today{border-color:rgba(60,198,208,.5)}
+.day .d{width:52px;text-align:center}.day .d b{display:block;font-size:20px;font-weight:600}.day .d span{font-size:12px;color:var(--muted)}
+.day .h{font-size:17px;font-weight:600}.day .h.off{color:var(--muted);font-weight:400}
+@media(max-width:720px){header{margin-bottom:18px}.tabs button{padding:9px 13px;font-size:14px}.week b{min-width:0}.pl .who{width:150px}.person .av{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<style>
-.wrap{max-width:1480px;margin:0 auto;min-height:100vh;padding:20px clamp(12px,2vw,28px) 40px;background:radial-gradient(900px 500px at 0% 0%,rgba(60,198,208,.07),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(116,226,164,.06),transparent 60%),var(--shell)}
-.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:26px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px}
-.nav{display:flex;flex-wrap:wrap;gap:2px;background:var(--pillc);border:1px solid var(--line);border-radius:999px;padding:5px}
-.nav a{color:#d4d9d7;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap}
-.nav a:hover{background:var(--pillh)}.nav a[aria-current=page]{background:rgba(255,255,255,.1);color:#fff}
-.btn{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--pillc);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;color:#e9edeb}
-.btn:hover{background:var(--pillh)}
-.btn.pri,.btn.white{background:#fff;color:#0b0d0d;border-color:#fff;font-weight:600}.btn.pri:hover,.btn.white:hover{background:#e9eeec}
-.btn.acc{background:var(--green);color:#06120d;border-color:var(--green);font-weight:600}
-.btn.sm{height:36px;padding:0 14px;font-size:13px}.btn.danger{color:#ff9b8f}
-.ic,.circle{width:44px;padding:0;justify-content:center;position:relative}
-.iconbtn{width:46px;height:46px;border-radius:999px;background:var(--pillc);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer;color:#e6eae8}
-.iconbtn:hover{background:var(--pillh)}
-.avatar{width:46px;height:46px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:#0b0d0d;background:linear-gradient(135deg,#9fe6c2,#3cc6d0);border:2px solid rgba(255,255,255,.12);cursor:pointer}
-.dot{width:9px;height:9px;border-radius:999px;display:inline-block;flex:none}
-.badge{position:absolute;top:8px;right:8px;min-width:16px;height:16px;border-radius:999px;background:var(--teal-hi);color:#062023;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
-h1{font-size:clamp(30px,3vw,42px);line-height:1.05;margin:0;font-weight:500;letter-spacing:-.025em}
-h2{font-size:18px;margin:0 0 14px;font-weight:500;letter-spacing:-.01em}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;position:relative}
-.muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}.grow{flex:1}
-.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:500;letter-spacing:-.02em;margin-top:6px}
-.cols2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-.deep{border-radius:26px;padding:22px;color:#fff;background:radial-gradient(140% 100% at 100% 0%,rgba(126,214,164,.62),rgba(46,110,82,.3) 45%,transparent 70%),linear-gradient(160deg,#0f1513,#102019);border:1px solid rgba(160,235,195,.18)}
-.deep .muted{color:#c3d6cc}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:999px;padding:6px 11px;background:var(--pillc);border:1px solid var(--line)}
-.warn{color:var(--warn)}.pill.warn{background:var(--warn-bg)}
-.list{display:flex;flex-direction:column;gap:8px}
-.item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--pillc);border:1px solid var(--line)}
-.item.unread{border-color:rgba(60,198,208,.5)}
-.scroll{overflow-x:auto}
-.tbl{width:100%;border-collapse:collapse;font-size:14px}
-.tbl th{text-align:left;font-size:12px;color:var(--muted);font-weight:500;padding:10px;border-bottom:1px solid var(--line)}
-.tbl td{padding:12px 10px;border-bottom:1px dashed var(--dash);vertical-align:middle}
-.empty{padding:28px;text-align:center;color:var(--muted)}
-.banner{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px}
-.nav.emp a{flex:1;text-align:center}
-@media(max-width:760px){.nav.emp{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;background:rgba(25,29,30,.96);border-radius:26px;flex-wrap:nowrap;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}.nav.emp a{padding:12px 4px;font-size:12.5px}.wrap.empw{padding-bottom:110px}}
-</style>
-<style>
-/* Planning */
-.pagehead{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:22px}
-.pagehead h1{margin-right:28px}
-.month{font-weight:600;font-size:15px;padding:0 6px}
-.searchpill{height:44px;border-radius:999px;background:var(--pillc);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 16px;min-width:220px}
-.searchpill input{background:transparent;border:0;outline:none;width:100%;font-size:14px}
-details.menu{position:relative}details.menu>summary{list-style:none}details.menu>summary::-webkit-details-marker{display:none}
-.menu-panel{position:absolute;right:0;top:52px;z-index:30;min-width:220px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.menu-panel button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;background:none;border:0;cursor:pointer;text-align:left}
-.menu-panel button:hover{background:var(--pillc)}
-.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}}
-.side{display:flex;flex-direction:column;gap:16px}
-.mini-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.mini-head h2{margin:0}
-.mini-nav{display:flex;gap:8px}.mini-nav button{width:38px;height:38px;border-radius:999px;background:var(--pillc);border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;text-align:center;font-size:12.5px}
-.mini .dow{color:var(--muted);font-size:11px;padding-bottom:6px;position:relative}
-.mini .dow.now::after{content:'';position:absolute;left:50%;bottom:-2px;width:4px;height:4px;margin-left:-2px;border-radius:999px;background:var(--teal-hi)}
-.mini button{height:32px;display:flex;align-items:center;justify-content:center;color:#aeb7b4;background:none;border:0;cursor:pointer;font-size:12.5px}
-.mini button.out{color:var(--dim)}.mini button.inweek{background:var(--teal);color:#fff}
-.mini button.first{border-radius:999px 0 0 999px}.mini button.last{border-radius:0 999px 999px 0}
-.mini .today{width:28px;height:28px;border-radius:999px;background:var(--teal-hi);color:#062023;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chipx{height:42px;padding:0 16px;border-radius:999px;background:var(--pillc);border:1px solid var(--line);display:inline-flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;color:#e6eae8}
-.chipx:hover{background:var(--pillh)}
-.progress{display:grid;gap:4px;margin-top:12px}.progress span{height:4px;border-radius:99px;background:rgba(255,255,255,.14)}.progress span.on{background:var(--green)}
-.wk{min-width:760px}
-.wk-head,.wk-allday,.wk-body{display:grid;grid-template-columns:56px repeat(7,minmax(0,1fr))}
-.wk-head{padding-bottom:12px}.wk-head div{text-align:center;color:#c9d0cd}.wk-head b{display:block;font-weight:500}.wk-head .num{color:var(--muted);font-size:12px}.wk-head .is-today b{color:var(--teal-hi)}
-.wk-allday{padding-bottom:8px}.wk-allday>div{display:flex;flex-direction:column;gap:6px;padding:0 6px}
-.tagpill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--pillc);border:1px solid var(--line);font-size:12.5px;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.tagpill.warn{color:var(--warn)}.tagpill.grey{color:#c4ccc9}
-.wk-hours div{height:52px;font-size:12px;color:var(--muted);padding-top:2px}
-.wk-col{position:relative;border-left:1px dashed var(--dash)}
-.wk-col .slot{height:52px;border:0;border-top:1px dashed var(--dash);display:block;width:100%;background:none;cursor:pointer;padding:0}
-.wk-col .slot:hover{background:rgba(255,255,255,.025)}
-.wk-col.closed{background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 6px,transparent 6px 14px)}
-.ev{position:absolute;border-radius:16px;padding:10px;overflow:hidden;display:flex;flex-direction:column;gap:8px;color:#fff;font-size:13px;border:1px solid;cursor:pointer;text-align:left;z-index:2}
-.ev:hover{z-index:3;filter:brightness(1.12)}
-.ev b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev .time{align-self:flex-start;font-size:11.5px;padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.3);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.ev .time.stack{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:5px 6px;border-radius:12px}
-.ev .mini-av{width:24px;height:24px;border-radius:999px;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;color:#0b0d0d;border:2px solid rgba(0,0,0,.35)}
-.ev.draft{background:repeating-linear-gradient(135deg,#1b3a45 0 5px,#12262d 5px 10px)!important;border-color:#2b5a68!important}
-.ev.proposed{background:transparent!important;border-style:dashed!important}
-.ev.conflict{background:var(--brown)!important;border-color:var(--brown-line)!important}
-.ev.narrow{padding:8px 2px;align-items:center}.ev.narrow .time.stack{align-self:center}
-.ev.selected{outline:2px solid #fff;outline-offset:2px}
-.detail{position:absolute;right:18px;top:96px;width:340px;z-index:10;border-radius:26px;padding:22px;color:#fff;background:radial-gradient(140% 90% at 100% 0%,rgba(126,214,164,.75),rgba(46,110,82,.35) 45%,transparent 70%),linear-gradient(160deg,#0f1513 0%,#0f1a16 55%,#18362a 100%);border:1px solid rgba(160,235,195,.18);box-shadow:0 30px 80px rgba(0,0,0,.55)}
-@media(max-width:1100px){.detail{position:static;width:auto;margin-top:16px}}
-.detail .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.detail .tag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12.5px}
-.detail .acts{display:flex;gap:6px}.detail .acts button{width:32px;height:32px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;cursor:pointer;color:#fff}
-.detail .acts button:hover{background:rgba(255,255,255,.12)}
-.detail h3{font-size:24px;line-height:1.2;font-weight:500;margin:0 0 18px}
-.detail .line{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.detail .ico{width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;flex:none}
-.detail .field{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.08);font-size:14px}
-.detail .soft{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px}
-.avs{display:flex}.avs span{width:34px;height:34px;border-radius:999px;margin-left:-8px;border:2px solid #142a20;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0b0d0d}.avs span:first-child{margin-left:0}
-.detail .btn.white{width:100%;height:52px;font-size:15px;margin-top:14px}
-/* Vue équipe */
-.plan{min-width:820px}
-.prow{display:grid;grid-template-columns:200px repeat(7,minmax(0,1fr));gap:6px;margin-bottom:6px}
-.phead{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}
-.who{display:flex;gap:10px;align-items:center;padding:4px 6px}
-.av{width:34px;height:34px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#06120d;flex:none}
-.cell{min-height:56px;border-radius:14px;border:1px dashed var(--dash);background:transparent;padding:6px;display:flex;flex-direction:column;gap:4px;text-align:left}
-button.cell{cursor:pointer}button.cell:hover{border-color:rgba(60,198,208,.5)}
-.chip{border-radius:12px;padding:7px 8px;font-size:12px;line-height:1.3;cursor:pointer;border:1px solid;text-align:left;width:100%;color:#fff}
-.chip b{display:block;font-weight:600;white-space:nowrap}
-.chip.draft{background:repeating-linear-gradient(135deg,#1b3a45 0 5px,#12262d 5px 10px)!important;border-color:#2b5a68!important}
-.chip.prop{border-style:dashed;background:transparent!important}
-.chip.bad{background:var(--brown)!important;border-color:var(--brown-line)!important;color:#fff}
-.tag{font-size:11.5px;color:var(--green);border-radius:999px;padding:6px 10px;background:var(--pillc);border:1px solid var(--line)}
-.closed{font-size:11.5px;color:var(--dim);padding:6px}
-.salonhead{display:flex;gap:8px;align-items:center;padding:12px 6px 6px;font-weight:600;font-size:14px}
-.side2{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
-@media(max-width:1100px){.side2{grid-template-columns:minmax(0,1fr)}}
-/* Fenêtres */
-dialog{border:none;padding:0;background:transparent;color:var(--ink);max-width:min(560px,94vw);width:100%}
-dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
-.modal{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px}
-.modal h2{font-size:22px;margin-bottom:16px}
-.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-.f label{font-size:13px;color:var(--muted)}
-.f input,.f select,.f textarea{min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--pillc);padding:10px 14px;font-size:16px;outline:none}
-.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--teal-hi)}
-.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.check{display:flex;gap:10px;align-items:center;font-size:14px;margin:6px 0}.check input{width:20px;height:20px;accent-color:var(--teal-hi)}
-.alerts li{margin:4px 0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#0b0d0d;padding:12px 18px;border-radius:999px;font-size:14px;z-index:60;max-width:92vw;font-weight:500}
-.login{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.login button{text-align:left;cursor:pointer;color:var(--ink)}
-</style>
-<div id="app"><div class="wrap"><p class="muted">Chargement du logiciel…</p></div></div>
-<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
-<div id="toast" class="toast" hidden></div>
+<div id="app"></div>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
 <script>
-{
-const app = document.getElementById('app'), dlg = document.getElementById('dlg'), toastEl = document.getElementById('toast');
+'use strict';
+/* ---------- Outils ---------- */
+const $app = document.getElementById('app'), dlg = document.getElementById('dlg'), toastEl = document.getElementById('toast');
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const pad = (n) => String(n).padStart(2, '0');
 const ymd = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
-const mondayOf = (s) => { const d = parse(s); const w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return ymd(d); };
-const wd = (s) => (parse(s).getDay() + 6) % 7; // 0 = lundi
+const monday = (s) => { const d = parse(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return ymd(d); };
+const wd = (s) => (parse(s).getDay() + 6) % 7;
 const today = () => ymd(new Date());
 const DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
-const DAYSL = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const DAYSL = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 const MONTHS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
-const fmt = (s) => { const d = parse(s); return DAYS[wd(s)].toLowerCase() + '. ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; };
-const fmtLong = (s) => { const d = parse(s); return DAYSL[wd(s)] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
-const hm = (t) => { const [h, m] = String(t || '0:0').split(':'); return pad(Number(h) || 0) + ':' + pad(Number(m) || 0); };
-const short = (t) => { const [h, m] = String(t).split(':'); return (Number(h) || 0) + ':' + pad(Number(m) || 0); };
-const mins = (t) => { const [h, m] = String(t).split(':').map(Number); return h * 60 + (m || 0); };
-const hrs = (sh) => Math.max(0, (mins(sh.end) - mins(sh.start) - (Number(sh.pause) || 0)) / 60);
+const dShort = (s) => { const d = parse(s); return d.getDate() + ' ' + MONTHS[d.getMonth()]; };
+const dLong = (s) => DAYSL[wd(s)] + ' ' + dShort(s);
+const mins = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + (m || 0); };
+const hh = (t) => { const [h, m] = t.split(':').map(Number); return h + 'h' + (m ? pad(m) : ''); };
+const hours = (s) => Math.max(0, (mins(s.end) - mins(s.start) - (Number(s.pause) || 0)) / 60);
 const fmtH = (h) => (Math.round(h * 10) / 10).toString().replace('.', ',') + ' h';
-const HOL = { '2026-01-01': 'Jour de l’an', '2026-04-06': 'Lundi de Pâques', '2026-05-01': 'Fête du travail', '2026-05-08': 'Victoire 1945', '2026-05-14': 'Ascension', '2026-05-25': 'Lundi de Pentecôte', '2026-07-14': 'Fête nationale', '2026-08-15': 'Assomption', '2026-11-01': 'Toussaint', '2026-11-11': 'Armistice', '2026-12-25': 'Noël', '2027-01-01': 'Jour de l’an', '2027-03-29': 'Lundi de Pâques', '2027-05-01': 'Fête du travail', '2027-05-06': 'Ascension', '2027-05-08': 'Victoire 1945', '2027-05-17': 'Lundi de Pentecôte', '2027-07-14': 'Fête nationale', '2027-08-15': 'Assomption', '2027-11-01': 'Toussaint', '2027-11-11': 'Armistice', '2027-12-25': 'Noël' };
-const LEAVE_TYPES = { cp: 'Congés payés', rtt: 'RTT', recup: 'Récupération d’heures', ss: 'Congé sans solde', exc: 'Absence exceptionnelle' };
-const ABS_TYPES = { maladie: 'Arrêt maladie', retard: 'Retard', autre: 'Absence autorisée', imprevu: 'Absence imprévue' };
-const DEFAULT_SETTINGS = { maxWeekHours: 48, minRestHours: 11, staffSeeOthers: false };
-const COLLS = ['salons', 'people', 'shifts', 'leaves', 'absences', 'notifs', 'log', 'pubs'];
+const HOL = { '2026-12-25': 'Noël', '2027-01-01': 'Jour de l’an', '2027-03-29': 'Lundi de Pâques', '2027-05-01': 'Fête du travail', '2027-05-06': 'Ascension', '2027-05-08': '8 mai', '2027-05-17': 'Pentecôte', '2027-07-14': '14 juillet', '2027-08-15': 'Assomption', '2027-11-01': 'Toussaint', '2027-11-11': '11 novembre', '2027-12-25': 'Noël' };
+const PRESETS = [['Journée', '09:00', '17:30', 60], ['Fermeture', '10:30', '19:00', 60], ['Matin', '09:00', '13:00', 0], ['Après-midi', '14:00', '19:00', 0]];
+const COLORS = ['#9fe6c2', '#7fd3e0', '#f3c98b', '#c9b6ff', '#ffb3a7', '#b9e58a', '#8fc1ff', '#f2a8d2', '#d8d0a0'];
+const LTYPES = { cp: 'Congés payés', rtt: 'RTT', ss: 'Sans solde', autre: 'Autre absence' };
+function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 3000); }
 
-const S = { salons: {}, people: {}, shifts: {}, leaves: {}, absences: {}, notifs: {}, log: {}, pubs: {}, settings: { ...DEFAULT_SETTINGS } };
-const ui = { week: mondayOf(today()), salon: '', view: 'semaine', q: '', month: null, selected: null, status: 'pending', modal: null };
-let db = null, mode = 'loading', loaded = {}, slow = false, writeBlocked = false;
-let session = null;
-try { session = JSON.parse(localStorage.getItem('salons3-session') || 'null'); } catch (e) { session = null; }
-const saveSession = () => { try { localStorage.setItem('salons3-session', JSON.stringify(session)); } catch (e) {} };
+/* ---------- Données (enregistrées dans ce navigateur) ---------- */
+const KEY = 'planning-salons-v2';
+let D;
+function seed() {
+  const W = monday(today()), d = (n) => addDays(W, n);
+  const salons = [{ id: 'a', name: 'Salon A', color: '#74e2a4', min: 2 }, { id: 'b', name: 'Salon B', color: '#7fd3e0', min: 2 }, { id: 'c', name: 'Salon C', color: '#c9b6ff', min: 2 }];
+  const ppl = [['Léa', 'Martin', 'a'], ['Karim', 'Benali', 'a'], ['Sofia', 'Diallo', 'a'], ['Inès', 'Moreau', 'b'], ['Hugo', 'Petit', 'b'], ['Maya', 'Rossi', 'b'], ['Nadia', 'Haddad', 'c'], ['Tom', 'Lefèvre', 'c'], ['Jade', 'Lambert', 'c']];
+  const people = ppl.map(([first, last, salon], i) => ({ id: 'p' + i, first, last, salon, hours: 35, color: COLORS[i % COLORS.length] }));
+  const T = { j: ['09:00', '17:30', 60], f: ['10:30', '19:00', 60], m: ['09:00', '13:00', 0] };
+  const plan = ['jjj-fj', '-jfjj-', 'm-mm--', 'jj-jfj', 'f-jfj-', '--j-fj', 'jjj-fj', '-fjj--', 'f-fjjj'];
+  const shifts = [];
+  plan.forEach((row, i) => [...row].forEach((k, n) => { if (T[k]) shifts.push({ id: uid(), pid: 'p' + i, sid: people[i].salon, date: d(n), start: T[k][0], end: T[k][1], pause: T[k][2], pub: true }); }));
+  const leaves = [
+    { id: uid(), pid: 'p5', start: d(0), end: d(1), type: 'cp', status: 'ok', note: '' },
+    { id: uid(), pid: 'p3', start: d(14), end: d(19), type: 'cp', status: 'wait', note: 'Vacances en famille' },
+    { id: uid(), pid: 'p4', start: d(9), end: d(9), type: 'rtt', status: 'wait', note: '' },
+  ];
+  return { salons, people, shifts, leaves };
+}
+function load() { try { D = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { D = null; } if (!D || !D.salons) { D = seed(); save(); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+load();
 
-function toast(msg) { toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 3200); }
+const ui = { tab: 'planning', mode: 'boss', week: monday(today()), salon: 'a', me: null };
+try { Object.assign(ui, JSON.parse(localStorage.getItem(KEY + '-ui') || '{}'), { week: monday(today()) }); } catch (e) {}
+const saveUi = () => { try { localStorage.setItem(KEY + '-ui', JSON.stringify({ tab: ui.tab, mode: ui.mode, salon: ui.salon, me: ui.me })); } catch (e) {} };
 
-/* ---------- Données : base partagée en ligne, ou ce navigateur ---------- */
-function saveLocal() { try { const o = {}; COLLS.forEach((c) => { o[c] = S[c]; }); o.settings = S.settings; localStorage.setItem('salons3-data', JSON.stringify(o)); } catch (e) {} }
-async function put(c, o) {
-  S[c][o.id] = o; render();
-  if (mode === 'db') { try { await db.collection(c).doc(o.id).set(o); } catch (e) { onWriteError(e); } } else saveLocal();
+const P = (id) => D.people.find((p) => p.id === id);
+const SAL = (id) => D.salons.find((s) => s.id === id);
+const name = (id) => { const p = P(id); return p ? p.first + ' ' + p.last : '—'; };
+const ini = (p) => (p.first[0] || '') + (p.last[0] || '');
+const leaveOn = (pid, date) => D.leaves.find((l) => l.pid === pid && l.status === 'ok' && l.start <= date && l.end >= date);
+const shiftsOf = (pid, date) => D.shifts.filter((s) => s.pid === pid && s.date === date);
+const isOpen = (date) => wd(date) !== 6 && !HOL[date];
+function problem(s) {
+  if (leaveOn(s.pid, s.date)) return 'En congé ce jour-là';
+  if (shiftsOf(s.pid, s.date).some((o) => o.id !== s.id && mins(s.start) < mins(o.end) && mins(o.start) < mins(s.end))) return 'Deux horaires en même temps';
+  const wk = D.shifts.filter((o) => o.pid === s.pid && monday(o.date) === monday(s.date)).reduce((a, o) => a + hours(o), 0);
+  if (wk > 48) return 'Plus de 48 h dans la semaine';
+  return '';
 }
-async function del(c, id) {
-  delete S[c][id]; render();
-  if (mode === 'db') { try { await db.collection(c).doc(id).delete(); } catch (e) { onWriteError(e); } } else saveLocal();
-}
-async function putSettings(o) {
-  S.settings = { ...DEFAULT_SETTINGS, ...o }; render();
-  if (mode === 'db') { try { await db.doc('meta/settings').set(S.settings); } catch (e) { onWriteError(e); } } else saveLocal();
-}
-function onWriteError(e) {
-  if (e && e.code === 'invalid_argument') { writeBlocked = true; toast('Votre accès à ce lien est en lecture seule : modification non enregistrée.'); }
-  else if (e && e.code === 'quota_exceeded') toast('Espace de stockage plein : supprimez d’anciennes notifications.');
-  else toast('Enregistrement impossible pour le moment, réessayez.');
-}
-function startLocal() {
-  mode = 'local';
-  let o = null; try { o = JSON.parse(localStorage.getItem('salons3-data') || 'null'); } catch (e) { o = null; }
-  if (o && o.salons) { COLLS.forEach((c) => { S[c] = o[c] || {}; }); S.settings = { ...DEFAULT_SETTINGS, ...(o.settings || {}) }; }
-  else { const seed = makeSeed(); COLLS.forEach((c) => { S[c] = seed[c]; }); saveLocal(); }
-  render();
-}
-function startDb() {
-  mode = 'db';
-  const timer = setTimeout(() => { slow = true; render(); }, 10000);
-  COLLS.forEach((c) => {
-    db.collection(c).onSnapshot((snap) => {
-      const m = {}; snap.docs.forEach((d) => { m[d.id] = { ...d.data(), id: d.id }; });
-      S[c] = m; if (!snap.metadata.fromCache) loaded[c] = true;
-      if (COLLS.every((k) => loaded[k])) { clearTimeout(timer); slow = false; }
-      render();
-    }, () => { loaded[c] = true; clearTimeout(timer); render(); });
-  });
-  db.doc('meta/settings').onSnapshot((s) => { S.settings = { ...DEFAULT_SETTINGS, ...(s.exists ? s.data() : {}) }; render(); }, () => {});
-  render();
-}
+const present = (sid, date) => new Set(D.shifts.filter((s) => s.sid === sid && s.date === date).map((s) => s.pid)).size;
 
-async function installSeed() {
-  const seed = makeSeed();
-  for (const c of COLLS) for (const o of Object.values(seed[c])) await put(c, o);
-  await putSettings(DEFAULT_SETTINGS);
-  toast('Données d’exemple installées.');
-}
-
-/* ---------- Données d'exemple (semaine en cours) ---------- */
-function makeSeed() {
-  const W = mondayOf(today()), D = (n) => addDays(W, n), now = Date.now();
-  const o = {}; COLLS.forEach((c) => { o[c] = {}; });
-  [['A', 'Salon A', '#4FD69C'], ['B', 'Salon B', '#7DB4FF'], ['C', 'Salon C', '#C79BFF']].forEach(([id, name, color]) => { o.salons[id] = { id, name, color, address: '', hours: '9:00 – 19:00', minStaff: 2, open: [0, 1, 2, 3, 4, 5] }; });
-  const P = [['lea', 'Léa', 'Martin', 'Responsable', 'A', true], ['karim', 'Karim', 'Benali', 'Coloriste', 'A', false], ['sofia', 'Sofia', 'Diallo', 'Apprentie', 'A', false], ['ines', 'Inès', 'Moreau', 'Responsable', 'B', false], ['hugo', 'Hugo', 'Petit', 'Coiffeur', 'B', true], ['maya', 'Maya', 'Rossi', 'Barbière', 'B', false], ['nadia', 'Nadia', 'Haddad', 'Responsable', 'C', false], ['tom', 'Tom', 'Lefèvre', 'Coiffeur', 'C', true], ['jade', 'Jade', 'Lambert', 'Coiffeuse', 'C', false]];
-  P.forEach(([id, first, last, job, salon, mobile]) => { o.people[id] = { id, first, last, job, mainSalon: salon, salons: [salon], canWorkElsewhere: mobile, manager: job === 'Responsable', contract: 'CDI 35 h', leaveAcquired: 25, email: '', active: true, sample: true }; });
-  const T = { m: ['9:00', '17:30', 60], l: ['10:00', '19:00', 60], b: ['9:30', '18:00', 60], s: ['9:00', '18:00', 60], a: ['9:00', '16:00', 30] };
-  const plan = { lea: ['m', 'm', 'm', '', 'l', 's'], karim: ['', 'm', 'l', 'm', 'm', ''], sofia: ['a', '', 'a', 'a', '', ''], ines: ['b', 'b', '', 'b', 'l', 's'], hugo: ['l', '', 'b', 'l', 'b', 's'], maya: ['', '', 'b', '', 'l', 's'], nadia: ['m', 'm', 'm', '', 'l', 's'], tom: ['', 'l', 'm', 'm', '', ''], jade: ['l', '', 'l', 'm', 'm', 's'] };
-  Object.entries(plan).forEach(([pid, days]) => days.forEach((k, i) => { if (!k) return; const id = 'seed-' + pid + '-' + i; o.shifts[id] = { id, personId: pid, salonId: o.people[pid].mainSalon, date: D(i), start: T[k][0], end: T[k][1], pause: T[k][2], status: 'published' }; }));
-  ['A', 'B', 'C'].forEach((s) => { o.pubs[s + '_' + W] = { id: s + '_' + W, salonId: s, week: W, at: now, by: 'Direction' }; });
-  const L = (id, pid, a, b, status, comment, type) => { o.leaves[id] = { id, personId: pid, type: type || 'cp', start: a, end: b, days: countDays(a, b), comment, status, reason: '', createdAt: now - 86400000, decidedBy: status === 'pending' ? '' : 'Direction' }; };
-  L('seed-l1', 'maya', D(0), D(1), 'approved', '');
-  L('seed-l2', 'lea', D(1), D(1), 'approved', 'Rendez-vous administratif');
-  L('seed-l3', 'ines', D(21), D(26), 'pending', 'Vacances en famille, prévues depuis septembre.');
-  L('seed-l4', 'hugo', D(35), D(36), 'pending', '');
-  o.absences['seed-a1'] = { id: 'seed-a1', personId: 'karim', date: D(5), type: 'maladie', note: '', createdAt: now };
-  const N = (id, to, text) => { o.notifs[id] = { id, to, text, at: now - 3600000, read: false }; };
-  N('seed-n1', 'direction', 'Nouvelle demande de congé : Inès Moreau (Salon B).');
-  N('seed-n2', 'mgr:B', 'Nouvelle demande de congé : Inès Moreau.');
-  N('seed-n3', 'direction', 'Nouvelle demande de congé : Hugo Petit (Salon B).');
-  N('seed-n4', 'hugo', 'Le planning de la semaine du ' + fmt(W) + ' est publié.');
-  o.log['seed-g1'] = { id: 'seed-g1', at: now - 7200000, who: 'Direction', text: 'Planning de la semaine du ' + fmt(W) + ' publié pour les 3 salons.' };
-  o.log['seed-g2'] = { id: 'seed-g2', at: now - 5400000, who: 'Direction', text: 'Congé de Maya Rossi accepté (' + fmt(D(0)) + ' → ' + fmt(D(1)) + ').' };
-  return o;
-}
-
-/* ---------- Règles ---------- */
-const arr = (c) => Object.values(S[c]);
-const person = (id) => S.people[id];
-const pname = (id) => { const p = person(id); return p ? p.first + ' ' + p.last : 'Personne supprimée'; };
-const salon = (id) => S.salons[id];
-const sname = (id) => (salon(id) ? salon(id).name : '?');
-const scolor = (id) => (salon(id) ? salon(id).color : '#93A09A');
-const salonsList = () => arr('salons').sort((a, b) => a.name.localeCompare(b.name));
-const activePeople = () => arr('people').filter((p) => p.active !== false).sort((a, b) => (a.first + a.last).localeCompare(b.first + b.last));
-function countDays(a, b) { let n = 0; for (let d = a; d <= b; d = addDays(d, 1)) { if (wd(d) !== 6 && !HOL[d]) n++; } return n; }
-const role = () => (session ? session.role : null);
-const isDir = () => role() === 'direction';
-const canSalon = (sid) => isDir() || (role() === 'manager' && session.salonId === sid);
-const mySalons = () => salonsList().filter((s) => isDir() || (role() === 'manager' && s.id === session.salonId) || (role() === 'employee' && person(session.personId) && (person(session.personId).salons || []).includes(s.id)));
-const whoAmI = () => (isDir() ? 'Direction' : session && session.personId ? pname(session.personId) : '—');
-const leaveOn = (pid, date) => arr('leaves').find((l) => l.personId === pid && l.status === 'approved' && l.start <= date && l.end >= date);
-const absenceOn = (pid, date) => arr('absences').find((a) => a.personId === pid && a.date === date);
-const live = (sh) => sh.status !== 'refused';
-const shiftsOf = (pid, date) => arr('shifts').filter((s) => s.personId === pid && s.date === date && live(s));
-const isPublished = (sid, week) => !!S.pubs[sid + '_' + week];
-const balance = (pid) => { const p = person(pid); const ls = arr('leaves').filter((l) => l.personId === pid && l.type === 'cp'); const taken = ls.filter((l) => l.status === 'approved').reduce((a, l) => a + l.days, 0); const pend = ls.filter((l) => l.status === 'pending').reduce((a, l) => a + l.days, 0); const acq = p ? Number(p.leaveAcquired) || 0 : 0; return { acq, taken, pend, left: acq - taken }; };
-function log(text) { const id = uid(); put('log', { id, at: Date.now(), who: whoAmI(), text }); }
-function notify(to, text) { const id = uid(); put('notifs', { id, to, text, at: Date.now(), read: false }); }
-function notifyManagers(sid, text) { notify('mgr:' + sid, text); notify('direction', text + (sid ? ' (' + sname(sid) + ')' : '')); }
-
-function conflicts(sh, ignoreId) {
-  const out = []; const id = ignoreId || sh.id;
-  if (!sh.personId || !sh.date || !sh.start || !sh.end) return out;
-  if (mins(sh.end) <= mins(sh.start)) out.push('L’heure de fin est avant l’heure de début');
-  const s = salon(sh.salonId);
-  if (s && !(s.open || []).includes(wd(sh.date))) out.push(sname(sh.salonId) + ' est fermé ce jour-là');
-  if (HOL[sh.date]) out.push('Jour férié : ' + HOL[sh.date]);
-  if (leaveOn(sh.personId, sh.date)) out.push('Congé validé ce jour-là');
-  if (absenceOn(sh.personId, sh.date)) out.push('Absence déclarée ce jour-là');
-  shiftsOf(sh.personId, sh.date).filter((o) => o.id !== id).forEach((o) => { if (mins(sh.start) < mins(o.end) && mins(o.start) < mins(sh.end)) out.push('Chevauche un créneau ' + o.start + '–' + o.end + ' (' + sname(o.salonId) + ')'); });
-  const W = mondayOf(sh.date); let total = hrs(sh);
-  arr('shifts').forEach((o) => { if (o.id !== id && o.personId === sh.personId && live(o) && mondayOf(o.date) === W) total += hrs(o); });
-  if (total > Number(S.settings.maxWeekHours)) out.push('Semaine à ' + fmtH(total) + ' (limite ' + S.settings.maxWeekHours + ' h)');
-  const prev = shiftsOf(sh.personId, addDays(sh.date, -1)).filter((o) => o.id !== id).sort((a, b) => mins(b.end) - mins(a.end))[0];
-  if (prev) { const rest = (24 * 60 - mins(prev.end) + mins(sh.start)) / 60; if (rest < Number(S.settings.minRestHours)) out.push('Repos de ' + fmtH(rest) + ' depuis la veille (minimum ' + S.settings.minRestHours + ' h)'); }
-  const next = shiftsOf(sh.personId, addDays(sh.date, 1)).filter((o) => o.id !== id).sort((a, b) => mins(a.start) - mins(b.start))[0];
-  if (next) { const rest = (24 * 60 - mins(sh.end) + mins(next.start)) / 60; if (rest < Number(S.settings.minRestHours)) out.push('Repos de ' + fmtH(rest) + ' avant le lendemain (minimum ' + S.settings.minRestHours + ' h)'); }
-  return out;
-}
-function staffCount(sid, date) { return new Set(arr('shifts').filter((s) => s.salonId === sid && s.date === date && live(s) && s.status !== 'proposed').map((s) => s.personId)).size; }
-function understaffed(sid, date) { const s = salon(sid); if (!s || !(s.open || []).includes(wd(date)) || HOL[date]) return false; return staffCount(sid, date) < (Number(s.minStaff) || 0); }
-function weekAlerts(W, sids) {
-  const out = [];
-  sids.forEach((sid) => {
-    for (let i = 0; i < 7; i++) { const d = addDays(W, i); if (understaffed(sid, d)) out.push({ kind: 'staff', sid, date: d, text: sname(sid) + ', ' + fmt(d) + ' : effectif insuffisant (' + staffCount(sid, d) + ' sur ' + salon(sid).minStaff + ')' }); }
-    arr('shifts').filter((s) => s.salonId === sid && mondayOf(s.date) === W && live(s)).forEach((s) => { const c = conflicts(s); if (c.length) out.push({ kind: 'shift', sid, id: s.id, text: pname(s.personId) + ', ' + fmt(s.date) + ' : ' + c[0] }); });
-  });
-  return out;
-}
-function overlapsLeaves(sid) {
-  const ls = arr('leaves').filter((l) => l.status !== 'refused' && l.status !== 'cancelled' && person(l.personId) && person(l.personId).mainSalon === sid);
-  const out = [];
-  for (let i = 0; i < ls.length; i++) for (let j = i + 1; j < ls.length; j++) { const a = ls[i], b = ls[j]; if (a.start <= b.end && b.start <= a.end && a.personId !== b.personId) out.push(pname(a.personId) + ' et ' + pname(b.personId) + ' absents en même temps (' + fmt(a.start > b.start ? a.start : b.start) + ')'); }
-  return out;
-}
-
-/* ---------- Mise en page ---------- */
-const route = () => (location.hash || '').slice(1);
-const ROUTES = { direction: [['tableau-de-bord', 'Tableau de bord'], ['planning', 'Planning'], ['conges', 'Congés'], ['equipe', 'Équipe'], ['journal', 'Journal'], ['parametres', 'Paramètres']], manager: [['tableau-de-bord', 'Tableau de bord'], ['planning', 'Planning'], ['conges', 'Congés'], ['equipe', 'Équipe'], ['journal', 'Journal']], employee: [['accueil', 'Accueil'], ['mon-planning', 'Planning'], ['mes-conges', 'Congés'], ['notifications', 'Notifications']] };
-function myNotifs() { if (!session) return []; const keys = isDir() ? ['direction'] : role() === 'manager' ? ['mgr:' + session.salonId, session.personId] : [session.personId]; return arr('notifs').filter((n) => keys.includes(n.to)).sort((a, b) => b.at - a.at); }
-const logo = '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="8" r="6" fill="#4FD69C"/><circle cx="8" cy="20" r="6" fill="#7DB4FF" fill-opacity=".9"/><circle cx="22" cy="20" r="6" fill="#C79BFF" fill-opacity=".9"/></svg>';
-
+/* ---------- Écrans ---------- */
+const logo = '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="8" r="6" fill="#74e2a4"/><circle cx="8" cy="20" r="6" fill="#7fd3e0"/><circle cx="22" cy="20" r="6" fill="#c9b6ff"/></svg>';
 function render() {
-  if (mode === 'loading') { app.innerHTML = '<div class="wrap"><p class="muted">Connexion à la base de données…</p></div>'; return; }
-  if (mode === 'db' && !salonsList().length) {
-    const ready = COLLS.every((k) => loaded[k]);
-    app.innerHTML = '<div class="wrap"><div class="top"><div class="brand">' + logo + 'Planning 3 salons</div></div><div class="card empty">' + (ready ? '<h2>La base est vide</h2><p>Installez les 3 salons et l’équipe d’exemple pour commencer, puis remplacez-les par vos vraies données dans Paramètres et Équipe.</p><button class="btn acc" data-a="seed">Installer les données d’exemple</button>' : (slow ? 'Les données ne sont pas encore joignables. Vérifiez la connexion ; la page se mettra à jour seule.' : 'Chargement des données…')) + '</div></div>';
-    return;
-  }
-  if (!session || (session.personId && !person(session.personId))) { app.innerHTML = loginView(); return; }
-  const r = role(), routes = ROUTES[r]; let cur = route();
-  if (!routes.some(([k]) => k === cur) && cur !== 'notifications') cur = routes[0][0];
-  const unread = myNotifs().filter((n) => !n.read).length;
-  const nav = routes.map(([k, l]) => '<a href="#' + k + '"' + (k === cur ? ' aria-current="page"' : '') + '>' + l + '</a>').join('');
-  const views = { 'tableau-de-bord': dashView, planning: planView, conges: leavesView, equipe: teamView, journal: logView, parametres: settingsView, accueil: homeView, 'mon-planning': myPlanView, 'mes-conges': myLeavesView, notifications: notifView };
-  const who = isDir() ? 'Direction' : pname(session.personId) + (r === 'manager' ? ' · responsable ' + sname(session.salonId) : '');
-  app.innerHTML = '<div class="wrap' + (r === 'employee' ? ' empw' : '') + '">'
-    + (mode === 'local' ? '<p class="banner">Version de démonstration : les données sont enregistrées dans ce navigateur. La version avec comptes et base partagée arrive avec Supabase.</p>' : '')
-    + (slow ? '<p class="banner">Les données affichées peuvent ne pas être à jour : la base n’a pas encore répondu.</p>' : '')
-    + (writeBlocked ? '<p class="banner">Votre accès à ce lien est en lecture seule : demandez au propriétaire de vous passer en « Contributeur ».</p>' : '')
-    + '<header class="top"><div class="brand">' + logo + 'Planning 3 salons</div><nav class="nav' + (r === 'employee' ? ' emp' : '') + '" aria-label="Navigation principale">' + nav + '</nav><div class="row"><a class="iconbtn" href="#notifications" aria-label="Notifications, ' + unread + ' non lues">' + ICO.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</a>' + (isDir() ? '<a class="iconbtn" href="#parametres" aria-label="Paramètres">' + ICO.gear + '</a>' : '') + '<button class="avatar" data-a="logout" title="' + esc(who) + ' · changer de profil" aria-label="' + esc(who) + ', changer de profil">' + esc(isDir() ? 'DI' : ini(person(session.personId))) + '</button></div></header>'
-    + (views[cur] || dashView)() + '</div>';
+  if (ui.mode === 'staff') { $app.innerHTML = '<div class="wrap">' + topBar() + meView() + '</div>'; return; }
+  if (!SAL(ui.salon) && ui.salon !== 'all') ui.salon = D.salons[0] ? D.salons[0].id : 'all';
+  const v = { planning: planning, conges: conges, equipe: equipe }[ui.tab] || planning;
+  $app.innerHTML = '<div class="wrap">' + topBar() + v() + '</div>';
 }
-window.addEventListener('hashchange', render);
-
-function loginView() {
-  const mgrs = activePeople().filter((p) => p.manager);
-  const emps = activePeople();
-  return '<div class="wrap"><div class="top"><div class="brand">' + logo + 'Planning 3 salons</div></div>'
-    + '<h1 style="margin-bottom:8px">Qui êtes-vous ?</h1><p class="muted" style="margin:0 0 18px">Version de test : choisissez un profil pour voir l’espace correspondant. La connexion par mot de passe arrivera avec la version Supabase.</p>'
-    + '<div class="login"><button class="deep" data-a="login" data-role="direction"><div class="tiny muted">Accès complet aux 3 salons</div><div style="font-size:22px;font-weight:600">Direction</div></button>'
-    + mgrs.map((p) => '<button class="card" data-a="login" data-role="manager" data-person="' + esc(p.id) + '" data-salon="' + esc(p.mainSalon) + '"><div class="row tiny muted"><span class="dot" style="background:' + esc(scolor(p.mainSalon)) + '"></span>Responsable · ' + esc(sname(p.mainSalon)) + '</div><div style="font-size:18px;font-weight:600">' + esc(p.first + ' ' + p.last) + '</div></button>').join('')
-    + '</div><h2 style="margin-top:26px">Collaborateurs (espace mobile)</h2><div class="login">'
-    + emps.map((p) => '<button class="card" data-a="login" data-role="employee" data-person="' + esc(p.id) + '"><div class="row tiny muted"><span class="dot" style="background:' + esc(scolor(p.mainSalon)) + '"></span>' + esc(sname(p.mainSalon)) + ' · ' + esc(p.job) + '</div><div style="font-size:16px;font-weight:600">' + esc(p.first + ' ' + p.last) + '</div></button>').join('')
-    + '</div></div>';
+function topBar() {
+  const waiting = D.leaves.filter((l) => l.status === 'wait').length;
+  const tabs = ui.mode === 'boss' ? '<nav class="tabs" aria-label="Menu">' + [['planning', 'Planning'], ['conges', 'Congés' + (waiting ? ' (' + waiting + ')' : '')], ['equipe', 'Équipe']].map(([k, l]) => '<button data-a="tab" data-v="' + k + '" aria-current="' + (ui.tab === k) + '">' + l + '</button>').join('') + '</nav>' : '';
+  return '<header><div class="brand">' + logo + 'Planning salons</div>' + tabs + '<div class="mode" role="group" aria-label="Espace"><button data-a="mode" data-v="boss" aria-pressed="' + (ui.mode === 'boss') + '">Gérant</button><button data-a="mode" data-v="staff" aria-pressed="' + (ui.mode === 'staff') + '">Salarié</button></div></header>';
+}
+function weekBar() {
+  const a = parse(ui.week), b = parse(addDays(ui.week, 6));
+  const lbl = a.getDate() + (a.getMonth() !== b.getMonth() ? ' ' + MONTHS[a.getMonth()] : '') + ' – ' + b.getDate() + ' ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear();
+  return '<div class="week"><button class="round" data-a="week" data-n="-7" aria-label="Semaine précédente">‹</button><b>' + esc(lbl) + '</b><button class="round" data-a="week" data-n="7" aria-label="Semaine suivante">›</button>' + (ui.week !== monday(today()) ? '<button class="btn sm ghost" data-a="thisweek">Cette semaine</button>' : '') + '</div>';
 }
 
-/* ---------- Tableau de bord ---------- */
-function dashView() {
-  const sids = mySalons().map((s) => s.id), t = today(), W = mondayOf(t);
-  const ppl = activePeople().filter((p) => (p.salons || []).some((s) => sids.includes(s)));
-  const present = new Set(arr('shifts').filter((s) => s.date === t && sids.includes(s.salonId) && s.status === 'published').map((s) => s.personId));
-  const onLeave = ppl.filter((p) => leaveOn(p.id, t)).length, absent = ppl.filter((p) => absenceOn(p.id, t)).length;
-  const pending = arr('leaves').filter((l) => l.status === 'pending' && person(l.personId) && sids.includes(person(l.personId).mainSalon));
-  const next = arr('leaves').filter((l) => l.status === 'approved' && l.start > t && l.start <= addDays(t, 30) && person(l.personId) && sids.includes(person(l.personId).mainSalon)).sort((a, b) => a.start.localeCompare(b.start));
-  const alerts = weekAlerts(W, sids);
-  const k = (label, v, sub) => '<div class="card kpi"><span class="small muted">' + label + '</span><b>' + v + '</b>' + (sub ? '<span class="tiny muted">' + sub + '</span>' : '') + '</div>';
-  return '<div class="row between" style="margin-bottom:18px"><h1>Tableau de bord</h1><span class="muted">' + esc(fmtLong(t)) + '</span></div>'
-    + '<div class="grid kpis" style="margin-bottom:16px">' + k('Collaborateurs', ppl.length, sids.map((s) => sname(s) + ' ' + ppl.filter((p) => p.mainSalon === s).length).join(' · ')) + k('Au travail aujourd’hui', present.size) + k('En congé', onLeave) + k('Absents', absent) + k('Demandes en attente', pending.length) + '</div>'
-    + '<div class="grid cols2">'
-    + '<section class="card"><h2>Alertes de la semaine</h2>' + (alerts.length ? '<div class="list">' + alerts.slice(0, 8).map((a) => '<div class="item"><span class="dot" style="background:var(--warn);margin-top:7px"></span><div style="flex:1"><div class="small">' + esc(a.text) + '</div>' + (a.kind === 'staff' && canSalon(a.sid) ? '<button class="btn sm" style="margin-top:8px" data-a="replace" data-salon="' + esc(a.sid) + '" data-date="' + esc(a.date) + '">Trouver un remplaçant</button>' : '') + '</div></div>').join('') + '</div>' : '<p class="muted small">Aucune alerte cette semaine.</p>') + '</section>'
-    + '<section class="deep"><h2>Demandes de congé en attente</h2>' + (pending.length ? '<div class="list">' + pending.map((l) => '<div class="row between" style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)"><div><b>' + esc(pname(l.personId)) + '</b><div class="small muted">' + esc(fmt(l.start)) + ' → ' + esc(fmt(l.end)) + ' · ' + l.days + ' j</div></div><a class="btn sm" style="background:#fff;color:#07090A;border-color:#fff" href="#conges">Traiter</a></div>').join('') + '</div>' : '<p class="muted small">Rien à traiter.</p>') + '</section>'
-    + '<section class="card"><h2>Prochains départs (30 jours)</h2>' + (next.length ? '<div class="list">' + next.map((l) => '<div class="small">' + esc(pname(l.personId)) + ' · ' + esc(fmt(l.start)) + ' → ' + esc(fmt(l.end)) + '</div>').join('') + '</div>' : '<p class="muted small">Aucun départ prévu.</p>') + '</section>'
-    + '<section class="card"><h2>Dernières modifications</h2>' + logList(6) + '</section>'
-    + '</div>';
-}
-function logList(n) { const items = arr('log').sort((a, b) => b.at - a.at).slice(0, n); return items.length ? '<div class="list">' + items.map((g) => '<div class="small"><span class="muted">' + esc(new Date(g.at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + ' · ' + esc(g.who) + '</span><br>' + esc(g.text) + '</div>').join('') + '</div>' : '<p class="muted small">Rien pour l’instant.</p>'; }
-
-/* ---------- Planning (grille horaire, comme la maquette) ---------- */
-const HOUR = 52, H0 = 8, H1 = 20;
-const MONTHSL = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-const ini = (p) => p ? ((p.first || '')[0] || '') + ((p.last || '')[0] || '') : '?';
-const PCOL = ['#9fe6c2', '#7fd3e0', '#f3c98b', '#c9b6ff', '#ffb3a7', '#b9e58a', '#8fc1ff', '#f2a8d2', '#d8d0a0'];
-const pcol = (id) => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PCOL[h % PCOL.length]; };
-const ICO = {
-  bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
-  gear: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
-  search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-  left: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
-  right: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
-  down: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
-  filter: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>',
-  edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
-  trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
-  x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
-  cal: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
-  clock: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-  users: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>',
-  plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
-};
-
-function miniCal() {
-  const m0 = ui.month || ui.week.slice(0, 8) + '01';
-  const first = parse(m0), start = mondayOf(m0), t = today();
-  const title = MONTHSL[first.getMonth()].replace(/^./, (c) => c.toUpperCase()) + ' ' + first.getFullYear();
-  let cells = '';
-  for (let i = 0; i < 42; i++) {
-    const d = addDays(start, i), dd = parse(d), inW = mondayOf(d) === ui.week, col = i % 7;
-    const cls = [dd.getMonth() !== first.getMonth() ? 'out' : '', inW ? 'inweek' : '', inW && col === 0 ? 'first' : '', inW && col === 6 ? 'last' : ''].filter(Boolean).join(' ');
-    cells += '<button class="' + cls + '" data-a="gotoWeek" data-date="' + d + '" aria-label="' + esc(fmtLong(d)) + '">' + (d === t ? '<span class="today">' + dd.getDate() + '</span>' : dd.getDate()) + '</button>';
-  }
-  const tw = wd(t);
-  return '<section class="card"><div class="mini-head"><h2>' + esc(title) + '</h2><div class="mini-nav"><button data-a="month" data-n="-1" aria-label="Mois précédent">' + ICO.left + '</button><button data-a="month" data-n="1" aria-label="Mois suivant">' + ICO.right + '</button></div></div>'
-    + '<div class="mini">' + DAYS.map((x, i) => '<div class="dow' + (i === tw && mondayOf(t) === ui.week ? ' now' : '') + '">' + x + '</div>').join('') + cells + '</div></section>';
-}
-
-function layoutLanes(list) {
-  const sorted = list.slice().sort((a, b) => mins(a.start) - mins(b.start) || mins(b.end) - mins(a.end));
-  const ends = []; const lane = {};
-  sorted.forEach((s) => { let i = ends.findIndex((e) => e <= mins(s.start)); if (i < 0) { i = ends.length; ends.push(0); } ends[i] = mins(s.end); lane[s.id] = i; });
-  return { lane, n: Math.max(1, ends.length) };
-}
-
-function planView() {
-  if (ui.view === 'equipe') return teamGridView();
-  const W = ui.week, all = mySalons();
-  if (!ui.salon || (ui.salon !== 'all' && !all.some((s) => s.id === ui.salon))) ui.salon = all.length ? all[0].id : 'all';
-  const shown = all.filter((s) => ui.salon === 'all' || s.id === ui.salon), sids = shown.map((s) => s.id);
-  const days = Array.from({ length: 7 }, (_, i) => addDays(W, i)), t = today();
-  const q = (ui.q || '').trim().toLowerCase();
-  const match = (pid) => !q || pname(pid).toLowerCase().includes(q);
-  const wk = arr('shifts').filter((s) => sids.includes(s.salonId) && mondayOf(s.date) === W && live(s) && match(s.personId));
-  const alerts = weekAlerts(W, sids);
-  const canEdit = shown.some((s) => canSalon(s.id));
-  const wFirst = parse(W), wLast = parse(addDays(W, 6));
-  const monthLbl = MONTHSL[wFirst.getMonth()].replace(/^./, (c) => c.toUpperCase()) + (wLast.getMonth() !== wFirst.getMonth() ? ' – ' + MONTHSL[wLast.getMonth()] : '') + ' ' + wLast.getFullYear();
-  const curSalon = ui.salon === 'all' ? 'Tous les salons' : sname(ui.salon);
-
-  const head = '<div class="pagehead"><h1>Planning</h1>'
-    + '<button class="btn" data-a="today">Aujourd’hui</button><span class="month">' + esc(monthLbl) + '</span>'
-    + '<button class="iconbtn" data-a="week" data-n="-7" aria-label="Semaine précédente">' + ICO.left + '</button><button class="iconbtn" data-a="week" data-n="7" aria-label="Semaine suivante">' + ICO.right + '</button>'
-    + '<span class="grow"></span>'
-    + '<label class="searchpill">' + ICO.search + '<input data-q type="search" placeholder="Rechercher un collaborateur" value="' + esc(ui.q || '') + '" aria-label="Rechercher un collaborateur"></label>'
-    + '<details class="menu"><summary class="btn">Semaine ' + ICO.down + '</summary><div class="menu-panel"><button data-a="view" data-v="semaine">Semaine (grille horaire)</button><button data-a="view" data-v="equipe">Équipe (par collaborateur)</button></div></details>'
-    + '<details class="menu"><summary class="btn">' + ICO.filter + esc(curSalon) + ' ' + ICO.down + '</summary><div class="menu-panel">' + (all.length > 1 ? '<button data-a="salon" data-salon="all">Tous les salons</button>' : '') + all.map((s) => '<button data-a="salon" data-salon="' + esc(s.id) + '"><span class="dot" style="background:' + esc(s.color) + '"></span>' + esc(s.name) + '</button>').join('') + '</div></details>'
-    + '</div>';
-
-  const chip = (a, label, extra) => '<button class="chipx" data-a="' + a + '"' + (extra || '') + '>' + ICO.plus + label + '</button>';
-  const create = canEdit ? '<section class="card"><h2>Créer</h2><div class="chips">' + chip('newshift', 'Créneau') + chip('replace', 'Remplacement', sids[0] ? ' data-salon="' + esc(sids[0]) + '" data-date="' + esc(days[0]) + '"' : '') + chip('newabsence', 'Absence') + '<a class="chipx" href="#conges">' + ICO.plus + 'Congés</a><button class="chipx" data-a="dup">Dupliquer</button><button class="chipx" data-a="export">Exporter</button></div></section>' : '';
-  const pubN = shown.filter((s) => isPublished(s.id, W)).length;
-  const drafts = wk.filter((s) => s.status === 'draft').length, totalH = wk.reduce((a, s) => a + hrs(s), 0);
-  const over = '<section class="card"><div class="row between"><h2 style="margin:0">Aperçu de la semaine</h2><span class="muted small">' + pubN + '/' + shown.length + ' publié' + (pubN > 1 ? 's' : '') + '</span></div>'
-    + '<div class="progress" style="grid-template-columns:repeat(' + Math.max(1, shown.length) + ',1fr)">' + shown.map((s) => '<span class="' + (isPublished(s.id, W) ? 'on' : '') + '" title="' + esc(s.name) + '"></span>').join('') + '</div>'
-    + '<div class="list small" style="margin-top:14px"><div class="row between"><span class="muted">Créneaux</span><b>' + wk.length + '</b></div><div class="row between"><span class="muted">Heures planifiées</span><b>' + fmtH(totalH) + '</b></div><div class="row between"><span class="muted">Brouillons</span><b>' + drafts + '</b></div><div class="row between"><span class="muted">Alertes</span><b class="' + (alerts.length ? 'warn' : '') + '">' + alerts.length + '</b></div></div>'
-    + (alerts.length ? '<ul class="alerts tiny warn" style="padding-left:16px;margin:10px 0 0">' + alerts.slice(0, 4).map((a) => '<li>' + esc(a.text) + '</li>').join('') + (alerts.length > 4 ? '<li>+ ' + (alerts.length - 4) + ' autre' + (alerts.length - 4 > 1 ? 's' : '') + '</li>' : '') + '</ul>' : '')
-    + (canEdit ? '<button class="btn white" style="width:100%;margin-top:16px" data-a="publish">Publier la semaine</button>' : '') + '</section>';
-
-  // grille
-  const hoursCol = '<div class="wk-hours">' + Array.from({ length: H1 - H0 }, (_, i) => '<div>' + (H0 + i) + ':00</div>').join('') + '</div>';
-  const cols = days.map((d) => {
-    const ds = wk.filter((s) => s.date === d), { lane, n } = layoutLanes(ds);
-    const openAny = shown.some((s) => (s.open || []).includes(wd(d))) && !HOL[d];
-    const slots = Array.from({ length: H1 - H0 }, (_, i) => canEdit && openAny ? '<button class="slot" data-a="newshift" data-date="' + d + '" data-start="' + pad(H0 + i) + ':00"' + (ui.salon !== 'all' ? ' data-salon="' + esc(ui.salon) + '"' : '') + ' aria-label="Ajouter un créneau le ' + esc(fmt(d)) + ' à ' + (H0 + i) + ' h"></button>' : '<div class="slot" style="cursor:default"></div>').join('');
-    const evs = ds.map((s) => {
-      const top = Math.max(0, (mins(s.start) - H0 * 60) / 60 * HOUR), h = Math.max(30, (mins(s.end) - mins(s.start)) / 60 * HOUR - 4);
-      const w = 100 / n, left = lane[s.id] * w, narrow = n >= 3, bad = conflicts(s).length, p = person(s.personId);
-      const cls = ['ev', s.status === 'draft' ? 'draft' : '', s.status === 'proposed' ? 'proposed' : '', bad ? 'conflict' : '', narrow ? 'narrow' : '', ui.selected === s.id ? 'selected' : ''].filter(Boolean).join(' ');
-      const bg = ui.salon === 'all' ? scolor(s.salonId) + '33' : '#163f44', bd = ui.salon === 'all' ? scolor(s.salonId) + '88' : '#2a6a70';
-      const time = n >= 2 ? '<span class="time stack"><span>' + esc(short(s.start)) + '</span><span>' + esc(short(s.end)) + '</span></span>' : '<span class="time">' + esc(short(s.start)) + ' – ' + esc(short(s.end)) + '</span>';
-      return '<button class="' + cls + '" style="top:' + top + 'px;height:' + h + 'px;left:calc(' + left + '% + 3px);width:calc(' + w + '% - 6px);background:' + bg + ';border-color:' + bd + '" data-a="sel" data-id="' + esc(s.id) + '" aria-label="' + esc(pname(s.personId) + ', ' + fmt(d) + ', ' + s.start + ' à ' + s.end) + '">'
-        + (narrow ? '<span class="mini-av" style="background:' + pcol(s.personId) + '">' + esc(ini(p)) + '</span>' + (h > 90 && n < 5 ? time : '') : '<b>' + esc(p ? p.first + ' ' + (p.last || '')[0] + '.' : '?') + '</b>' + time + (h > 110 ? '<span class="mini-av" style="background:' + pcol(s.personId) + '">' + esc(ini(p)) + '</span>' : ''))
-        + '</button>';
-    }).join('');
-    return '<div class="wk-col' + (openAny ? '' : ' closed') + '">' + slots + evs + '</div>';
-  }).join('');
-  const headRow = '<div class="wk-head"><div></div>' + days.map((d) => '<div class="' + (d === t ? 'is-today' : '') + '"><b>' + DAYS[wd(d)] + '</b><span class="num">' + parse(d).getDate() + '</span></div>').join('') + '</div>';
-  const allday = '<div class="wk-allday"><div class="tiny muted" style="padding-top:8px">Jour</div>' + days.map((d) => {
-    const tags = [];
-    if (HOL[d]) tags.push('<span class="tagpill grey">' + esc(HOL[d]) + '</span>');
-    sids.forEach((sid) => { if (understaffed(sid, d)) tags.push('<button class="tagpill warn" data-a="replace" data-salon="' + esc(sid) + '" data-date="' + d + '" title="Trouver un remplaçant">' + (ui.salon === 'all' ? esc(sname(sid)) + ' ' : 'Effectif ') + staffCount(sid, d) + '/' + esc(salon(sid).minStaff) + '</button>'); });
-    activePeople().filter((p) => sids.includes(p.mainSalon) && match(p.id)).forEach((p) => { if (leaveOn(p.id, d)) tags.push('<span class="tagpill">Congé · ' + esc(p.first) + '</span>'); if (absenceOn(p.id, d)) tags.push('<span class="tagpill warn">Absent · ' + esc(p.first) + '</span>'); });
-    return '<div>' + tags.join('') + '</div>';
-  }).join('') + '</div>';
-
-  // carte de détail
-  let detail = '';
-  const sel = ui.selected && S.shifts[ui.selected];
-  if (sel && sids.includes(sel.salonId)) {
-    const p = person(sel.personId), c = conflicts(sel), team = arr('shifts').filter((x) => x.salonId === sel.salonId && x.date === sel.date && live(x) && x.status !== 'proposed');
-    const st = { published: 'Publié', draft: 'Brouillon', proposed: 'Proposé' }[sel.status] || sel.status;
-    const ed = canSalon(sel.salonId);
-    detail = '<aside class="detail" aria-label="Détail du créneau"><div class="head"><span class="tag"><span class="dot" style="background:' + esc(scolor(sel.salonId)) + ';width:20px;height:20px"></span>' + esc(sname(sel.salonId)) + '</span><div class="acts">' + (ed ? '<button data-a="editshift" data-id="' + esc(sel.id) + '" aria-label="Modifier">' + ICO.edit + '</button><button data-a="delshift" data-id="' + esc(sel.id) + '" aria-label="Supprimer">' + ICO.trash + '</button>' : '') + '<button data-a="unsel" aria-label="Fermer">' + ICO.x + '</button></div></div>'
-      + '<h3>' + esc(pname(sel.personId)) + (p && p.job ? '<br><span style="font-size:15px;color:#c3d6cc">' + esc(p.job) + '</span>' : '') + '</h3>'
-      + '<div class="line"><span class="ico">' + ICO.cal + '</span><span class="field">' + esc(fmtLong(sel.date).replace(/^./, (x) => x.toUpperCase())) + '</span></div>'
-      + '<div class="line"><span class="ico">' + ICO.clock + '</span><span class="field">' + esc(short(sel.start)) + ' → ' + esc(short(sel.end)) + '</span><span class="soft">' + fmtH(hrs(sel)) + '</span></div>'
-      + '<div class="line"><span class="ico">' + ICO.users + '</span><div class="avs">' + team.slice(0, 6).map((x) => '<span style="background:' + pcol(x.personId) + '" title="' + esc(pname(x.personId)) + '">' + esc(ini(person(x.personId))) + '</span>').join('') + '</div><span class="soft">' + team.length + ' au salon</span></div>'
-      + '<div class="row" style="gap:6px;margin:4px 0 0"><span class="soft">' + esc(st) + '</span><span class="soft">Pause ' + (Number(sel.pause) || 0) + ' min</span></div>'
-      + (c.length ? '<div style="margin-top:12px;padding:10px 14px;border-radius:16px;background:rgba(240,176,98,.14);color:#ffd9a8;font-size:13px">' + c.map(esc).join('<br>') + '</div>' : '')
-      + (ed ? '<button class="btn white" data-a="editshift" data-id="' + esc(sel.id) + '">Modifier le créneau</button>' : '') + '</aside>';
-  }
-
-  return head + '<div class="layout"><div class="side">' + miniCal() + create + over + '</div>'
-    + '<section class="panel"><div class="scroll"><div class="wk">' + headRow + allday + '<div class="wk-body">' + hoursCol + cols + '</div></div></div>' + detail + '</section></div>';
-}
-
-/* ---------- Planning : vue par collaborateur ---------- */
-function teamGridView() {
-
-  const W = ui.week, all = mySalons();
-  if (ui.salon !== 'all' && !all.some((s) => s.id === ui.salon)) ui.salon = 'all';
-  const shown = all.filter((s) => ui.salon === 'all' || s.id === ui.salon), sids = shown.map((s) => s.id);
-  const days = Array.from({ length: 7 }, (_, i) => addDays(W, i));
-  const alerts = weekAlerts(W, sids);
-  const pills = (all.length > 1 ? '<button class="btn sm" aria-pressed="' + (ui.salon === 'all') + '" data-a="salon" data-salon="all" style="' + (ui.salon === 'all' ? 'background:var(--ink);color:var(--bg)' : '') + '">Tous</button>' : '') + all.map((s) => '<button class="btn sm" aria-pressed="' + (ui.salon === s.id) + '" data-a="salon" data-salon="' + esc(s.id) + '" style="' + (ui.salon === s.id ? 'background:var(--ink);color:var(--bg)' : '') + '"><span class="dot" style="background:' + esc(s.color) + '"></span>' + esc(s.name) + '</button>').join('');
-  const head = '<div class="prow phead"><span class="tiny muted" style="padding:6px">Collaborateur</span>' + days.map((d) => { const flags = sids.filter((s) => understaffed(s, d)); return '<div style="padding:4px 6px"><div class="tiny muted">' + DAYS[wd(d)] + '</div><div style="font-weight:600;font-size:17px">' + parse(d).getDate() + '</div>' + (HOL[d] ? '<span class="pill" style="margin-top:4px">' + esc(HOL[d]) + '</span>' : '') + flags.map((s) => '<span class="pill warn" style="margin-top:4px">' + esc(sname(s)) + ' : ' + staffCount(s, d) + '/' + salon(s).minStaff + '</span>').join('') + '</div>'; }).join('') + '</div>';
+function planning() {
+  const W = ui.week, days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i)), t = today();
+  const shown = D.salons.filter((s) => ui.salon === 'all' || s.id === ui.salon);
+  const wk = D.shifts.filter((s) => monday(s.date) === W && shown.some((x) => x.id === s.sid));
+  const draft = wk.filter((s) => !s.pub).length;
+  const seg = '<div class="seg" role="group" aria-label="Salon">' + D.salons.map((s) => '<button data-a="salon" data-v="' + s.id + '" aria-pressed="' + (ui.salon === s.id) + '"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + '</button>').join('') + '<button data-a="salon" data-v="all" aria-pressed="' + (ui.salon === 'all') + '">Tous</button></div>';
+  let html = '<div class="bar"><h1>Planning</h1><span class="grow"></span>' + seg + '</div>'
+    + '<div class="bar">' + weekBar() + '<span class="grow"></span><button class="btn" data-a="copy">Copier la semaine dernière</button><button class="btn white" data-a="publish">Publier' + (draft ? ' (' + draft + ')' : '') + '</button></div>';
+  if (draft) html += '<div class="notice"><span class="dot" style="background:var(--warn)"></span>' + draft + ' horaire' + (draft > 1 ? 's' : '') + ' pas encore envoyé' + (draft > 1 ? 's' : '') + ' à l’équipe. Cliquez sur « Publier » quand c’est prêt.</div>';
+  const head = '<thead><tr><th class="who">Équipe</th>' + days.map((d) => '<th class="' + (d === t ? 'today' : '') + '">' + DAYS[wd(d)] + '<span class="n">' + parse(d).getDate() + '</span>' + (HOL[d] ? '<div class="hol">' + esc(HOL[d]) + '</div>' : '') + '</th>').join('') + '</tr></thead>';
   const body = shown.map((s) => {
-    const ppl = activePeople().filter((p) => (p.salons || []).includes(s.id) || arr('shifts').some((x) => x.personId === p.id && x.salonId === s.id && mondayOf(x.date) === W && live(x)));
-    const pub = isPublished(s.id, W), drafts = arr('shifts').filter((x) => x.salonId === s.id && mondayOf(x.date) === W && x.status === 'draft').length;
-    return '<div class="salonhead"><span class="dot" style="background:' + esc(s.color) + '"></span>' + esc(s.name) + '<span class="pill">' + (pub ? 'Publié' : 'Brouillon') + (drafts ? ' · ' + drafts + ' créneau' + (drafts > 1 ? 'x' : '') + ' à publier' : '') + '</span></div>'
-      + (ppl.length ? ppl.map((p) => {
-        const wk = arr('shifts').filter((x) => x.personId === p.id && mondayOf(x.date) === W && live(x)).reduce((a, x) => a + hrs(x), 0);
-        return '<div class="prow"><div class="who"><span class="av" style="background:' + esc(s.color) + '">' + esc((p.first[0] || '') + (p.last[0] || '')) + '</span><div><div class="small" style="font-weight:600;white-space:nowrap">' + esc(p.first + ' ' + p.last) + '</div><div class="tiny muted">' + esc(p.job) + ' · ' + fmtH(wk) + '</div></div></div>'
-          + days.map((d) => cellHtml(p, s, d)).join('') + '</div>';
-      }).join('') : '<p class="muted small" style="padding:0 6px">Personne n’est affecté à ce salon.</p>');
+    const ppl = D.people.filter((p) => p.salon === s.id);
+    const rows = ppl.map((p) => {
+      const tot = D.shifts.filter((x) => x.pid === p.id && monday(x.date) === W).reduce((a, x) => a + hours(x), 0);
+      return '<tr><th class="who"><div class="person"><span class="av" style="background:' + p.color + '">' + esc(ini(p)) + '</span><div><b>' + esc(p.first + ' ' + p.last) + '</b><small class="' + (tot > p.hours ? 'over' : '') + '">' + fmtH(tot) + ' / ' + p.hours + ' h</small></div></div></th>' + days.map((d) => cell(p, s, d)).join('') + '</tr>';
+    }).join('') || '<tr><td colspan="8" class="empty" style="padding:16px">Personne dans ce salon. Ajoutez des employés dans l’onglet Équipe.</td></tr>';
+    const count = '<tr class="count"><th class="who"><span class="cnt">Présents</span></th>' + days.map((d) => { if (!isOpen(d)) return '<td></td>'; const n = present(s.id, d); return '<td><span class="cnt' + (n < s.min ? ' low' : '') + '">' + n + ' / ' + s.min + (n < s.min ? ' · manque ' + (s.min - n) : '') + '</span></td>'; }).join('') + '</tr>';
+    return (shown.length > 1 ? '<tr class="grp"><th colspan="8"><span class="dot" style="background:' + s.color + ';margin-right:8px"></span>' + esc(s.name) + '</th></tr>' : '') + rows + count;
   }).join('');
-  const canEdit = shown.some((s) => canSalon(s.id));
-  return '<div class="row between" style="margin-bottom:14px"><h1>Planning · équipe</h1><div class="row"><button class="btn" data-a="view" data-v="semaine">Grille horaire</button><button class="btn" data-a="today">Aujourd’hui</button><button class="btn ic" data-a="week" data-n="-7" aria-label="Semaine précédente">‹</button><strong>' + esc(fmt(W)) + ' → ' + esc(fmt(addDays(W, 6))) + '</strong><button class="btn ic" data-a="week" data-n="7" aria-label="Semaine suivante">›</button></div></div>'
-    + '<div class="row between" style="margin-bottom:14px"><div class="row" role="group" aria-label="Salon affiché">' + pills + '</div>' + (canEdit ? '<div class="row"><button class="btn" data-a="newshift">+ Créneau</button><button class="btn" data-a="dup">Dupliquer la semaine précédente</button><button class="btn" data-a="export">Exporter</button><button class="btn pri" data-a="publish">Publier la semaine</button></div>' : '') + '</div>'
-    + '<div class="side"><div class="card scroll"><div class="plan">' + head + body + '</div></div>'
-    + '<aside class="grid"><section class="card"><h2>Alertes avant publication</h2>' + (alerts.length ? '<ul class="alerts small" style="padding-left:18px;margin:0">' + alerts.map((a) => '<li class="warn">' + esc(a.text) + (a.kind === 'staff' && canSalon(a.sid) ? ' <button class="btn sm" data-a="replace" data-salon="' + esc(a.sid) + '" data-date="' + esc(a.date) + '">Remplaçant</button>' : '') + '</li>').join('') + '</ul>' : '<p class="muted small">Aucun conflit détecté.</p>') + '</section>'
-    + '<section class="card small"><h2>Légende</h2><div class="list"><span>Trait plein : créneau publié</span><span>Pointillé : brouillon, pas encore visible par l’équipe</span><span>Pointillé « proposé » : remplacement en attente de réponse</span><span class="warn">Orange : conflit à vérifier</span><span>Hachuré : congé validé</span></div></section></aside></div>';
+  return html + '<div class="panel"><div class="scroll"><table class="pl">' + head + '<tbody>' + body + '</tbody></table></div></div>'
+    + '<p class="legend"><span><i style="background:#163f44;border:1px solid #2a6a70"></i>Envoyé à l’équipe</span><span><i style="border:1px dashed #3d8d93"></i>Pas encore publié</span><span><i style="background:rgba(116,226,164,.15)"></i>Congé</span><span><i style="box-shadow:inset 3px 0 0 var(--warn);border:1px solid var(--warn)"></i>À vérifier</span></p>';
 }
-function cellHtml(p, s, d) {
-  const open = (s.open || []).includes(wd(d)) && !HOL[d];
-  const sh = arr('shifts').filter((x) => x.personId === p.id && x.salonId === s.id && x.date === d && live(x)).sort((a, b) => mins(a.start) - mins(b.start));
-  const lv = leaveOn(p.id, d), ab = absenceOn(p.id, d);
-  const chips = sh.map((x) => { const bad = conflicts(x).length; return '<button class="chip ' + (x.status === 'draft' ? 'draft ' : '') + (x.status === 'proposed' ? 'prop ' : '') + (bad ? 'bad' : '') + '" style="border-color:' + esc(s.color) + ';background:' + esc(s.color) + '22" data-a="editshift" data-id="' + esc(x.id) + '" title="Pause ' + (Number(x.pause) || 0) + ' min · ' + fmtH(hrs(x)) + '"><b>' + esc(x.start) + ' – ' + esc(x.end) + '</b>' + ((x.status !== 'published' || bad) ? '<span class="muted">' + [x.status === 'proposed' ? 'proposé' : x.status === 'draft' ? 'brouillon' : '', bad ? 'conflit' : ''].filter(Boolean).join(' · ') + '</span>' : '') + '</button>'; }).join('');
-  const tags = (lv ? '<span class="tag">Congé</span>' : '') + (ab ? '<span class="tag">Absent</span>' : '');
-  const other = arr('shifts').filter((x) => x.personId === p.id && x.salonId !== s.id && x.date === d && live(x)).map((x) => '<span class="tiny muted">' + esc(sname(x.salonId)) + ' ' + esc(x.start) + '</span>').join('');
-  if (!chips && !tags && !other && !open) return '<div class="closed">Fermé</div>';
-  if (canSalon(s.id) && !chips) return '<button class="cell" data-a="newshift" data-person="' + esc(p.id) + '" data-salon="' + esc(s.id) + '" data-date="' + esc(d) + '" aria-label="Ajouter un créneau pour ' + esc(p.first) + ', ' + esc(fmt(d)) + '">' + tags + other + (tags || other ? '' : '<span class="tiny muted">Repos</span>') + '</button>';
-  return '<div class="cell">' + chips + tags + other + (!chips && !tags && !other ? '<span class="tiny muted">Repos</span>' : '') + '</div>';
+function cell(p, s, d) {
+  const lv = leaveOn(p.id, d);
+  const list = shiftsOf(p.id, d).sort((a, b) => mins(a.start) - mins(b.start));
+  const here = list.filter((x) => x.sid === s.id), away = list.filter((x) => x.sid !== s.id);
+  if (!isOpen(d) && !here.length) return '<td class="closed">' + (HOL[d] ? 'Férié' : 'Fermé') + '</td>';
+  let inner = here.map((x) => { const pb = problem(x); return '<span class="sh' + (x.pub ? '' : ' draft') + (pb ? ' warn' : '') + '" title="' + esc(pb || 'Pause ' + x.pause + ' min · ' + fmtH(hours(x))) + '">' + hh(x.start) + ' – ' + hh(x.end) + (pb ? '<small>' + esc(pb) + '</small>' : '') + '</span>'; }).join('');
+  inner += away.map((x) => '<span class="tag away">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' ' + hh(x.start) + '</span>').join('');
+  if (lv) inner += '<span class="tag">' + (lv.type === 'cp' ? 'Congé' : esc(LTYPES[lv.type])) + '</span>';
+  if (!here.length && !lv) inner += '<span class="plus" aria-hidden="true">+</span>';
+  return '<td><button class="cellbtn" data-a="cell" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '" aria-label="' + esc(name(p.id) + ', ' + dLong(d) + (here.length ? ', ' + here.map((x) => hh(x.start) + ' à ' + hh(x.end)).join(', ') : ', ajouter un horaire')) + '">' + inner + '</button></td>';
 }
 
-/* ---------- Congés (direction et responsables) ---------- */
-function leavesView() {
-  const sids = mySalons().map((s) => s.id);
-  const ls = arr('leaves').filter((l) => person(l.personId) && sids.includes(person(l.personId).mainSalon)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-  const pending = ls.filter((l) => l.status === 'pending');
-  const shown = ls.filter((l) => ui.status === 'all' || l.status === ui.status);
-  const overl = sids.flatMap((s) => overlapsLeaves(s));
-  const ST = { pending: 'En attente', approved: 'Acceptée', refused: 'Refusée', cancelled: 'Annulée' };
-  return '<div class="row between" style="margin-bottom:16px"><h1>Congés et absences</h1><button class="btn" data-a="newabsence">Saisir une absence</button></div>'
-    + (overl.length ? '<div class="card" style="margin-bottom:14px"><h2 class="warn">Départs simultanés</h2><ul class="small" style="margin:0;padding-left:18px">' + overl.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></div>' : '')
-    + '<div class="grid cols2" style="margin-bottom:16px">' + (pending.length ? pending.map((l) => { const b = balance(l.personId), p = person(l.personId); const team = activePeople().filter((x) => x.mainSalon === p.mainSalon && x.id !== p.id); const away = team.filter((x) => arr('leaves').some((o) => o.personId === x.id && o.status !== 'refused' && o.status !== 'cancelled' && o.start <= l.end && o.end >= l.start)).length; return '<section class="deep"><div class="row between"><span class="pill" style="background:rgba(255,255,255,.1);border-color:transparent;color:#fff">' + esc(sname(p.mainSalon)) + ' · ' + esc(LEAVE_TYPES[l.type] || l.type) + '</span></div><h2 style="font-size:20px;margin:10px 0">' + esc(pname(l.personId)) + '</h2><div class="list small"><span>' + esc(fmtLong(l.start)) + ' → ' + esc(fmtLong(l.end)) + '</span><span>' + l.days + ' jours ouvrables' + (l.type === 'cp' ? ' · solde après : ' + (b.left - l.days) + ' j' : '') + '</span><span>Collègues du salon disponibles ces jours-là : ' + (team.length - away) + ' sur ' + team.length + '</span>' + (l.comment ? '<span class="muted">« ' + esc(l.comment) + ' »</span>' : '') + '</div><div class="row" style="margin-top:14px"><button class="btn" style="background:#fff;color:#07090A;border-color:#fff;font-weight:600" data-a="approve" data-id="' + esc(l.id) + '">Accepter</button><button class="btn" style="color:#fff;border-color:rgba(255,255,255,.3);background:transparent" data-a="refuse" data-id="' + esc(l.id) + '">Refuser</button></div></section>'; }).join('') : '<div class="card"><h2>Demandes en attente</h2><p class="muted small">Aucune demande à traiter.</p></div>') + '</div>'
-    + '<section class="card" style="margin-bottom:16px"><div class="row between"><h2>Toutes les demandes</h2><div class="row">' + [['pending', 'En attente'], ['approved', 'Acceptées'], ['refused', 'Refusées'], ['all', 'Toutes']].map(([k, l]) => '<button class="btn sm" data-a="status" data-s="' + k + '" style="' + (ui.status === k ? 'background:var(--ink);color:var(--bg)' : '') + '">' + l + '</button>').join('') + '</div></div><div class="scroll"><table class="tbl"><thead><tr><th>Collaborateur</th><th>Salon</th><th>Type</th><th>Dates</th><th>Jours</th><th>Statut</th></tr></thead><tbody>' + (shown.length ? shown.map((l) => '<tr><td>' + esc(pname(l.personId)) + '</td><td>' + esc(sname(person(l.personId).mainSalon)) + '</td><td>' + esc(LEAVE_TYPES[l.type] || l.type) + '</td><td style="white-space:nowrap">' + esc(fmt(l.start)) + ' → ' + esc(fmt(l.end)) + '</td><td>' + l.days + '</td><td>' + esc(ST[l.status] || l.status) + (l.reason ? '<div class="tiny muted">' + esc(l.reason) + '</div>' : '') + '</td></tr>').join('') : '<tr><td colspan="6" class="muted">Aucune demande.</td></tr>') + '</tbody></table></div></section>'
-    + '<div class="grid cols2"><section class="card"><h2>Soldes de congés payés</h2><div class="scroll"><table class="tbl"><thead><tr><th>Collaborateur</th><th>Acquis</th><th>Pris</th><th>En attente</th><th>Restants</th></tr></thead><tbody>' + activePeople().filter((p) => sids.includes(p.mainSalon)).map((p) => { const b = balance(p.id); return '<tr><td>' + esc(p.first + ' ' + p.last) + '</td><td>' + b.acq + '</td><td>' + b.taken + '</td><td>' + b.pend + '</td><td><b>' + b.left + '</b></td></tr>'; }).join('') + '</tbody></table></div></section>'
-    + '<section class="card"><h2>Absences déclarées</h2>' + (() => { const ab = arr('absences').filter((a) => person(a.personId) && sids.includes(person(a.personId).mainSalon)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 12); return ab.length ? '<div class="list">' + ab.map((a) => '<div class="row between small"><span>' + esc(pname(a.personId)) + ' · ' + esc(fmt(a.date)) + '</span><span class="muted">' + esc(isDir() ? ABS_TYPES[a.type] || a.type : (a.type === 'retard' ? 'Retard' : 'Absent')) + '</span></div>').join('') + '</div>' : '<p class="muted small">Aucune absence.</p>'; })() + '<p class="tiny muted">Le motif médical n’est visible que par la direction.</p></section></div>';
+function conges() {
+  const wait = D.leaves.filter((l) => l.status === 'wait' && P(l.pid)).sort((a, b) => a.start.localeCompare(b.start));
+  const done = D.leaves.filter((l) => l.status !== 'wait' && P(l.pid)).sort((a, b) => b.start.localeCompare(a.start));
+  const days = (l) => { let n = 0; for (let d = l.start; d <= l.end; d = addDays(d, 1)) if (isOpen(d)) n++; return n; };
+  return '<div class="bar"><h1>Congés</h1><span class="grow"></span><button class="btn white" data-a="newleave">Ajouter un congé</button></div>'
+    + '<h2>À valider</h2><div class="grid g2" style="margin-bottom:28px">' + (wait.length ? wait.map((l) => { const p = P(l.pid), s = SAL(p.salon); const others = D.leaves.filter((o) => o.id !== l.id && o.status !== 'no' && P(o.pid) && P(o.pid).salon === p.salon && o.start <= l.end && o.end >= l.start).map((o) => P(o.pid).first); return '<div class="req"><span class="pillst" style="background:rgba(255,255,255,.1);border-color:transparent">' + esc(s ? s.name : '') + ' · ' + esc(LTYPES[l.type]) + '</span><h3>' + esc(name(l.pid)) + '</h3><p>Du ' + esc(dLong(l.start)) + ' au ' + esc(dLong(l.end)) + ' · ' + days(l) + ' jour' + (days(l) > 1 ? 's' : '') + '</p>' + (others.length ? '<p style="color:#ffd9a8">Aussi absent' + (others.length > 1 ? 's' : '') + ' : ' + esc(others.join(', ')) + '</p>' : '<p>Personne d’autre du salon absent ces jours-là.</p>') + (l.note ? '<p>« ' + esc(l.note) + ' »</p>' : '') + '<div class="row" style="margin-top:14px"><button class="btn white" data-a="approve" data-id="' + l.id + '">Accepter</button><button class="btn ghost" data-a="refuse" data-id="' + l.id + '">Refuser</button></div></div>'; }).join('') : '<div class="card empty">Aucune demande en attente.</div>') + '</div>'
+    + '<h2>Historique</h2><div class="card"><div class="list">' + (done.length ? done.map((l) => '<div class="li"><span class="av" style="background:' + P(l.pid).color + '">' + esc(ini(P(l.pid))) + '</span><div class="grow"><b>' + esc(name(l.pid)) + '</b><div class="small muted">' + esc(dShort(l.start)) + ' → ' + esc(dShort(l.end)) + ' · ' + esc(LTYPES[l.type]) + '</div></div><span class="pillst ' + (l.status === 'ok' ? 'ok' : 'no') + '">' + (l.status === 'ok' ? 'Accepté' : 'Refusé') + '</span><button class="btn sm ghost" data-a="delleave" data-id="' + l.id + '" aria-label="Supprimer">Supprimer</button></div>').join('') : '<p class="empty">Rien pour l’instant.</p>') + '</div></div>';
 }
 
-/* ---------- Équipe ---------- */
-function teamView() {
-  const sids = mySalons().map((s) => s.id);
-  const ppl = arr('people').filter((p) => (p.salons || []).some((s) => sids.includes(s))).sort((a, b) => (a.first + a.last).localeCompare(b.first + b.last));
-  return '<div class="row between" style="margin-bottom:16px"><h1>Équipe</h1>' + (isDir() ? '<button class="btn pri" data-a="person">+ Ajouter un collaborateur</button>' : '') + '</div>'
-    + '<section class="card scroll"><table class="tbl"><thead><tr><th>Nom</th><th>Poste</th><th>Salon principal</th><th>Autres salons</th><th>Contrat</th><th>Peut remplacer ailleurs</th><th>Statut</th>' + (isDir() ? '<th></th>' : '') + '</tr></thead><tbody>'
-    + (ppl.length ? ppl.map((p) => '<tr><td><b>' + esc(p.first + ' ' + p.last) + '</b>' + (p.email ? '<div class="tiny muted">' + esc(p.email) + '</div>' : '') + '</td><td>' + esc(p.job) + (p.manager ? ' · responsable' : '') + '</td><td><span class="row"><span class="dot" style="background:' + esc(scolor(p.mainSalon)) + '"></span>' + esc(sname(p.mainSalon)) + '</span></td><td>' + esc((p.salons || []).filter((s) => s !== p.mainSalon).map(sname).join(', ') || '—') + '</td><td>' + esc(p.contract || '—') + '</td><td>' + (p.canWorkElsewhere ? 'Oui' : 'Non') + '</td><td>' + (p.active === false ? 'Désactivé' : 'Actif') + '</td>' + (isDir() ? '<td><button class="btn sm" data-a="person" data-id="' + esc(p.id) + '">Modifier</button></td>' : '') + '</tr>').join('') : '<tr><td colspan="8" class="muted">Aucun collaborateur.</td></tr>')
-    + '</tbody></table></section><p class="tiny muted">Une personne qui travaille dans plusieurs salons garde un seul compte, avec un salon principal et des salons secondaires.</p>';
-}
-function logView() { return '<h1 style="margin-bottom:16px">Journal d’activité</h1><section class="card">' + logList(200) + '</section>'; }
-
-/* ---------- Paramètres ---------- */
-function settingsView() {
-  if (!isDir()) return '<p>Réservé à la direction.</p>';
-  return '<h1 style="margin-bottom:16px">Paramètres</h1><div class="grid cols2">'
-    + '<section class="card"><h2>Salons</h2><div class="list">' + salonsList().map((s) => '<div class="item"><span class="dot" style="background:' + esc(s.color) + ';margin-top:7px"></span><div style="flex:1"><b>' + esc(s.name) + '</b><div class="small muted">' + esc(s.address || 'Adresse à compléter') + ' · ' + esc(s.hours || '') + '</div><div class="tiny muted">Ouvert : ' + (s.open || []).map((i) => DAYS[i]).join(', ') + ' · effectif minimum ' + esc(s.minStaff) + '</div></div><button class="btn sm" data-a="salonedit" data-id="' + esc(s.id) + '">Modifier</button></div>').join('') + '</div><button class="btn" style="margin-top:12px" data-a="salonedit">+ Ajouter un salon</button></section>'
-    + '<section class="card"><h2>Règles</h2><div class="list small"><span>Heures maximum par semaine : <b>' + esc(S.settings.maxWeekHours) + ' h</b></span><span>Repos minimum entre deux journées : <b>' + esc(S.settings.minRestHours) + ' h</b></span><span>Les collaborateurs voient le planning de leur équipe : <b>' + (S.settings.staffSeeOthers ? 'oui' : 'non') + '</b></span><span>Congés payés : comptés en jours ouvrables (lundi au samedi, hors jours fériés)</span></div><button class="btn" style="margin-top:12px" data-a="rules">Modifier les règles</button></section>'
-    + '<section class="card"><h2>Données</h2><p class="small muted">' + (mode === 'db' ? 'Les données sont partagées en temps réel entre toutes les personnes qui ouvrent ce lien (accès « Contributeur » nécessaire pour modifier).' : 'Mode local : les données restent dans ce navigateur.') + '</p><div class="row"><button class="btn" data-a="exportall">Exporter toutes les données</button>' + (mode === 'local' ? '<button class="btn danger" data-a="reset">Réinitialiser les données d’exemple</button>' : '') + '<button class="btn danger" data-a="clearnotifs">Effacer les notifications lues</button></div></section>'
-    + '</div>';
+function equipe() {
+  return '<div class="bar"><h1>Équipe</h1><span class="grow"></span><button class="btn white" data-a="person">Ajouter un employé</button></div><div class="grid g2">'
+    + D.salons.map((s) => '<div class="card"><div class="row" style="margin-bottom:6px"><span class="dot" style="background:' + s.color + '"></span><h2 style="margin:0" class="grow">' + esc(s.name) + '</h2><button class="btn sm ghost" data-a="salonedit" data-id="' + s.id + '">Modifier</button></div><p class="small muted" style="margin:0 0 8px">Au moins ' + s.min + ' personnes par jour</p><div class="list">'
+      + (D.people.filter((p) => p.salon === s.id).map((p) => '<div class="li"><span class="av" style="background:' + p.color + '">' + esc(ini(p)) + '</span><div class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b><div class="small muted">' + p.hours + ' h par semaine</div></div><button class="btn sm ghost" data-a="person" data-id="' + p.id + '">Modifier</button></div>').join('') || '<p class="empty">Personne pour l’instant.</p>')
+      + '</div></div>').join('') + '</div>'
+    + '<div class="card" style="margin-top:16px"><div class="row"><div class="grow"><b>Données d’exemple</b><div class="small muted">Les données sont enregistrées dans ce navigateur.</div></div><button class="btn sm danger" data-a="reset">Tout effacer et recommencer</button></div></div>';
 }
 
-/* ---------- Espace collaborateur ---------- */
-function homeView() {
-  const pid = session.personId, p = person(pid), t = today(), W = mondayOf(t);
-  const mine = arr('shifts').filter((s) => s.personId === pid && s.status === 'published' && s.date >= t).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
-  const nx = mine[0], b = balance(pid), props = arr('shifts').filter((s) => s.personId === pid && s.status === 'proposed');
-  const days = Array.from({ length: 6 }, (_, i) => addDays(W, i));
-  const pendingN = arr('leaves').filter((l) => l.personId === pid && l.status === 'pending').length;
-  return '<div style="max-width:560px;margin:0 auto"><p class="muted small" style="margin:0">' + esc(fmtLong(t)) + '</p><h1 style="margin-bottom:16px">Bonjour ' + esc(p.first) + '</h1>'
-    + props.map((s) => '<section class="card" style="margin-bottom:12px;border-color:var(--acc)"><h2>Proposition de remplacement</h2><p class="small" style="margin:0 0 10px">' + esc(sname(s.salonId)) + ', ' + esc(fmtLong(s.date)) + ', ' + esc(s.start) + ' – ' + esc(s.end) + '</p><div class="row"><button class="btn acc" data-a="propyes" data-id="' + esc(s.id) + '">Accepter</button><button class="btn" data-a="propno" data-id="' + esc(s.id) + '">Refuser</button></div></section>').join('')
-    + '<section class="deep" style="margin-bottom:14px"><div class="row between"><span class="pill" style="background:rgba(255,255,255,.1);border-color:transparent;color:#fff">' + (nx ? (nx.date === t ? 'Aujourd’hui' : esc(fmt(nx.date))) : 'Prochain créneau') + '</span>' + (nx ? '<span class="row small muted"><span class="dot" style="background:' + esc(scolor(nx.salonId)) + '"></span>' + esc(sname(nx.salonId)) + '</span>' : '') + '</div>' + (nx ? '<div style="font-size:34px;font-weight:600;letter-spacing:-.02em;margin-top:8px">' + esc(nx.start) + ' – ' + esc(nx.end) + '</div><div class="small muted">Pause ' + (Number(nx.pause) || 0) + ' min · ' + fmtH(hrs(nx)) + ' de travail</div>' : '<p class="muted">Aucun créneau publié à venir.</p>') + '</section>'
-    + '<section style="margin-bottom:14px"><div class="row between"><h2>Ma semaine</h2><a href="#mon-planning" class="small" style="color:var(--acc-ink)">Tout voir</a></div><div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">' + days.map((d) => { const s = arr('shifts').filter((x) => x.personId === pid && x.date === d && x.status === 'published'); const lv = leaveOn(pid, d); return '<div class="card" style="padding:8px 4px;text-align:center;border-radius:16px;' + (d === t ? 'border-color:var(--acc)' : '') + '"><div class="tiny muted">' + DAYS[wd(d)] + '</div><div style="font-weight:600">' + parse(d).getDate() + '</div><div class="tiny">' + (lv ? 'Congé' : s.length ? esc(s[0].start.replace(':00', '') + '–' + s[0].end.replace(':00', '')) : '<span class="muted">Repos</span>') + '</div></div>'; }).join('') + '</div></section>'
-    + '<section class="card row between" style="margin-bottom:14px"><div><div class="small muted">Congés payés restants</div><div style="font-size:26px;font-weight:600">' + b.left + ' jours</div>' + (pendingN ? '<div class="tiny warn">' + pendingN + ' demande' + (pendingN > 1 ? 's' : '') + ' en attente</div>' : '') + '</div><button class="btn pri" data-a="newleave">Demander</button></section>'
-    + '<section><h2>Dernières nouvelles</h2>' + notifList(3) + '</section></div>';
+function meView() {
+  if (!P(ui.me)) ui.me = D.people[0] ? D.people[0].id : null;
+  const p = P(ui.me); if (!p) return '<p class="empty">Aucun employé.</p>';
+  const W = ui.week, t = today();
+  const days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i));
+  const tot = D.shifts.filter((x) => x.pid === p.id && monday(x.date) === W && x.pub).reduce((a, x) => a + hours(x), 0);
+  const mine = D.leaves.filter((l) => l.pid === p.id).sort((a, b) => b.start.localeCompare(a.start));
+  return '<div class="me"><div class="f"><label for="me">Je suis</label><select id="me" data-c="me">' + D.people.map((x) => '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.first + ' ' + x.last) + '</option>').join('') + '</select></div>'
+    + '<div class="bar" style="margin-top:10px"><h1>Ma semaine</h1><span class="grow"></span><span class="muted">' + fmtH(tot) + '</span></div><div class="bar">' + weekBar() + '</div>'
+    + days.map((d) => { const sh = shiftsOf(p.id, d).filter((x) => x.pub), lv = leaveOn(p.id, d); return '<div class="day' + (d === t ? ' today' : '') + '"><div class="d"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div><div class="grow">' + (lv ? '<div class="h" style="color:var(--green)">Congé</div>' : sh.length ? sh.map((x) => '<div class="h">' + hh(x.start) + ' – ' + hh(x.end) + '</div><div class="small muted">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · pause ' + x.pause + ' min</div>').join('') : '<div class="h off">' + (isOpen(d) ? 'Repos' : 'Fermé') + '</div>') + '</div></div>'; }).join('')
+    + '<div class="bar" style="margin-top:26px"><h2 style="margin:0" class="grow">Mes congés</h2><button class="btn white" data-a="newleave" data-p="' + p.id + '">Demander un congé</button></div>'
+    + '<div class="card"><div class="list">' + (mine.length ? mine.map((l) => '<div class="li"><div class="grow"><b>' + esc(dShort(l.start)) + ' → ' + esc(dShort(l.end)) + '</b><div class="small muted">' + esc(LTYPES[l.type]) + '</div></div><span class="pillst ' + ({ ok: 'ok', no: 'no', wait: 'wait' }[l.status]) + '">' + ({ ok: 'Accepté', no: 'Refusé', wait: 'En attente' }[l.status]) + '</span></div>').join('') : '<p class="empty">Aucune demande.</p>') + '</div></div></div>';
 }
-function myPlanView() {
-  const pid = session.personId, p = person(pid), W = ui.week, days = Array.from({ length: 7 }, (_, i) => addDays(W, i));
-  const team = S.settings.staffSeeOthers ? activePeople().filter((x) => x.id !== pid && (x.salons || []).includes(p.mainSalon)) : [];
-  return '<div style="max-width:720px;margin:0 auto"><div class="row between" style="margin-bottom:14px"><h1>Mon planning</h1><div class="row"><button class="btn ic" data-a="week" data-n="-7" aria-label="Semaine précédente">‹</button><strong class="small">' + esc(fmt(W)) + ' → ' + esc(fmt(addDays(W, 6))) + '</strong><button class="btn ic" data-a="week" data-n="7" aria-label="Semaine suivante">›</button></div></div>'
-    + '<div class="list">' + days.map((d) => { const s = arr('shifts').filter((x) => x.personId === pid && x.date === d && x.status === 'published').sort((a, b) => mins(a.start) - mins(b.start)); const lv = leaveOn(pid, d); const others = team.map((x) => { const xs = arr('shifts').filter((y) => y.personId === x.id && y.date === d && y.status === 'published' && y.salonId === p.mainSalon); return xs.length ? esc(x.first) + ' ' + esc(xs[0].start) + '–' + esc(xs[0].end) : ''; }).filter(Boolean); return '<div class="item"><div style="width:64px"><div class="tiny muted">' + DAYS[wd(d)] + '</div><div style="font-weight:600;font-size:18px">' + parse(d).getDate() + '</div></div><div style="flex:1">' + (lv ? '<b>Congé</b>' : s.length ? s.map((x) => '<div><b>' + esc(x.start) + ' – ' + esc(x.end) + '</b> <span class="small muted">' + esc(sname(x.salonId)) + ' · pause ' + (Number(x.pause) || 0) + ' min</span></div>').join('') : '<span class="muted">Repos</span>') + (others.length ? '<div class="tiny muted" style="margin-top:4px">Équipe : ' + others.join(' · ') + '</div>' : '') + '</div></div>'; }).join('') + '</div>'
-    + (isPublished(p.mainSalon, W) ? '' : '<p class="small muted">Le planning de cette semaine n’est pas encore publié par votre responsable.</p>') + '</div>';
-}
-function myLeavesView() {
-  const pid = session.personId, b = balance(pid);
-  const ls = arr('leaves').filter((l) => l.personId === pid).sort((a, x) => (x.createdAt || 0) - (a.createdAt || 0));
-  const ST = { pending: 'En attente', approved: 'Acceptée', refused: 'Refusée', cancelled: 'Annulée' };
-  return '<div style="max-width:620px;margin:0 auto"><h1 style="margin-bottom:16px">Mes congés</h1>'
-    + '<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px">' + [['Acquis', b.acq], ['Pris', b.taken], ['En attente', b.pend], ['Restants', b.left]].map(([l, v]) => '<div class="card kpi" style="padding:12px"><span class="tiny muted">' + l + '</span><b style="font-size:22px">' + v + '</b></div>').join('') + '</div>'
-    + '<div class="row" style="margin-bottom:16px"><button class="btn pri" data-a="newleave">Demander un congé</button><button class="btn" data-a="newabsence">Déclarer une absence</button></div>'
-    + '<section class="card"><h2>Historique</h2>' + (ls.length ? '<div class="list">' + ls.map((l) => '<div class="item"><div style="flex:1"><b>' + esc(LEAVE_TYPES[l.type] || l.type) + '</b><div class="small">' + esc(fmt(l.start)) + ' → ' + esc(fmt(l.end)) + ' · ' + l.days + ' j</div>' + (l.reason ? '<div class="tiny muted">Motif : ' + esc(l.reason) + '</div>' : '') + '</div><div style="text-align:right"><span class="pill' + (l.status === 'refused' ? ' warn' : '') + '">' + esc(ST[l.status] || l.status) + '</span>' + (l.status === 'pending' ? '<div><button class="btn sm" style="margin-top:6px" data-a="cancelleave" data-id="' + esc(l.id) + '">Annuler</button></div>' : '') + '</div></div>').join('') + '</div>' : '<p class="muted small">Aucune demande pour l’instant.</p>') + '</section></div>';
-}
-function notifList(n) { const ns = myNotifs().slice(0, n); return ns.length ? '<div class="list">' + ns.map((x) => '<div class="item' + (x.read ? '' : ' unread') + '"><span class="dot" style="background:' + (x.read ? 'var(--line)' : 'var(--acc)') + ';margin-top:7px"></span><div style="flex:1"><div class="small">' + esc(x.text) + '</div><div class="tiny muted">' + esc(new Date(x.at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</div></div>' + (x.read ? '' : '<button class="btn sm" data-a="read" data-id="' + esc(x.id) + '">Lu</button>') + '</div>').join('') + '</div>' : '<p class="muted small">Aucune notification.</p>'; }
-function notifView() { const un = myNotifs().filter((n) => !n.read).length; return '<div style="max-width:720px;margin:0 auto"><div class="row between" style="margin-bottom:16px"><h1>Notifications</h1>' + (un ? '<button class="btn" data-a="readall">Tout marquer comme lu</button>' : '') + '</div>' + notifList(100) + '</div>'; }
 
 /* ---------- Fenêtres ---------- */
-function openModal(html) { dlg.innerHTML = '<div class="modal">' + html + '</div>'; if (!dlg.open) dlg.showModal(); const f = dlg.querySelector('input,select,textarea,button'); if (f) f.focus(); }
-function closeModal() { if (dlg.open) dlg.close(); dlg.innerHTML = ''; }
-const opt = (v, l, sel) => '<option value="' + esc(v) + '"' + (sel ? ' selected' : '') + '>' + esc(l) + '</option>';
-
-function shiftModal(sh) {
-  const editable = mySalons().filter((s) => canSalon(s.id));
-  const ppl = activePeople().filter((p) => editable.some((s) => (p.salons || []).includes(s.id)) || p.canWorkElsewhere || p.id === sh.personId);
-  openModal('<h2 id="dlg-title">' + (sh.id ? 'Modifier le créneau' : 'Nouveau créneau') + '</h2><form data-f="shift" data-id="' + esc(sh.id || '') + '">'
-    + '<div class="f"><label for="f-p">Collaborateur</label><select id="f-p" name="personId" required>' + ppl.map((p) => opt(p.id, p.first + ' ' + p.last + ' · ' + sname(p.mainSalon), p.id === sh.personId)).join('') + '</select></div>'
-    + '<div class="f2"><div class="f"><label for="f-s">Salon</label><select id="f-s" name="salonId">' + editable.map((s) => opt(s.id, s.name, s.id === sh.salonId)).join('') + '</select></div><div class="f"><label for="f-d">Date</label><input id="f-d" type="date" name="date" required value="' + esc(sh.date || '') + '"></div></div>'
-    + '<div class="f2"><div class="f"><label for="f-a">Début</label><input id="f-a" type="time" name="start" required value="' + esc(hm(sh.start || '9:00')) + '"></div><div class="f"><label for="f-b">Fin</label><input id="f-b" type="time" name="end" required value="' + esc(hm(sh.end || '17:30')) + '"></div><div class="f"><label for="f-z">Pause (min)</label><input id="f-z" type="number" min="0" max="240" step="5" name="pause" value="' + esc(sh.pause ?? 60) + '"></div></div>'
-    + '<div id="f-warn"></div>'
-    + '<div class="row between" style="margin-top:8px"><div>' + (sh.id ? '<button type="button" class="btn danger" data-a="delshift" data-id="' + esc(sh.id) + '">Supprimer</button>' : '') + '</div><div class="row"><button type="button" class="btn" data-a="close">Annuler</button><button class="btn pri" type="submit">Enregistrer</button></div></div></form>');
-  refreshWarn();
+function openM(html) { dlg.innerHTML = '<div class="modal">' + html + '</div>'; if (!dlg.open) dlg.showModal(); }
+function closeM() { if (dlg.open) dlg.close(); }
+const head = (title, sub) => '<div class="row" style="align-items:flex-start"><div class="grow"><h2 id="dlg-t">' + esc(title) + '</h2>' + (sub ? '<p class="muted small" style="margin:4px 0 0">' + esc(sub) + '</p>' : '') + '</div><button class="round" data-a="close" aria-label="Fermer">×</button></div>';
+function cellModal(pid, sid, date) {
+  const cur = shiftsOf(pid, date).find((x) => x.sid === sid);
+  openM(head(name(pid), dLong(date) + ' · ' + SAL(sid).name)
+    + '<div class="presets">' + PRESETS.map(([n, a, b, z]) => '<button class="preset' + (cur && cur.start === a && cur.end === b ? ' on' : '') + '" data-a="preset" data-p="' + pid + '" data-s="' + sid + '" data-d="' + date + '" data-start="' + a + '" data-end="' + b + '" data-pause="' + z + '"><b>' + n + '</b><span>' + hh(a) + ' – ' + hh(b) + '</span></button>').join('') + '</div>'
+    + '<div class="sep">ou horaire libre</div>'
+    + '<form data-f="shift" data-p="' + pid + '" data-s="' + sid + '" data-d="' + date + '"><div class="f2"><div class="f"><label for="fa">Début</label><input id="fa" name="start" type="time" required value="' + (cur ? cur.start : '09:00') + '"></div><div class="f"><label for="fb">Fin</label><input id="fb" name="end" type="time" required value="' + (cur ? cur.end : '17:30') + '"></div><div class="f"><label for="fz">Pause (min)</label><input id="fz" name="pause" type="number" min="0" step="5" value="' + (cur ? cur.pause : 60) + '"></div></div>'
+    + '<div class="row" style="margin-top:4px">' + (cur ? '<button type="button" class="btn danger" data-a="rest" data-p="' + pid + '" data-s="' + sid + '" data-d="' + date + '">Mettre en repos</button>' : '') + '<span class="grow"></span><button class="btn white" type="submit">Valider</button></div></form>');
 }
-function formShift(form) { const fd = new FormData(form); return { personId: fd.get('personId'), salonId: fd.get('salonId'), date: fd.get('date'), start: short(fd.get('start')), end: short(fd.get('end')), pause: Number(fd.get('pause')) || 0 }; }
-function refreshWarn() {
-  const form = dlg.querySelector('form[data-f="shift"]'), box = dlg.querySelector('#f-warn'); if (!form || !box) return;
-  const c = conflicts({ ...formShift(form), id: form.dataset.id || '__new' });
-  box.innerHTML = c.length ? '<div class="item" style="background:var(--warn-bg);border-color:transparent;margin-bottom:8px"><div class="small warn"><b>À vérifier avant d’enregistrer</b><ul style="margin:6px 0 0;padding-left:18px">' + c.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div></div><label class="check"><input type="checkbox" name="force"> Je confirme ce créneau malgré ces alertes</label>' : '';
+function setShift(pid, sid, date, start, end, pause) {
+  if (mins(end) <= mins(start)) { toast('L’heure de fin doit être après le début.'); return; }
+  const cur = D.shifts.find((x) => x.pid === pid && x.sid === sid && x.date === date);
+  if (cur) Object.assign(cur, { start, end, pause: Number(pause) || 0, pub: false });
+  else D.shifts.push({ id: uid(), pid, sid, date, start, end, pause: Number(pause) || 0, pub: false });
+  save(); closeM(); render();
+  const pb = problem(cur || D.shifts[D.shifts.length - 1]); if (pb) toast('Enregistré. Attention : ' + pb.toLowerCase() + '.');
+}
+function leaveModal(pid) {
+  const t = today();
+  openM(head(pid ? 'Demander un congé' : 'Ajouter un congé')
+    + '<form data-f="leave" style="margin-top:16px">' + (pid ? '<input type="hidden" name="pid" value="' + pid + '">' : '<div class="f"><label for="lp">Employé</label><select id="lp" name="pid">' + D.people.map((p) => '<option value="' + p.id + '">' + esc(p.first + ' ' + p.last) + '</option>').join('') + '</select></div>')
+    + '<div class="f2"><div class="f"><label for="ls">Du</label><input id="ls" name="start" type="date" required value="' + t + '"></div><div class="f"><label for="le">Au</label><input id="le" name="end" type="date" required value="' + t + '"></div></div>'
+    + '<div class="f"><label for="lt">Type</label><select id="lt" name="type">' + Object.entries(LTYPES).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select></div>'
+    + '<div class="f"><label for="ln">Message (facultatif)</label><input id="ln" name="note" maxlength="200"></div>'
+    + '<div class="row"><span class="grow"></span><button class="btn white" type="submit">' + (pid ? 'Envoyer la demande' : 'Ajouter') + '</button></div></form>');
+}
+function personModal(id) {
+  const p = id ? P(id) : { first: '', last: '', salon: ui.salon !== 'all' ? ui.salon : D.salons[0].id, hours: 35 };
+  openM(head(id ? 'Modifier l’employé' : 'Nouvel employé') + '<form data-f="person" data-id="' + (id || '') + '" style="margin-top:16px"><div class="f2"><div class="f"><label for="pf">Prénom</label><input id="pf" name="first" required value="' + esc(p.first) + '"></div><div class="f"><label for="pl">Nom</label><input id="pl" name="last" value="' + esc(p.last) + '"></div></div>'
+    + '<div class="f2"><div class="f"><label for="ps">Salon</label><select id="ps" name="salon">' + D.salons.map((s) => '<option value="' + s.id + '"' + (s.id === p.salon ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></div><div class="f"><label for="ph">Heures par semaine</label><input id="ph" name="hours" type="number" min="1" max="48" required value="' + p.hours + '"></div></div>'
+    + '<div class="row">' + (id ? '<button type="button" class="btn danger" data-a="delperson" data-id="' + id + '">Supprimer</button>' : '') + '<span class="grow"></span><button class="btn white" type="submit">Enregistrer</button></div></form>');
 }
 
 /* ---------- Actions ---------- */
 const A = {
-  login(d) { session = { role: d.role, personId: d.person || null, salonId: d.salon || null }; saveSession(); location.hash = ''; render(); },
-  logout() { session = null; saveSession(); render(); },
-  seed() { installSeed(); },
-  salon(d) { ui.salon = d.salon; render(); },
-  status(d) { ui.status = d.s; render(); },
-  week(d) { ui.week = addDays(ui.week, Number(d.n)); ui.month = null; ui.selected = null; render(); },
-  today() { ui.week = mondayOf(today()); ui.month = null; render(); },
-  month(d) { const m = parse(ui.month || ui.week.slice(0, 8) + '01'); m.setDate(1); m.setMonth(m.getMonth() + Number(d.n)); ui.month = ymd(m); render(); },
-  gotoWeek(d) { ui.week = mondayOf(d.date); ui.selected = null; render(); },
-  view(d) { ui.view = d.v; render(); },
-  sel(d) { ui.selected = ui.selected === d.id ? null : d.id; render(); },
-  unsel() { ui.selected = null; render(); },
-  close() { closeModal(); },
-  newshift(d) { const sid = d.salon || (ui.salon !== 'all' ? ui.salon : (mySalons().find((s) => canSalon(s.id)) || {}).id); const p = d.person || (activePeople().find((x) => (x.salons || []).includes(sid)) || {}).id; shiftModal({ personId: p, salonId: sid, date: d.date || ui.week, start: d.start || '09:00', end: d.start ? pad(Math.min(20, Number(d.start.slice(0, 2)) + 8)) + ':00' : '17:30', pause: 60 }); },
-  editshift(d) { const sh = S.shifts[d.id]; if (!sh) return; if (!canSalon(sh.salonId)) { toast('Ce créneau appartient à un autre salon.'); return; } shiftModal(sh); },
-  async delshift(d) { const sh = S.shifts[d.id]; if (!sh) return; closeModal(); if (ui.selected === sh.id) ui.selected = null; await del('shifts', sh.id); if (sh.status === 'published') notify(sh.personId, 'Votre créneau du ' + fmt(sh.date) + ' (' + sh.start + '–' + sh.end + ', ' + sname(sh.salonId) + ') a été supprimé.'); log('Créneau supprimé : ' + pname(sh.personId) + ', ' + fmt(sh.date) + ' ' + sh.start + '–' + sh.end + ' (' + sname(sh.salonId) + ').'); },
-  async dup() {
-    const W = ui.week, P = addDays(W, -7), sids = mySalons().filter((s) => canSalon(s.id) && (ui.salon === 'all' || s.id === ui.salon)).map((s) => s.id);
-    const src = arr('shifts').filter((s) => sids.includes(s.salonId) && mondayOf(s.date) === P && live(s) && s.status !== 'proposed');
-    let n = 0, skip = 0;
-    for (const s of src) { const date = addDays(s.date, 7); if (shiftsOf(s.personId, date).some((o) => o.salonId === s.salonId) || leaveOn(s.personId, date)) { skip++; continue; } await put('shifts', { id: uid(), personId: s.personId, salonId: s.salonId, date, start: s.start, end: s.end, pause: s.pause, status: 'draft' }); n++; }
-    if (n) log(n + ' créneaux copiés depuis la semaine du ' + fmt(P) + ' (' + sids.map(sname).join(', ') + ').');
-    toast(n ? n + ' créneaux ajoutés en brouillon' + (skip ? ', ' + skip + ' ignorés (déjà planifiés ou en congé)' : '') : 'Rien à copier depuis la semaine précédente.');
-  },
+  tab(d) { ui.tab = d.v; saveUi(); render(); },
+  mode(d) { ui.mode = d.v; saveUi(); render(); },
+  salon(d) { ui.salon = d.v; saveUi(); render(); },
+  week(d) { ui.week = addDays(ui.week, Number(d.n)); render(); },
+  thisweek() { ui.week = monday(today()); render(); },
+  close() { closeM(); },
+  cell(d) { cellModal(d.p, d.s, d.d); },
+  preset(d) { setShift(d.p, d.s, d.d, d.start, d.end, d.pause); },
+  rest(d) { D.shifts = D.shifts.filter((x) => !(x.pid === d.p && x.sid === d.s && x.date === d.d)); save(); closeM(); render(); toast('Jour de repos.'); },
   publish() {
-    const W = ui.week, sids = mySalons().filter((s) => canSalon(s.id) && (ui.salon === 'all' || s.id === ui.salon)).map((s) => s.id);
-    const al = weekAlerts(W, sids);
-    openModal('<h2 id="dlg-title">Publier la semaine du ' + esc(fmt(W)) + '</h2><p class="small">Salons : ' + esc(sids.map(sname).join(', ')) + '. Chaque collaborateur concerné recevra une notification.</p>' + (al.length ? '<div class="item" style="background:var(--warn-bg);border-color:transparent"><div class="small warn"><b>' + al.length + ' alerte' + (al.length > 1 ? 's' : '') + ' restante' + (al.length > 1 ? 's' : '') + '</b><ul style="margin:6px 0 0;padding-left:18px">' + al.map((a) => '<li>' + esc(a.text) + '</li>').join('') + '</ul></div></div><label class="check"><input type="checkbox" id="pubforce"> Publier quand même (sera noté dans le journal)</label>' : '<p class="small" style="color:var(--acc-ink)">Aucun conflit détecté.</p>') + '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn" data-a="close">Annuler</button><button class="btn pri" data-a="dopublish" data-n="' + al.length + '">Publier</button></div>');
+    const W = ui.week, list = D.shifts.filter((s) => monday(s.date) === W && !s.pub && (ui.salon === 'all' || s.sid === ui.salon));
+    if (!list.length) { toast('Tout est déjà publié pour cette semaine.'); return; }
+    const pbs = list.filter((s) => problem(s));
+    openM(head('Publier la semaine ?', list.length + ' horaire' + (list.length > 1 ? 's' : '') + ' à envoyer à l’équipe')
+      + (pbs.length ? '<div class="notice" style="margin-top:16px">' + pbs.map((s) => esc(name(s.pid) + ', ' + dLong(s.date) + ' : ' + problem(s))).join('<br>') + '</div>' : '<p class="small" style="color:var(--green);margin:16px 0">Aucun problème détecté.</p>')
+      + '<div class="row"><span class="grow"></span><button class="btn ghost" data-a="close">Plus tard</button><button class="btn white" data-a="dopublish">Publier</button></div>');
   },
-  async dopublish(d) {
-    if (Number(d.n) && !(dlg.querySelector('#pubforce') || {}).checked) { toast('Cochez la case pour publier malgré les alertes.'); return; }
-    const W = ui.week, sids = mySalons().filter((s) => canSalon(s.id) && (ui.salon === 'all' || s.id === ui.salon)).map((s) => s.id);
-    closeModal();
-    const drafts = arr('shifts').filter((s) => sids.includes(s.salonId) && mondayOf(s.date) === W && s.status === 'draft');
-    for (const s of drafts) await put('shifts', { ...s, status: 'published' });
-    for (const sid of sids) await put('pubs', { id: sid + '_' + W, salonId: sid, week: W, at: Date.now(), by: whoAmI() });
-    const ppl = new Set(arr('shifts').filter((s) => sids.includes(s.salonId) && mondayOf(s.date) === W && s.status === 'published').map((s) => s.personId));
-    ppl.forEach((pid) => notify(pid, 'Le planning de la semaine du ' + fmt(W) + ' est publié.'));
-    log('Planning de la semaine du ' + fmt(W) + ' publié (' + sids.map(sname).join(', ') + ')' + (Number(d.n) ? ' malgré ' + d.n + ' alerte(s).' : '.'));
-    toast('Planning publié, ' + ppl.size + ' personne' + (ppl.size > 1 ? 's' : '') + ' notifiée' + (ppl.size > 1 ? 's' : '') + '.');
+  dopublish() { const W = ui.week; let n = 0; D.shifts.forEach((s) => { if (monday(s.date) === W && !s.pub && (ui.salon === 'all' || s.sid === ui.salon)) { s.pub = true; n++; } }); save(); closeM(); render(); toast('Planning publié : ' + n + ' horaire' + (n > 1 ? 's' : '') + ' envoyé' + (n > 1 ? 's' : '') + '.'); },
+  copy() {
+    const W = ui.week, prev = addDays(W, -7);
+    const src = D.shifts.filter((s) => monday(s.date) === prev && (ui.salon === 'all' || s.sid === ui.salon));
+    let n = 0;
+    src.forEach((s) => { const date = addDays(s.date, 7); if (D.shifts.some((x) => x.pid === s.pid && x.date === date) || leaveOn(s.pid, date)) return; D.shifts.push({ ...s, id: uid(), date, pub: false }); n++; });
+    save(); render(); toast(n ? n + ' horaire' + (n > 1 ? 's' : '') + ' copié' + (n > 1 ? 's' : '') + '. Vérifiez puis publiez.' : 'Rien à copier depuis la semaine dernière.');
   },
-  export() {
-    const W = ui.week, sids = mySalons().filter((s) => ui.salon === 'all' || s.id === ui.salon).map((s) => s.id);
-    const rows = arr('shifts').filter((s) => sids.includes(s.salonId) && mondayOf(s.date) === W && live(s)).sort((a, b) => (a.salonId + a.date + a.start).localeCompare(b.salonId + b.date + b.start));
-    const csv = ['Salon;Date;Collaborateur;Début;Fin;Pause (min);Heures;Statut'].concat(rows.map((s) => [sname(s.salonId), s.date, pname(s.personId), s.start, s.end, s.pause, String(Math.round(hrs(s) * 100) / 100).replace('.', ','), s.status].join(';'))).join('\n');
-    openModal('<h2 id="dlg-title">Exporter la semaine</h2><p class="small muted">Copiez ce texte et collez-le dans Excel ou Google Sheets (séparateur point-virgule).</p><div class="f"><textarea id="exp" rows="10" readonly aria-label="Données exportées">' + esc(csv) + '</textarea></div><div class="row" style="justify-content:flex-end"><button class="btn" data-a="close">Fermer</button><button class="btn pri" data-a="copy">Copier</button></div>');
-  },
-  exportall() { const o = {}; COLLS.forEach((c) => { o[c] = S[c]; }); o.settings = S.settings; openModal('<h2 id="dlg-title">Exporter toutes les données</h2><div class="f"><textarea id="exp" rows="10" readonly aria-label="Données exportées">' + esc(JSON.stringify(o, null, 1)) + '</textarea></div><div class="row" style="justify-content:flex-end"><button class="btn" data-a="close">Fermer</button><button class="btn pri" data-a="copy">Copier</button></div>'); },
-  async copy() { const t = dlg.querySelector('#exp'); try { await navigator.clipboard.writeText(t.value); toast('Copié.'); } catch (e) { t.select(); toast('Sélectionné : copiez avec Ctrl+C ou Cmd+C.'); } },
-  reset() { openModal('<h2 id="dlg-title">Réinitialiser ?</h2><p class="small">Toutes les données de ce navigateur seront remplacées par les données d’exemple.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="close">Annuler</button><button class="btn danger" data-a="doreset">Réinitialiser</button></div>'); },
-  doreset() { closeModal(); try { localStorage.removeItem('salons3-data'); } catch (e) {} startLocal(); toast('Données d’exemple rechargées.'); },
-  async clearnotifs() { const read = arr('notifs').filter((n) => n.read); for (const n of read) await del('notifs', n.id); toast(read.length + ' notification(s) effacée(s).'); },
-  approve(d) { const l = S.leaves[d.id]; if (!l) return; const affected = arr('shifts').filter((s) => s.personId === l.personId && s.date >= l.start && s.date <= l.end && live(s)); openModal('<h2 id="dlg-title">Accepter le congé de ' + esc(pname(l.personId)) + ' ?</h2><p class="small">' + esc(fmtLong(l.start)) + ' → ' + esc(fmtLong(l.end)) + ', ' + l.days + ' jours.</p>' + (affected.length ? '<p class="small warn">' + affected.length + ' créneau' + (affected.length > 1 ? 'x' : '') + ' prévu' + (affected.length > 1 ? 's' : '') + ' sur ces dates sera' + (affected.length > 1 ? 'ont' : '') + ' retiré' + (affected.length > 1 ? 's' : '') + ' du planning.</p>' : '') + '<div class="row" style="justify-content:flex-end"><button class="btn" data-a="close">Annuler</button><button class="btn acc" data-a="doapprove" data-id="' + esc(l.id) + '">Accepter</button></div>'); },
-  async doapprove(d) {
-    const l = S.leaves[d.id]; if (!l) return; closeModal();
-    await put('leaves', { ...l, status: 'approved', decidedBy: whoAmI(), decidedAt: Date.now() });
-    const affected = arr('shifts').filter((s) => s.personId === l.personId && s.date >= l.start && s.date <= l.end && live(s));
-    for (const s of affected) await del('shifts', s.id);
-    notify(l.personId, 'Votre congé du ' + fmt(l.start) + ' au ' + fmt(l.end) + ' est accepté.');
-    log('Congé de ' + pname(l.personId) + ' accepté (' + fmt(l.start) + ' → ' + fmt(l.end) + ')' + (affected.length ? ', ' + affected.length + ' créneau(x) retiré(s).' : '.'));
-    toast('Congé accepté.');
-  },
-  refuse(d) { const l = S.leaves[d.id]; if (!l) return; openModal('<h2 id="dlg-title">Refuser la demande de ' + esc(pname(l.personId)) + '</h2><form data-f="refuse" data-id="' + esc(l.id) + '"><div class="f"><label for="f-r">Motif (envoyé au collaborateur)</label><textarea id="f-r" name="reason" rows="3" required></textarea></div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-a="close">Annuler</button><button class="btn pri" type="submit">Refuser</button></div></form>'); },
-  newleave() {
-    openModal('<h2 id="dlg-title">Demander un congé</h2><form data-f="leave"><div class="f"><label for="f-t">Type</label><select id="f-t" name="type">' + Object.entries(LEAVE_TYPES).map(([k, l]) => opt(k, l)).join('') + '</select></div><div class="f2"><div class="f"><label for="f-1">Du</label><input id="f-1" type="date" name="start" required value="' + esc(addDays(today(), 7)) + '"></div><div class="f"><label for="f-2">Au</label><input id="f-2" type="date" name="end" required value="' + esc(addDays(today(), 7)) + '"></div></div><p id="f-days" class="small"></p><div class="f"><label for="f-c">Commentaire (facultatif)</label><textarea id="f-c" name="comment" rows="2"></textarea></div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-a="close">Annuler</button><button class="btn pri" type="submit">Envoyer la demande</button></div></form>');
-    refreshDays();
-  },
-  async cancelleave(d) { const l = S.leaves[d.id]; if (!l || l.status !== 'pending') return; await put('leaves', { ...l, status: 'cancelled' }); notifyManagers(person(l.personId).mainSalon, pname(l.personId) + ' a annulé sa demande de congé du ' + fmt(l.start) + '.'); log('Demande de congé annulée par ' + pname(l.personId) + '.'); },
-  newabsence() {
-    const ppl = role() === 'employee' ? [person(session.personId)] : activePeople().filter((p) => mySalons().some((s) => s.id === p.mainSalon));
-    openModal('<h2 id="dlg-title">Déclarer une absence</h2><form data-f="absence"><div class="f"><label for="f-ap">Collaborateur</label><select id="f-ap" name="personId">' + ppl.map((p) => opt(p.id, p.first + ' ' + p.last)).join('') + '</select></div><div class="f2"><div class="f"><label for="f-ad">Date</label><input id="f-ad" type="date" name="date" required value="' + esc(today()) + '"></div><div class="f"><label for="f-at">Type</label><select id="f-at" name="type">' + Object.entries(ABS_TYPES).map(([k, l]) => opt(k, l)).join('') + '</select></div></div><p class="tiny muted">Le motif médical n’est visible que par la direction ; les collègues voient seulement « Absent ».</p><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-a="close">Annuler</button><button class="btn pri" type="submit">Enregistrer</button></div></form>');
-  },
-  async read(d) { const n = S.notifs[d.id]; if (n && !n.read) await put('notifs', { ...n, read: true }); },
-  async readall() { for (const n of myNotifs().filter((x) => !x.read)) await put('notifs', { ...n, read: true }); },
-  replace(d) {
-    const sid = d.salon, date = d.date;
-    const cands = activePeople().filter((p) => !(p.salons || []).includes(sid) && p.canWorkElsewhere && !leaveOn(p.id, date) && !absenceOn(p.id, date));
-    openModal('<h2 id="dlg-title">Remplaçant pour ' + esc(sname(sid)) + ', ' + esc(fmt(date)) + '</h2><p class="small muted">Personnes des autres salons autorisées à remplacer, sans congé ni absence ce jour-là. Leurs créneaux du jour sont indiqués.</p>'
-      + '<form data-f="replace" data-salon="' + esc(sid) + '" data-date="' + esc(date) + '">' + (cands.length ? '<div class="list" style="margin-bottom:12px">' + cands.map((p, i) => { const sh = shiftsOf(p.id, date); return '<label class="item" style="cursor:pointer"><input type="radio" name="personId" value="' + esc(p.id) + '"' + (i === 0 ? ' checked' : '') + ' style="width:20px;height:20px"><div><b>' + esc(p.first + ' ' + p.last) + '</b> <span class="small muted">' + esc(sname(p.mainSalon)) + ' · ' + esc(p.job) + '</span><div class="tiny ' + (sh.length ? 'warn' : 'muted') + '">' + (sh.length ? 'Déjà planifié : ' + sh.map((x) => esc(x.start) + '–' + esc(x.end) + ' (' + esc(sname(x.salonId)) + ')').join(', ') : 'Libre ce jour-là') + '</div></div></label>'; }).join('') + '</div><div class="f2"><div class="f"><label for="f-ra">Début</label><input id="f-ra" type="time" name="start" value="09:00" required></div><div class="f"><label for="f-rb">Fin</label><input id="f-rb" type="time" name="end" value="18:00" required></div><div class="f"><label for="f-rz">Pause (min)</label><input id="f-rz" type="number" name="pause" value="60" min="0" step="5"></div></div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-a="close">Annuler</button><button class="btn pri" type="submit">Proposer le remplacement</button></div>' : '<p class="muted">Aucune personne disponible. Autorisez des collaborateurs à travailler dans d’autres salons depuis Équipe.</p><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-a="close">Fermer</button></div>') + '</form>');
-  },
-  async propyes(d) { const s = S.shifts[d.id]; if (!s) return; const st = isPublished(s.salonId, mondayOf(s.date)) ? 'published' : 'draft'; await put('shifts', { ...s, status: st }); notifyManagers(s.salonId, pname(s.personId) + ' accepte le remplacement du ' + fmt(s.date) + ' (' + s.start + '–' + s.end + ').'); log(pname(s.personId) + ' accepte le remplacement au ' + sname(s.salonId) + ' le ' + fmt(s.date) + '.'); toast('Remplacement accepté, ajouté à votre planning.'); },
-  async propno(d) { const s = S.shifts[d.id]; if (!s) return; await del('shifts', s.id); notifyManagers(s.salonId, pname(s.personId) + ' refuse le remplacement du ' + fmt(s.date) + '.'); log(pname(s.personId) + ' refuse le remplacement au ' + sname(s.salonId) + ' le ' + fmt(s.date) + '.'); },
-  person(d) {
-    const p = d.id ? S.people[d.id] : { first: '', last: '', job: 'Coiffeur', mainSalon: (salonsList()[0] || {}).id, salons: [], canWorkElsewhere: false, manager: false, contract: 'CDI 35 h', leaveAcquired: 0, email: '', active: true };
-    openModal('<h2 id="dlg-title">' + (d.id ? 'Modifier ' + esc(p.first + ' ' + p.last) : 'Nouveau collaborateur') + '</h2><form data-f="person" data-id="' + esc(d.id || '') + '"><div class="f2"><div class="f"><label for="p-f">Prénom</label><input id="p-f" name="first" required value="' + esc(p.first) + '"></div><div class="f"><label for="p-l">Nom</label><input id="p-l" name="last" required value="' + esc(p.last) + '"></div></div><div class="f2"><div class="f"><label for="p-j">Poste</label><input id="p-j" name="job" value="' + esc(p.job) + '"></div><div class="f"><label for="p-c">Contrat</label><input id="p-c" name="contract" value="' + esc(p.contract) + '"></div></div><div class="f"><label for="p-e">E-mail (invitation à la version connectée)</label><input id="p-e" type="email" name="email" value="' + esc(p.email || '') + '"></div><div class="f2"><div class="f"><label for="p-m">Salon principal</label><select id="p-m" name="mainSalon">' + salonsList().map((s) => opt(s.id, s.name, s.id === p.mainSalon)).join('') + '</select></div><div class="f"><label for="p-a">Congés acquis (jours)</label><input id="p-a" type="number" name="leaveAcquired" min="0" step="0.5" value="' + esc(p.leaveAcquired) + '"></div></div><fieldset style="border:none;padding:0;margin:0 0 8px"><legend class="small muted">Salons secondaires</legend>' + salonsList().map((s) => '<label class="check"><input type="checkbox" name="sec" value="' + esc(s.id) + '"' + ((p.salons || []).includes(s.id) && s.id !== p.mainSalon ? ' checked' : '') + '> ' + esc(s.name) + '</label>').join('') + '</fieldset><label class="check"><input type="checkbox" name="canWorkElsewhere"' + (p.canWorkElsewhere ? ' checked' : '') + '> Peut remplacer dans les autres salons</label><label class="check"><input type="checkbox" name="manager"' + (p.manager ? ' checked' : '') + '> Responsable de son salon principal</label><label class="check"><input type="checkbox" name="active"' + (p.active !== false ? ' checked' : '') + '> Compte actif</label><div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn" data-a="close">Annuler</button><button class="btn pri" type="submit">Enregistrer</button></div></form>');
-  },
-  salonedit(d) {
-    const s = d.id ? S.salons[d.id] : { name: '', address: '', hours: '9:00 – 19:00', minStaff: 2, open: [0, 1, 2, 3, 4, 5], color: '#F0B062' };
-    openModal('<h2 id="dlg-title">' + (d.id ? 'Modifier ' + esc(s.name) : 'Nouveau salon') + '</h2><form data-f="salon" data-id="' + esc(d.id || '') + '"><div class="f"><label for="s-n">Nom</label><input id="s-n" name="name" required value="' + esc(s.name) + '"></div><div class="f"><label for="s-a">Adresse</label><input id="s-a" name="address" value="' + esc(s.address) + '"></div><div class="f2"><div class="f"><label for="s-h">Horaires</label><input id="s-h" name="hours" value="' + esc(s.hours) + '"></div><div class="f"><label for="s-m">Effectif minimum</label><input id="s-m" type="number" name="minStaff" min="0" value="' + esc(s.minStaff) + '"></div><div class="f"><label for="s-c">Couleur</label><input id="s-c" type="color" name="color" value="' + esc(s.color) + '"></div></div><fieldset style="border:none;padding:0;margin:0 0 8px"><legend class="small muted">Jours d’ouverture</legend><div class="row">' + DAYS.map((l, i) => '<label class="check"><input type="checkbox" name="open" value="' + i + '"' + ((s.open || []).includes(i) ? ' checked' : '') + '> ' + l + '</label>').join('') + '</div></fieldset><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-a="close">Annuler</button><button class="btn pri" type="submit">Enregistrer</button></div></form>');
-  },
-  rules() { const st = S.settings; openModal('<h2 id="dlg-title">Règles</h2><form data-f="rules"><div class="f2"><div class="f"><label for="r-w">Heures max par semaine</label><input id="r-w" type="number" name="maxWeekHours" min="1" value="' + esc(st.maxWeekHours) + '"></div><div class="f"><label for="r-r">Repos minimum (h)</label><input id="r-r" type="number" name="minRestHours" min="0" value="' + esc(st.minRestHours) + '"></div></div><label class="check"><input type="checkbox" name="staffSeeOthers"' + (st.staffSeeOthers ? ' checked' : '') + '> Les collaborateurs voient le planning de leur équipe</label><div class="row" style="justify-content:flex-end;margin-top:8px"><button type="button" class="btn" data-a="close">Annuler</button><button class="btn pri" type="submit">Enregistrer</button></div></form>'); }
+  newleave(d) { leaveModal(d.p); },
+  approve(d) { const l = D.leaves.find((x) => x.id === d.id); if (!l) return; l.status = 'ok'; const before = D.shifts.length; D.shifts = D.shifts.filter((s) => !(s.pid === l.pid && s.date >= l.start && s.date <= l.end)); save(); render(); const r = before - D.shifts.length; toast('Congé accepté' + (r ? ', ' + r + ' horaire' + (r > 1 ? 's' : '') + ' retiré' + (r > 1 ? 's' : '') + ' du planning' : '') + '.'); },
+  refuse(d) { const l = D.leaves.find((x) => x.id === d.id); if (!l) return; l.status = 'no'; save(); render(); toast('Demande refusée.'); },
+  delleave(d) { D.leaves = D.leaves.filter((x) => x.id !== d.id); save(); render(); },
+  person(d) { personModal(d.id); },
+  delperson(d) { const p = P(d.id); if (!p) return; openM(head('Supprimer ' + p.first + ' ?', 'Ses horaires et congés seront aussi supprimés.') + '<div class="row" style="margin-top:18px"><span class="grow"></span><button class="btn ghost" data-a="close">Annuler</button><button class="btn danger" data-a="dodelperson" data-id="' + p.id + '">Supprimer</button></div>'); },
+  dodelperson(d) { D.people = D.people.filter((p) => p.id !== d.id); D.shifts = D.shifts.filter((s) => s.pid !== d.id); D.leaves = D.leaves.filter((l) => l.pid !== d.id); save(); closeM(); render(); },
+  salonedit(d) { const s = SAL(d.id); openM(head('Modifier le salon') + '<form data-f="salon" data-id="' + s.id + '" style="margin-top:16px"><div class="f"><label for="sn">Nom</label><input id="sn" name="name" required value="' + esc(s.name) + '"></div><div class="f"><label for="sm">Personnes minimum par jour</label><input id="sm" name="min" type="number" min="0" max="20" value="' + s.min + '"></div><div class="row"><span class="grow"></span><button class="btn white" type="submit">Enregistrer</button></div></form>'); },
+  reset() { openM(head('Tout effacer ?', 'Le planning, l’équipe et les congés reviennent aux données d’exemple.') + '<div class="row" style="margin-top:18px"><span class="grow"></span><button class="btn ghost" data-a="close">Annuler</button><button class="btn danger" data-a="doreset">Tout effacer</button></div>'); },
+  doreset() { D = seed(); save(); closeM(); render(); toast('Données réinitialisées.'); },
 };
-function refreshDays() { const f = dlg.querySelector('form[data-f="leave"]'); if (!f) return; const a = f.start.value, b = f.end.value, out = dlg.querySelector('#f-days'); if (!a || !b || b < a) { out.textContent = 'La date de fin doit être après la date de début.'; return; } const n = countDays(a, b), bl = balance(session.personId); out.textContent = n + ' jour' + (n > 1 ? 's' : '') + ' ouvrable' + (n > 1 ? 's' : '') + ' décompté' + (n > 1 ? 's' : '') + (f.type.value === 'cp' ? ' · solde après validation : ' + (bl.left - n) + ' j' : ''); }
-
 const F = {
-  async shift(f, fd) {
-    const sh = { ...formShift(f) }; const id = f.dataset.id; const c = conflicts({ ...sh, id: id || '__new' });
-    if (!sh.salonId) { toast('Choisissez un salon.'); return; }
-    if (mins(sh.end) <= mins(sh.start)) { toast('L’heure de fin doit être après le début.'); return; }
-    if (c.length && !fd.get('force')) { toast('Cochez la confirmation pour enregistrer malgré les alertes.'); return; }
-    const old = id ? S.shifts[id] : null; const pub = isPublished(sh.salonId, mondayOf(sh.date));
-    const rec = { ...(old || {}), ...sh, id: id || uid(), status: old && old.status !== 'draft' ? old.status : (old ? 'draft' : 'draft') };
-    if (old && old.status === 'published') rec.status = 'published';
-    closeModal(); await put('shifts', rec);
-    if (rec.status === 'published') notify(rec.personId, 'Votre créneau du ' + fmt(rec.date) + ' a changé : ' + rec.start + '–' + rec.end + ' (' + sname(rec.salonId) + ').');
-    log((old ? 'Créneau modifié : ' : 'Créneau ajouté : ') + pname(rec.personId) + ', ' + fmt(rec.date) + ' ' + rec.start + '–' + rec.end + ' (' + sname(rec.salonId) + ')' + (c.length ? ' malgré : ' + c.join(' ; ') : '') + '.');
-    if (!old && pub) toast('Ajouté en brouillon : publiez la semaine pour prévenir la personne.');
-  },
-  async refuse(f, fd) { const l = S.leaves[f.dataset.id]; if (!l) return; const reason = String(fd.get('reason') || '').trim(); if (!reason) return; closeModal(); await put('leaves', { ...l, status: 'refused', reason, decidedBy: whoAmI(), decidedAt: Date.now() }); notify(l.personId, 'Votre demande de congé du ' + fmt(l.start) + ' est refusée. Motif : ' + reason); log('Congé de ' + pname(l.personId) + ' refusé (' + fmt(l.start) + ').'); },
-  async leave(f, fd) {
+  shift(f, fd) { setShift(f.dataset.p, f.dataset.s, f.dataset.d, fd.get('start'), fd.get('end'), fd.get('pause')); },
+  leave(f, fd) {
     const a = fd.get('start'), b = fd.get('end'); if (!a || !b || b < a) { toast('Vérifiez les dates.'); return; }
-    const pid = session.personId, p = person(pid), n = countDays(a, b);
-    if (!n) { toast('Aucun jour ouvrable sur cette période.'); return; }
-    closeModal(); await put('leaves', { id: uid(), personId: pid, type: fd.get('type'), start: a, end: b, days: n, comment: String(fd.get('comment') || '').trim(), status: 'pending', reason: '', createdAt: Date.now(), decidedBy: '' });
-    notifyManagers(p.mainSalon, 'Nouvelle demande de congé : ' + pname(pid) + ', ' + fmt(a) + ' → ' + fmt(b) + ' (' + n + ' j).');
-    log('Demande de congé de ' + pname(pid) + ' (' + fmt(a) + ' → ' + fmt(b) + ').'); toast('Demande envoyée à votre responsable.');
+    const mine = ui.mode === 'staff';
+    D.leaves.push({ id: uid(), pid: fd.get('pid'), start: a, end: b, type: fd.get('type'), status: mine ? 'wait' : 'ok', note: String(fd.get('note') || '').trim() });
+    if (!mine) D.shifts = D.shifts.filter((s) => !(s.pid === fd.get('pid') && s.date >= a && s.date <= b));
+    save(); closeM(); render(); toast(mine ? 'Demande envoyée au gérant.' : 'Congé ajouté.');
   },
-  async absence(f, fd) {
-    const pid = fd.get('personId'), date = fd.get('date'), type = fd.get('type'), p = person(pid); if (!p || !date) return;
-    closeModal(); await put('absences', { id: uid(), personId: pid, date, type, note: '', createdAt: Date.now() });
-    const label = type === 'retard' ? 'en retard' : 'absent(e)';
-    notify('mgr:' + p.mainSalon, pname(pid) + ' sera ' + label + ' le ' + fmt(date) + '.'); notify('direction', pname(pid) + ' : ' + (ABS_TYPES[type] || type).toLowerCase() + ' le ' + fmt(date) + ' (' + sname(p.mainSalon) + ').');
-    log('Absence enregistrée : ' + pname(pid) + ', ' + fmt(date) + '.'); toast('Absence enregistrée.');
+  person(f, fd) {
+    const o = { first: String(fd.get('first')).trim(), last: String(fd.get('last') || '').trim(), salon: fd.get('salon'), hours: Number(fd.get('hours')) || 35 };
+    if (f.dataset.id) Object.assign(P(f.dataset.id), o); else D.people.push({ id: uid(), color: COLORS[D.people.length % COLORS.length], ...o });
+    save(); closeM(); render();
   },
-  async replace(f, fd) {
-    const pid = fd.get('personId'), sid = f.dataset.salon, date = f.dataset.date; if (!pid) return;
-    const sh = { id: uid(), personId: pid, salonId: sid, date, start: short(fd.get('start')), end: short(fd.get('end')), pause: Number(fd.get('pause')) || 0, status: 'proposed' };
-    if (mins(sh.end) <= mins(sh.start)) { toast('L’heure de fin doit être après le début.'); return; }
-    closeModal(); await put('shifts', sh);
-    notify(pid, 'Proposition de remplacement : ' + sname(sid) + ', ' + fmt(date) + ', ' + sh.start + '–' + sh.end + '. Répondez depuis votre accueil.');
-    log('Remplacement proposé à ' + pname(pid) + ' pour ' + sname(sid) + ' le ' + fmt(date) + '.'); toast('Proposition envoyée à ' + pname(pid) + '.');
-  },
-  async person(f, fd) {
-    const id = f.dataset.id || uid(), old = S.people[id] || {}; const main = fd.get('mainSalon');
-    const salons = [main].concat(fd.getAll('sec').filter((s) => s !== main));
-    const rec = { ...old, id, first: String(fd.get('first')).trim(), last: String(fd.get('last')).trim(), job: String(fd.get('job')).trim(), contract: String(fd.get('contract')).trim(), email: String(fd.get('email')).trim(), mainSalon: main, salons, leaveAcquired: Number(fd.get('leaveAcquired')) || 0, canWorkElsewhere: !!fd.get('canWorkElsewhere'), manager: !!fd.get('manager'), active: !!fd.get('active') };
-    if (!rec.first || !rec.last) return; closeModal(); await put('people', rec); log((f.dataset.id ? 'Fiche modifiée : ' : 'Collaborateur ajouté : ') + rec.first + ' ' + rec.last + '.');
-  },
-  async salon(f, fd) {
-    const id = f.dataset.id || uid().slice(-6); const old = S.salons[id] || {};
-    const rec = { ...old, id, name: String(fd.get('name')).trim(), address: String(fd.get('address')).trim(), hours: String(fd.get('hours')).trim(), minStaff: Number(fd.get('minStaff')) || 0, color: fd.get('color'), open: fd.getAll('open').map(Number) };
-    if (!rec.name) return; closeModal(); await put('salons', rec); log((f.dataset.id ? 'Salon modifié : ' : 'Salon ajouté : ') + rec.name + '.');
-  },
-  async rules(f, fd) { closeModal(); await putSettings({ maxWeekHours: Number(fd.get('maxWeekHours')) || 48, minRestHours: Number(fd.get('minRestHours')) || 0, staffSeeOthers: !!fd.get('staffSeeOthers') }); log('Règles modifiées.'); }
+  salon(f, fd) { Object.assign(SAL(f.dataset.id), { name: String(fd.get('name')).trim(), min: Number(fd.get('min')) || 0 }); save(); closeM(); render(); },
 };
-
-document.addEventListener('change', (e) => { if (e.target.matches('[data-q]')) { ui.q = e.target.value; render(); } });
-document.addEventListener('click', (e) => { const t = e.target.closest('[data-a]'); if (!t) return; const a = A[t.dataset.a]; if (!a) return; e.preventDefault(); if (writeBlocked && !['login', 'logout', 'salon', 'status', 'week', 'today', 'close', 'month', 'gotoWeek', 'view', 'sel', 'unsel', 'export', 'exportall', 'copy'].includes(t.dataset.a)) { toast('Accès en lecture seule.'); return; } a(t.dataset, t); });
-document.addEventListener('submit', (e) => { const f = e.target.closest('form[data-f]'); if (!f) return; e.preventDefault(); const h = F[f.dataset.f]; if (h) h(f, new FormData(f)); });
-dlg.addEventListener('input', () => { refreshWarn(); refreshDays(); });
-dlg.addEventListener('change', () => { refreshWarn(); refreshDays(); });
-dlg.addEventListener('click', (e) => { if (e.target === dlg) closeModal(); });
-(async () => {
-  if (!window.claude || typeof window.claude.use !== 'function') { startLocal(); return; }
-  render();
-  try { db = await window.claude.use('db'); } catch (e) { db = null; }
-  if (db) startDb(); else startLocal();
-})();
-}
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-a]'); if (!t || !A[t.dataset.a]) return; e.preventDefault(); A[t.dataset.a](t.dataset); });
+document.addEventListener('submit', (e) => { const f = e.target.closest('form[data-f]'); if (!f) return; e.preventDefault(); F[f.dataset.f](f, new FormData(f)); });
+document.addEventListener('change', (e) => { if (e.target.dataset.c === 'me') { ui.me = e.target.value; saveUi(); render(); } });
+dlg.addEventListener('click', (e) => { if (e.target === dlg) closeM(); });
+render();
 </script>
 </body>
 </html>
