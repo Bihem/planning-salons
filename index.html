@@ -187,6 +187,8 @@ h2{font-weight:500;letter-spacing:-.02em}
   .tabbar button[data-a] .badge{top:2px;right:2px}
 }
 /* espace salarié façon app */
+.desk-acts{display:none}
+
 .app{max-width:440px;margin:0 auto}
 .app .stack{grid-template-columns:1fr;gap:0}
 .app .pcard{min-height:150px;margin-top:-46px;padding-top:64px}
@@ -268,6 +270,18 @@ h1{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em}
   .req{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:1000px){
+  .wrap .app{max-width:1240px}
+  .app-grid{display:grid;grid-template-columns:minmax(380px,460px) minmax(0,1fr);gap:32px;align-items:start}
+  .app-left{position:static}
+  .app-right .week-h:first-child,.app-right>.week-h{margin-top:4px}
+  .app-right>.card:first-child{margin-bottom:6px}
+  .wrap .desk-acts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .desk-acts .btn{height:52px;justify-content:center;font-size:15px}
+  .wrap .appnav{display:none}
+  .app-right .wdays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .app-right .wdays .wshift{margin:0}
+}
 </style>
 </head>
 <body>
@@ -534,19 +548,19 @@ function staffView() {
   const unread = myNotifs().filter((n) => !n.read).length;
   const notes = myNotifs().slice(0, 2);
   return '<div class="app"><label class="who-sel">Démo : je suis <select data-c="me" aria-label="Choisir le salarié">' + D.people.map((x) => '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.first + ' ' + x.last) + '</option>').join('') + '</select></label>'
-    + '<div class="stack">'
+    + '<div class="app-grid"><div class="app-left"><div class="stack">'
     + '<div class="pcard lav" style="cursor:default"><div class="app-top"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><button class="bell" data-a="notifs" aria-label="Notifications, ' + unread + ' non lues">' + ICON.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</button></div>'
     + '<div><div class="hi">Bonjour<br>' + esc(p.first) + '</div><div class="hi-sub">' + sub + '</div>'
     + '<div class="teampill"><span class="colls">' + (colls.length ? colls.slice(0, 4).map((x) => avatar(x, 34)).join('') : '') + '</span>' + (colls.length ? 'Ton équipe aujourd’hui' : 'Personne d’autre aujourd’hui') + '</div></div></div>'
     + '<button class="pcard sky" data-a="scrollweek"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">Cette semaine</span><span class="num">' + fmtH(tot) + ' · ' + wk.length + ' horaire' + (wk.length > 1 ? 's' : '') + '</span><span class="ttl">Horaires</span></button>'
     + '<button class="pcard butter" data-a="newleave" data-p="' + p.id + '"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">' + (waitN ? waitN + ' demande' + (waitN > 1 ? 's' : '') + ' en attente' : 'Demander des jours') + '</span><span class="num">' + (nextLeave ? 'Le ' + dShort(nextLeave.start) : 'Aucun prévu') + '</span><span class="ttl">Congés</span></button>'
-    + '</div>'
+    + '</div>' + '<div class="desk-acts"><button class="btn blue" data-a="newlate" data-p="' + p.id + '">' + ICON.clock + 'Signaler un retard</button><button class="btn" data-a="newabs" data-p="' + p.id + '">' + ICON.plus.replace('width="20" height="20"', 'width="16" height="16"') + 'Signaler une absence</button><button class="btn" data-a="newleave" data-p="' + p.id + '">' + ICON.sun.replace('width="20" height="20"', 'width="16" height="16"') + 'Demander un congé</button></div></div><div class="app-right">'
     + (notes.length ? '<div class="card" style="padding:14px;border-radius:26px">' + notes.map(notifHtml).join('') + '</div>' : '')
     + '<div class="week-h" id="semaine"><span>Tu as <b>' + wk.length + '</b> horaire' + (wk.length > 1 ? 's' : '') + ' cette semaine</span><span class="nav" style="margin-left:auto;gap:6px"><button class="round" data-a="prev" aria-label="Semaine précédente">' + ICON.left + '</button><button class="round" data-a="next" aria-label="Semaine suivante">' + ICON.right + '</button></span></div>'
     + '<p class="small muted" style="margin:-6px 4px 12px">' + esc(dShort(W) + ' – ' + dShort(addDays(W, 6))) + '</p>'
-    + days.map((d) => { const sh = shiftsOf(p.id, d).filter((x) => x.pub), lv = leaveOn(p.id, d), ab = absentOn(p.id, d), l2 = lateOn(p.id, d); const on = sh.length && !lv && !ab; const c = PAL[p.c % PAL.length]; return '<div class="wshift' + (on ? '' : ' off') + (d === t ? ' today' : '') + '" style="' + (on ? 'background:' + c[0] + ';color:#111' : '') + '"><div class="d"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div><div class="grow">' + (lv ? '<div class="h">Congé</div>' : ab ? '<div class="h">Absence signalée</div>' : sh.length ? sh.map((x) => '<div class="h">' + x.start + ' - ' + x.end + '</div><div class="s">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · pause ' + x.pause + ' min' + (l2 ? ' · retard ' + fmtMin(l2.minutes) : '') + '</div>').join('') : '<div class="h" style="font-weight:400">' + (isOpen(d) ? 'Repos' : 'Fermé') + '</div>') + '</div>' + (on ? '<b style="font-weight:500">' + fmtH(sh.reduce((a, x) => a + hours(x), 0)) + '</b>' : '') + '</div>'; }).join('')
+    + '<div class="wdays">' + days.map((d) => { const sh = shiftsOf(p.id, d).filter((x) => x.pub), lv = leaveOn(p.id, d), ab = absentOn(p.id, d), l2 = lateOn(p.id, d); const on = sh.length && !lv && !ab; const c = PAL[p.c % PAL.length]; return '<div class="wshift' + (on ? '' : ' off') + (d === t ? ' today' : '') + '" style="' + (on ? 'background:' + c[0] + ';color:#111' : '') + '"><div class="d"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div><div class="grow">' + (lv ? '<div class="h">Congé</div>' : ab ? '<div class="h">Absence signalée</div>' : sh.length ? sh.map((x) => '<div class="h">' + x.start + ' - ' + x.end + '</div><div class="s">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · pause ' + x.pause + ' min' + (l2 ? ' · retard ' + fmtMin(l2.minutes) : '') + '</div>').join('') : '<div class="h" style="font-weight:400">' + (isOpen(d) ? 'Repos' : 'Fermé') + '</div>') + '</div>' + (on ? '<b style="font-weight:500">' + fmtH(sh.reduce((a, x) => a + hours(x), 0)) + '</b>' : '') + '</div>'; }).join('') + '</div>'
     + '<div class="card" style="margin-top:14px;border-radius:26px"><h2 style="font-size:17px">Mes demandes</h2>' + (mine.length ? mine.slice(0, 4).map((l) => '<div class="li"><div class="grow"><b style="font-weight:500">' + esc(dShort(l.start)) + ' → ' + esc(dShort(l.end)) + '</b><div class="small muted">' + esc(LTYPES[l.type]) + '</div></div><span class="st ' + ({ ok: 'ok', no: 'no', wait: 'wait' }[l.status]) + '">' + ({ ok: 'Acceptée', no: 'Refusée', wait: 'En attente' }[l.status]) + '</span></div>').join('') : '<p class="empty">Aucune demande.</p>') + '</div>'
-    + '<nav class="appnav" aria-label="Actions"><button class="home" data-a="scrolltop">' + ICON.home + 'Accueil</button><button data-a="newlate" data-p="' + p.id + '" aria-label="Signaler un retard">' + ICON.clock.replace('width="16" height="16"', 'width="20" height="20"') + '<span>Retard</span></button><button data-a="newabs" data-p="' + p.id + '" aria-label="Signaler une absence">' + ICON.plus + '<span>Absence</span></button><button data-a="newleave" data-p="' + p.id + '" aria-label="Demander un congé">' + ICON.sun + '</button></nav></div>';
+    + '</div></div><nav class="appnav" aria-label="Actions"><button class="home" data-a="scrolltop">' + ICON.home + 'Accueil</button><button data-a="newlate" data-p="' + p.id + '" aria-label="Signaler un retard">' + ICON.clock.replace('width="16" height="16"', 'width="20" height="20"') + '<span>Retard</span></button><button data-a="newabs" data-p="' + p.id + '" aria-label="Signaler une absence">' + ICON.plus + '<span>Absence</span></button><button data-a="newleave" data-p="' + p.id + '" aria-label="Demander un congé">' + ICON.sun + '</button></nav></div>';
 }
 function notifHtml(n) { return '<div class="notif' + (n.read ? '' : ' new') + '"><span class="ic" style="color:' + (n.kind === 'warn' ? 'var(--orange)' : n.kind === 'ok' ? 'var(--green)' : 'var(--blue)') + '">' + (ICON[n.kind] || ICON.cal) + '</span><div class="grow"><div class="small">' + esc(n.text) + '</div><div class="small muted" style="font-size:12px">' + esc(new Date(n.at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</div></div></div>'; }
 
