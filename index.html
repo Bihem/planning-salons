@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planning salons</title>
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#f4f4f2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Planning">
+<meta name="description" content="Planning, congés, retards, pointage et équipe pour salons de coiffure.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -132,7 +137,7 @@ dialog::backdrop{background:rgba(0,0,0,.28);backdrop-filter:blur(4px)}
 /* --- finitions premium --- */
 /* style cartes pastel : Outfit, lavande / bleu ciel / jaune, pilules noires, flèches fines */
 :root{--blue:#111;--blue-h:#2a2a2a;--lav:#a99ddc;--sky:#b6cbef;--butter:#e4dc7c;--bg:#f4f4f2;--gray:#ebebe8;--soft:#f1f1ee;--line:#e4e4e0}
-body,button,input,select{font-family:Outfit,-apple-system,system-ui,sans-serif}
+body,button,input,select,textarea{font-family:Outfit,-apple-system,system-ui,sans-serif}
 body{letter-spacing:-.005em;background:var(--bg)}
 h1{font-weight:500;letter-spacing:-.045em;font-size:clamp(34px,4vw,52px)}
 h2{font-weight:500;letter-spacing:-.02em}
@@ -282,6 +287,102 @@ h1{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em}
   .app-right .wdays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .app-right .wdays .wshift{margin:0}
 }
+/* ===== v5 : fluidité, connexion, vocal, synchro ===== */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+dialog[open]{animation:dlgIn .34s cubic-bezier(.2,.9,.25,1)}
+dialog[open]::backdrop{animation:fadeIn .3s ease}
+@keyframes dlgIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes fadeIn{from{opacity:0}}
+@media(max-width:760px){@keyframes dlgIn{from{transform:translateY(60%)}}}
+.toast{display:flex;align-items:center;gap:14px;animation:toastIn .35s cubic-bezier(.2,.9,.25,1);border-radius:999px;padding:12px 14px 12px 20px;background:#111}
+.toast[hidden]{display:none}
+.toast{width:max-content;max-width:calc(100vw - 32px)}
+.toast span{flex:1;min-width:0}
+@media(max-width:760px){.toast{bottom:calc(100px + env(safe-area-inset-bottom));border-radius:22px}}
+.toast button{flex:none;border:0;background:#fff;color:#111;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,14px)}}
+main.wrap>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+main.wrap>*:nth-child(2){animation-delay:.03s}main.wrap>*:nth-child(3){animation-delay:.06s}main.wrap>*:nth-child(4){animation-delay:.09s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.no-anim main.wrap>*{animation:none}
+.sync{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--sub);padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:9px;background:#34c759;box-shadow:0 0 0 0 rgba(52,199,89,.5)}
+.sync.flash i{animation:ping 1s ease}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,199,89,.55)}100%{box-shadow:0 0 0 10px rgba(52,199,89,0)}}
+.acct{border:0;background:none;padding:0;border-radius:999px}
+.acct .av{width:38px;height:38px}
+/* connexion */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 18px}
+.login-in{width:100%;max-width:380px;text-align:center;position:relative}
+.login-in.wide{max-width:720px;text-align:left}
+.login-in>.round{position:absolute;left:0;top:0}
+.lhead{display:flex;flex-direction:column;align-items:center;gap:12px;margin:10px 0 26px}
+.lhead h1{font-size:40px}
+.who-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.who-b{border:0;background:#fff;border-radius:24px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.04);transition:transform .15s ease}
+.who-b:hover{transform:translateY(-2px)}.who-b:active{transform:scale(.97)}
+.who-b b{font-weight:500;font-size:16px}.who-b small{color:var(--sub);font-size:12.5px}
+.dots{display:flex;justify-content:center;gap:16px;margin-bottom:30px}
+.dots i{width:15px;height:15px;border-radius:99px;border:1.5px solid #111;transition:background .15s ease,transform .15s ease}
+.dots i.on{background:#111;transform:scale(1.05)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:16px 26px;justify-content:center;margin-bottom:24px}
+.pad button{width:76px;height:76px;border-radius:999px;border:0;background:#fff;font-size:30px;font-weight:400;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;transition:background .1s ease,transform .1s ease}
+.pad button:active{background:#111;color:#fff;transform:scale(.95)}
+/* assistant vocal */
+.vfab{position:fixed;right:24px;bottom:24px;z-index:25;width:62px;height:62px;border-radius:999px;border:0;color:#111;display:flex;align-items:center;justify-content:center;background:conic-gradient(from 200deg,var(--lav),var(--sky),var(--butter),var(--lav));box-shadow:0 10px 30px rgba(125,111,196,.35),0 0 0 4px #fff;transition:transform .2s ease}
+.vfab:hover{transform:scale(1.06)}.vfab:active{transform:scale(.95)}
+@media(max-width:760px){.vfab{bottom:calc(92px + env(safe-area-inset-bottom));right:16px;width:56px;height:56px}}
+.voice{text-align:center;padding-top:8px}
+.orb{position:relative;width:132px;height:132px;margin:14px auto 18px;border-radius:999px;border:0;cursor:pointer;background:conic-gradient(from 0deg,var(--lav),var(--sky),var(--butter),var(--lav));display:flex;align-items:center;justify-content:center;box-shadow:0 18px 50px rgba(125,111,196,.35)}
+.orb::after{content:'';position:absolute;inset:10px;border-radius:999px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(255,255,255,.15) 60%)}
+.orb svg{position:relative;z-index:1}
+.orb.listen{animation:spin 6s linear infinite,breathe 1.4s ease-in-out infinite}
+.orb.listen svg{animation:spin 6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{box-shadow:0 18px 70px rgba(125,111,196,.6),0 0 0 14px rgba(169,157,220,.18)}}
+.v-status{font-size:15px;color:var(--sub);margin:0}
+.v-text{font-size:22px;font-weight:500;letter-spacing:-.02em;min-height:30px;margin:8px 0 12px}
+.v-reply{background:var(--soft);border-radius:20px;padding:14px 16px;text-align:left;font-size:15px;margin:0 0 12px;display:none}
+.v-reply.on{display:block;animation:rise .3s ease}
+.v-form{display:flex;gap:8px;margin:12px 0}
+.v-form input{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--line);padding:0 16px;font-size:16px;outline:none}
+.v-form input:focus{border-color:#111}
+.v-ex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.v-ex button{border:0;background:var(--gray);border-radius:999px;padding:8px 13px;font-size:13px}
+.v-ex button:hover{background:#dededa}
+.switch{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--soft);cursor:pointer}
+.switch input{appearance:none;width:46px;height:28px;border-radius:99px;background:#d9d9d4;position:relative;transition:background .2s;cursor:pointer;flex:none}
+.switch input::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:99px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.2,.9,.25,1)}
+.switch input:checked{background:#111}.switch input:checked::after{transform:translateX(18px)}
+@media(max-width:760px){.sync span{display:none}.sync{padding:8px}}
+@media (prefers-reduced-motion:reduce){main.wrap>*,dialog[open],.toast,.orb.listen,.orb.listen svg{animation:none!important}::view-transition-old(root),::view-transition-new(root){animation:none!important}}
+[data-drag]{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.dragging-src{opacity:.3}
+.drag-ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-50%) rotate(-2deg) scale(1.06);box-shadow:0 18px 40px rgba(0,0,0,.2);border-radius:10px;transition:none}
+.drop-on{outline:2px dashed #111;outline-offset:-3px;background:rgba(169,157,220,.15)!important}
+body.is-dragging{cursor:grabbing;user-select:none}
+.sh .ni{display:inline-flex;margin-left:4px;opacity:.8}
+.notes{text-align:left;margin-top:16px;border-top:1px solid var(--soft);padding-top:14px}
+.note{background:#fbf8e6;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.note small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+.note-form{display:flex;gap:8px;align-items:flex-end}
+.note-form textarea{flex:1;min-height:46px;max-height:140px;border-radius:16px;border:1px solid var(--line);padding:12px 14px;font-size:16px;resize:vertical;outline:none}
+.note-form textarea:focus{border-color:#111}
+.mic{width:46px;height:46px;border-radius:999px;border:0;background:var(--gray);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.mic.on{background:#111;color:#fff;animation:breathe 1.4s ease-in-out infinite}
+.staff-tabs{margin-bottom:16px}
+.ro .cellbtn{cursor:default}
+.wnote{border:0;background:rgba(255,255,255,.55);border-radius:999px;padding:6px 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:5px;margin-top:6px}
+.wshift.off .wnote{background:var(--soft)}
+.punch{margin-bottom:16px;border-radius:28px}
+.punch .clock{font-size:44px;font-weight:500;letter-spacing:-.04em;line-height:1.05}
+.punch .punch-b{width:100%;height:52px;justify-content:center;margin-top:12px;font-size:15px}
+.tag.pu{background:#e9f7ee;color:#1f7a45}
+.rolechip{display:inline-block;font-size:11px;font-weight:500;background:#111;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+
 </style>
 </head>
 <body>
@@ -338,15 +439,16 @@ const ICON = {
 function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 3200); }
 
 /* ---------- Données (enregistrées dans ce navigateur) ---------- */
-const KEY = 'planning-salons-v4';
+const KEY = 'planning-salons-v5';
 let D;
 function seed() {
   const W = monday(today()), d = (n) => addDays(W, n), now = Date.now();
   const salons = [{ id: 'a', name: 'Salon A', color: '#7d6fc4', min: 2 }, { id: 'b', name: 'Salon B', color: '#6f95d6', min: 2 }, { id: 'c', name: 'Salon C', color: '#bfb33f', min: 2 }];
   const ppl = [['Léa', 'Martin', 'a'], ['Karim', 'Benali', 'a'], ['Sofia', 'Diallo', 'a'], ['Inès', 'Moreau', 'b'], ['Hugo', 'Petit', 'b'], ['Maya', 'Rossi', 'b'], ['Nadia', 'Haddad', 'c'], ['Tom', 'Lefèvre', 'c'], ['Jade', 'Lambert', 'c']];
-  const people = ppl.map(([first, last, salon], i) => ({ id: 'p' + i, first, last, salon, hours: i % 3 === 2 ? 24 : 35, c: i % PAL.length }));
+  const people = ppl.map(([first, last, salon], i) => ({ id: 'p' + i, first, last, salon, hours: i % 3 === 2 ? 24 : 35, c: i % PAL.length, role: 'salarie', pin: '1234' }));
+  people[2].role = 'apprenti'; people[8].role = 'apprenti'; people[8].minor = true;
   const T = { j: ['09:00', '17:30', 60], f: ['10:30', '19:00', 60], m: ['09:00', '13:00', 0], a: ['14:00', '19:00', 0] };
-  const plan = ['jjj-fj', '-jfjj-', 'm-am--', 'jj-jfj', 'f-jfj-', '--j-fj', 'jjj-fj', '-fjj--', 'f-fjjj'];
+  const plan = ['jjj-fj', '-jfjj-', 'm-am--', 'jj-jfj', 'f-jfj-', '--j-fj', 'jjj-fj', '-fjj--', 'f-mj-j'];
   const shifts = [];
   [0, 7].forEach((off) => plan.forEach((row, i) => [...row].forEach((k, n) => { if (T[k]) shifts.push({ id: uid(), pid: 'p' + i, sid: people[i].salon, date: d(n + off), start: T[k][0], end: T[k][1], pause: T[k][2], pub: off === 0 }); })));
   const leaves = [
@@ -383,7 +485,7 @@ const leaveOn = (pid, date) => D.leaves.find((l) => l.pid === pid && l.status ==
 const absentOn = (pid, date) => D.absences.find((a) => a.pid === pid && a.date === date);
 const lateOn = (pid, date) => D.lates.find((a) => a.pid === pid && a.date === date);
 const isMobile = () => window.matchMedia('(max-width:760px)').matches;
-const shiftsOf = (pid, date) => D.shifts.filter((s) => s.pid === pid && s.date === date);
+const shiftsOf = (pid, date) => D.shifts.filter((s) => s.pid === pid && s.date === date && (s.pub || !session || session.role === 'boss'));
 const isOpen = (date) => wd(date) !== 6 && !HOL[date];
 const weekHours = (pid, W) => D.shifts.filter((o) => o.pid === pid && monday(o.date) === W).reduce((a, o) => a + hours(o), 0);
 function problems(s) {
@@ -414,7 +516,7 @@ function topBar() {
   const waiting = D.leaves.filter((l) => l.status === 'wait').length;
   const unread = myNotifs().filter((n) => !n.read).length;
   const tabs = ui.mode === 'boss' ? '<nav class="seg" aria-label="Menu">' + [['planning', 'Planning'], ['conges', 'Congés et absences' + (waiting ? ' · ' + waiting : '')], ['equipe', 'Équipe']].map(([k, l]) => '<button data-a="tab" data-v="' + k + '" aria-current="' + (ui.tab === k) + '">' + l + '</button>').join('') + '</nav>' : '';
-  return '<div class="top"><div class="top-in"><div class="brand">' + logo + 'Planning salons</div>' + tabs + '<div class="right">' + (ui.mode === 'boss' ? '<button class="bell" data-a="notifs" aria-label="Notifications, ' + unread + ' non lues">' + ICON.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</button>' : '') + '<div class="seg sm" role="group" aria-label="Espace"><button data-a="mode" data-v="boss" aria-pressed="' + (ui.mode === 'boss') + '">Gérant</button><button data-a="mode" data-v="staff" aria-pressed="' + (ui.mode === 'staff') + '">Salarié</button></div></div></div></div>';
+  return '<div class="top"><div class="top-in"><div class="brand">' + logo + 'Planning salons</div>' + tabs + '<div class="right">' + (ui.mode === 'boss' ? '<button class="bell" data-a="notifs" aria-label="Notifications, ' + unread + ' non lues">' + ICON.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</button>' : '') + '<span class="sync" title="Les modifications s’affichent instantanément dans toutes les fenêtres ouvertes"><i></i><span>' + syncLabel() + '</span></span><button class="acct" data-a="account" aria-label="Mon compte">' + (ui.mode === 'boss' ? '<span class="av" style="background:#111;color:#fff!important">G</span>' : avatar(P(ui.me))) + '</button></div></div></div>';
 }
 function tabBar() {
   if (ui.mode !== 'boss') return '';
@@ -450,8 +552,8 @@ function weekGrid(shown) {
   const head = '<thead><tr><th class="who">Équipe</th>' + days.map((d) => '<th class="' + (d === t ? 'today' : '') + '">' + DAYS[wd(d)] + '<b>' + parse(d).getDate() + '</b>' + (HOL[d] ? '<div class="hol">' + esc(HOL[d]) + '</div>' : '') + '</th>').join('') + '</tr></thead>';
   const body = shown.map((s) => {
     const ppl = D.people.filter((p) => p.salon === s.id);
-    const rows = ppl.map((p) => { const tot = weekHours(p.id, W); return '<tr><th class="who"><div class="person">' + avatar(p) + '<div><b>' + esc(p.first + ' ' + p.last) + '</b><small class="' + (tot > p.hours ? 'over' : '') + '">' + fmtH(tot) + ' / ' + p.hours + 'h</small></div></div></th>' + days.map((d) => cell(p, s, d)).join('') + '</tr>'; }).join('') || '<tr><td colspan="8" class="empty" style="padding:16px">Personne dans ce salon. Ajoutez des employés dans l’onglet Équipe.</td></tr>';
-    const tot = '<tr class="tot"><th class="who">Heures · présents</th>' + days.map((d) => { if (!isOpen(d)) return '<td></td>'; const n = present(s.id, d), h = D.shifts.filter((x) => x.sid === s.id && x.date === d).reduce((a, x) => a + hours(x), 0); return '<td>' + fmtH(h) + ' · <span class="' + (n < s.min ? 'low' : '') + '">' + n + '/' + s.min + '</span>' + (n < s.min ? '<div><button class="btn ghost sm" data-a="replaceday" data-s="' + s.id + '" data-d="' + d + '">Trouver quelqu’un</button></div>' : '') + '</td>'; }).join('') + '</tr>';
+    const rows = ppl.map((p) => { const tot = weekHours(p.id, W); return '<tr><th class="who"><div class="person">' + avatar(p) + '<div><b>' + esc(p.first + ' ' + p.last) + '</b><small class="' + (tot > p.hours ? 'over' : '') + '">' + (roleLbl(p) ? roleLbl(p) + ' · ' : '') + fmtH(tot) + ' / ' + p.hours + 'h</small></div></div></th>' + days.map((d) => cell(p, s, d)).join('') + '</tr>'; }).join('') || '<tr><td colspan="8" class="empty" style="padding:16px">Personne dans ce salon. Ajoutez des employés dans l’onglet Équipe.</td></tr>';
+    const tot = '<tr class="tot"><th class="who">Heures · présents</th>' + days.map((d) => { if (!isOpen(d)) return '<td></td>'; const n = present(s.id, d), h = D.shifts.filter((x) => x.sid === s.id && x.date === d).reduce((a, x) => a + hours(x), 0); return '<td>' + fmtH(h) + ' · <span class="' + (n < s.min ? 'low' : '') + '">' + n + '/' + s.min + '</span>' + (n < s.min && !RO() ? '<div><button class="btn ghost sm" data-a="replaceday" data-s="' + s.id + '" data-d="' + d + '">Trouver quelqu’un</button></div>' : '') + '</td>'; }).join('') + '</tr>';
     return (shown.length > 1 ? '<tr class="grp"><th colspan="8"><span class="dot" style="background:' + s.color + ';margin-right:8px"></span>' + esc(s.name) + '</th></tr>' : '') + rows + tot;
   }).join('');
   return '<div class="sheet"><div class="scroll"><table class="pl">' + head + '<tbody>' + body + '</tbody></table></div></div>'
@@ -462,32 +564,36 @@ function cell(p, s, d) {
   const list = shiftsOf(p.id, d).sort((a, b) => mins(a.start) - mins(b.start));
   const here = list.filter((x) => x.sid === s.id), away = list.filter((x) => x.sid !== s.id);
   if (!isOpen(d) && !here.length) return '<td class="closed">' + (HOL[d] ? 'Férié' : 'Fermé') + '</td>';
-  let inner = here.map((x) => { const pb = problems(x), c = pal(x.pid); return '<span class="sh' + (x.pub ? '' : ' draft') + (pb.length ? ' warn' : '') + '" style="background:' + c[0] + ';border-color:' + c[1] + ';color:' + c[2] + '">' + x.start + ' - ' + x.end + '<span>' + fmtH(hours(x)) + '</span></span>' + (pb.length ? '<span class="why">' + esc(pb[0]) + '</span>' : ''); }).join('');
+  let inner = here.map((x) => { const pb = problems(x), c = pal(x.pid); return '<span class="sh' + (x.pub ? '' : ' draft') + (pb.length ? ' warn' : '') + '" data-drag="' + x.id + '" style="background:' + c[0] + ';border-color:' + c[1] + ';color:' + c[2] + '">' + x.start + ' - ' + x.end + (notesOf(x.id).length ? '<i class="ni" title="Note">' + ICON.note + '</i>' : '') + '<span>' + fmtH(hours(x)) + '</span></span>' + (pb.length && !RO() ? '<span class="why">' + esc(pb[0]) + '</span>' : ''); }).join('');
   inner += away.map((x) => '<span class="tag">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · ' + x.start + '</span>').join('');
   if (lv) inner += '<span class="tag lv">' + (lv.type === 'cp' ? 'Congé' : esc(LTYPES[lv.type])) + '</span>';
   if (ab) inner += '<span class="tag ab">Absent · ' + esc(ATYPES[ab.type] || 'Absent') + '</span>';
   const lt = lateOn(p.id, d); if (lt) inner += '<span class="tag late">Retard ' + fmtMin(lt.minutes) + '</span>';
-  if (!here.length && !lv && !ab) inner += '<span class="plus" aria-hidden="true">+</span>';
-  return '<td><button class="cellbtn" data-a="cell" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '" aria-label="' + esc(name(p.id) + ', ' + dLong(d) + (here.length ? ', ' + here.map((x) => x.start + ' à ' + x.end).join(', ') : ', ajouter un horaire')) + '">' + inner + '</button></td>';
+  const pu = punchOf(p.id, d); if (pu) inner += '<span class="tag pu">Pointé ' + pu.in + (pu.out ? ' → ' + pu.out : '') + '</span>';
+  if (!here.length && !lv && !ab && !RO()) inner += '<span class="plus" aria-hidden="true">+</span>';
+  if (RO()) return '<td><div class="cellbtn">' + inner + '</div></td>';
+  return '<td data-drop="1" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '"><button class="cellbtn" data-a="cell" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '" aria-label="' + esc(name(p.id) + ', ' + dLong(d) + (here.length ? ', ' + here.map((x) => x.start + ' à ' + x.end).join(', ') : ', ajouter un horaire')) + '">' + inner + '</button></td>';
 }
 function dayList(shown) {
   const W = ui.week, days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i)), t = today();
   if (monday(ui.day) !== W) ui.day = days.includes(t) ? t : W;
   const d = ui.day;
-  const strip = '<div class="daystrip" role="group" aria-label="Jour">' + days.map((x) => { const warn = isOpen(x) && D.shifts.some((s) => s.date === x && shown.some((y) => y.id === s.sid)) && shown.some((s) => present(s.id, x) < s.min); return '<button class="dayb' + (x === d ? ' sel' : '') + (x === t ? ' today' : '') + '" data-a="day" data-d="' + x + '" aria-pressed="' + (x === d) + '"><span>' + DAYS[wd(x)] + '</span><b>' + parse(x).getDate() + '</b><i class="' + (warn ? 'on' : '') + '"></i></button>'; }).join('') + '</div>';
+  const strip = '<div class="daystrip" role="group" aria-label="Jour">' + days.map((x) => { const warn = isOpen(x) && D.shifts.some((s) => s.date === x && shown.some((y) => y.id === s.sid)) && shown.some((s) => present(s.id, x) < s.min); return '<button class="dayb' + (x === d ? ' sel' : '') + (x === t ? ' today' : '') + '" data-a="day" data-drop="1" data-dd="' + x + '" data-d="' + x + '" aria-pressed="' + (x === d) + '"><span>' + DAYS[wd(x)] + '</span><b>' + parse(x).getDate() + '</b><i class="' + (warn ? 'on' : '') + '"></i></button>'; }).join('') + '</div>';
   const cards = shown.map((s) => {
     const n = present(s.id, d), h = D.shifts.filter((x) => x.sid === s.id && x.date === d).reduce((a, x) => a + hours(x), 0);
     const rows = D.people.filter((p) => p.salon === s.id).map((p) => {
       const here = shiftsOf(p.id, d).filter((x) => x.sid === s.id), lv = leaveOn(p.id, d), ab = absentOn(p.id, d), lt = lateOn(p.id, d);
-      let val = here.map((x) => { const c = pal(x.pid), pb = problems(x); return '<span class="sh' + (x.pub ? '' : ' draft') + (pb.length ? ' warn' : '') + '" style="background:' + c[0] + ';border-color:' + c[1] + ';color:' + c[2] + '">' + x.start + ' - ' + x.end + '</span>'; }).join('');
+      let val = here.map((x) => { const c = pal(x.pid), pb = problems(x); return '<span class="sh' + (x.pub ? '' : ' draft') + (pb.length ? ' warn' : '') + '" data-drag="' + x.id + '" style="background:' + c[0] + ';border-color:' + c[1] + ';color:' + c[2] + '">' + x.start + ' - ' + x.end + (notesOf(x.id).length ? '<i class="ni">' + ICON.note + '</i>' : '') + '</span>'; }).join('');
       if (lv) val += '<span class="tag lv">Congé</span>';
       if (ab) val += '<span class="tag ab">Absent</span>';
       if (lt) val += '<span class="tag late">Retard ' + fmtMin(lt.minutes) + '</span>';
-      if (!val) val = isOpen(d) ? '<span class="add">+ Ajouter</span>' : '<span class="off">Fermé</span>';
+      const pu = punchOf(p.id, d); if (pu) val += '<span class="tag pu">Pointé ' + pu.in + (pu.out ? ' → ' + pu.out : '') + '</span>';
+      if (!val) val = isOpen(d) ? (RO() ? '<span class="off">Repos</span>' : '<span class="add">+ Ajouter</span>') : '<span class="off">Fermé</span>';
       const tot = weekHours(p.id, W);
-      return '<button class="mrow" data-a="cell" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '">' + avatar(p, 38) + '<span class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b><small' + (tot > p.hours ? ' style="color:var(--orange)"' : '') + '>' + fmtH(tot) + ' / ' + p.hours + 'h cette semaine</small></span><span class="val">' + val + '</span></button>';
+      const inner = avatar(p, 38) + '<span class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b><small' + (tot > p.hours && !RO() ? ' style="color:var(--orange)"' : '') + '>' + (roleLbl(p) ? roleLbl(p) + ' · ' : '') + (RO() ? esc(SAL(p.salon).name) : fmtH(tot) + ' / ' + p.hours + 'h cette semaine') + '</small></span><span class="val">' + val + '</span>';
+      return RO() ? '<div class="mrow">' + inner + '</div>' : '<button class="mrow" data-a="cell" data-drop="1" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '">' + inner + '</button>';
     }).join('');
-    return '<div class="mcard"><div class="mcard-h"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + '<small>' + (isOpen(d) ? fmtH(h) + ' · <span style="' + (n < s.min ? 'color:var(--orange)' : '') + '">' + n + '/' + s.min + ' présents</span>' : 'Fermé') + '</small></div>' + rows + (isOpen(d) && n < s.min ? '<button class="mrow" data-a="replaceday" data-s="' + s.id + '" data-d="' + d + '" style="color:var(--orange);font-weight:600">' + ICON.warn + 'Il manque ' + (s.min - n) + ' personne' + (s.min - n > 1 ? 's' : '') + ' · Trouver quelqu’un</button>' : '') + '</div>';
+    return '<div class="mcard"><div class="mcard-h"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + '<small>' + (isOpen(d) ? fmtH(h) + ' · <span style="' + (n < s.min ? 'color:var(--orange)' : '') + '">' + n + '/' + s.min + ' présents</span>' : 'Fermé') + '</small></div>' + rows + (isOpen(d) && n < s.min && !RO() ? '<button class="mrow" data-a="replaceday" data-s="' + s.id + '" data-d="' + d + '" style="color:var(--orange);font-weight:600">' + ICON.warn + 'Il manque ' + (s.min - n) + ' personne' + (s.min - n > 1 ? 's' : '') + ' · Trouver quelqu’un</button>' : '') + '</div>';
   }).join('');
   return strip + '<h2 style="margin:4px 2px 12px">' + esc(dLong(d)) + (HOL[d] ? ' · ' + esc(HOL[d]) : '') + '</h2>' + cards;
 }
@@ -524,11 +630,11 @@ function conges() {
 /* ---------- Équipe et heures ---------- */
 function equipe() {
   const W = monday(today());
-  return '<div class="bar"><h1>Équipe</h1><span class="grow"></span><button class="btn blue" data-a="person">Ajouter un employé</button></div><div class="grid g2">'
+  return '<div class="bar"><h1>Équipe</h1><span class="grow"></span><button class="btn blue" data-a="person">Ajouter un employé</button></div>' + punchBoard() + '<div class="grid g2">'
     + D.salons.map((s) => '<div class="card"><div class="row" style="margin-bottom:4px"><span class="dot" style="background:' + s.color + '"></span><h2 style="margin:0" class="grow">' + esc(s.name) + '</h2><button class="btn ghost sm" data-a="salonedit" data-id="' + s.id + '">Modifier</button></div><p class="small muted" style="margin:0 0 6px">Au moins ' + s.min + ' personnes par jour · heures de cette semaine</p>'
-      + (D.people.filter((p) => p.salon === s.id).map((p) => { const h = weekHours(p.id, W), over = h > p.hours; return '<div class="li">' + avatar(p) + '<div class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b><div class="small' + (over ? '' : ' muted') + '"' + (over ? ' style="color:var(--orange)"' : '') + '>' + fmtH(h) + ' planifiées sur ' + p.hours + 'h de contrat' + (over ? ' · ' + fmtH(h - p.hours) + ' en plus' : '') + (() => { const m = today().slice(0, 7), n = D.lates.filter((x) => x.pid === p.id && x.date.slice(0, 7) === m).length; return n ? ' · ' + n + ' retard' + (n > 1 ? 's' : '') + ' ce mois' : ''; })() + '</div></div><button class="btn ghost sm" data-a="person" data-id="' + p.id + '">Modifier</button></div>'; }).join('') || '<p class="empty">Personne pour l’instant.</p>')
+      + (D.people.filter((p) => p.salon === s.id).map((p) => { const h = weekHours(p.id, W), over = h > p.hours; return '<div class="li">' + avatar(p) + '<div class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b>' + (p.role === 'apprenti' ? '<span class="rolechip">' + (p.minor ? 'Apprenti mineur' : 'Apprenti') + '</span>' : '') + '<div class="small' + (over ? '' : ' muted') + '"' + (over ? ' style="color:var(--orange)"' : '') + '>' + fmtH(h) + ' planifiées sur ' + p.hours + 'h de contrat' + (over ? ' · ' + fmtH(h - p.hours) + ' en plus' : '') + (() => { const m = today().slice(0, 7), n = D.lates.filter((x) => x.pid === p.id && x.date.slice(0, 7) === m).length; return n ? ' · ' + n + ' retard' + (n > 1 ? 's' : '') + ' ce mois' : ''; })() + '</div></div><button class="btn ghost sm" data-a="person" data-id="' + p.id + '">Modifier</button></div>'; }).join('') || '<p class="empty">Personne pour l’instant.</p>')
       + '</div>').join('') + '</div>'
-    + '<div class="card" style="margin-top:16px"><div class="row"><div class="grow"><b>Données</b><div class="small muted">Version de démonstration : les données sont enregistrées dans ce navigateur.</div></div><button class="btn sm danger" data-a="reset">Revenir aux données d’exemple</button></div></div>';
+    + codesCard() + '<div class="card" style="margin-top:16px"><div class="row"><div class="grow"><b>Données</b><div class="small muted">Version de démonstration : les données sont enregistrées dans ce navigateur.</div></div><button class="btn sm danger" data-a="reset">Revenir aux données d’exemple</button></div></div>';
 }
 
 /* ---------- Espace salarié (téléphone) ---------- */
@@ -547,8 +653,8 @@ function staffView() {
   const sub = todaySh ? 'Aujourd’hui <em>' + todaySh.start + ' - ' + todaySh.end + '</em>' + (lt ? ' · retard ' + fmtMin(lt.minutes) : '') : nextLeave ? 'Plus que <em>' + daysTo + ' jours</em> avant tes congés' : next ? 'Prochain horaire <em>' + esc(dLong(next.date).toLowerCase()) + '</em> à ' + next.start : 'Aucun horaire prévu';
   const unread = myNotifs().filter((n) => !n.read).length;
   const notes = myNotifs().slice(0, 2);
-  return '<div class="app"><label class="who-sel">Démo : je suis <select data-c="me" aria-label="Choisir le salarié">' + D.people.map((x) => '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.first + ' ' + x.last) + '</option>').join('') + '</select></label>'
-    + '<div class="app-grid"><div class="app-left"><div class="stack">'
+  return '<div class="app">' + staffTabs()
+    + '<div class="app-grid"><div class="app-left">' + (clocks(p) ? punchCard(p) : '') + '<div class="stack">'
     + '<div class="pcard lav" style="cursor:default"><div class="app-top"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><button class="bell" data-a="notifs" aria-label="Notifications, ' + unread + ' non lues">' + ICON.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</button></div>'
     + '<div><div class="hi">Bonjour<br>' + esc(p.first) + '</div><div class="hi-sub">' + sub + '</div>'
     + '<div class="teampill"><span class="colls">' + (colls.length ? colls.slice(0, 4).map((x) => avatar(x, 34)).join('') : '') + '</span>' + (colls.length ? 'Ton équipe aujourd’hui' : 'Personne d’autre aujourd’hui') + '</div></div></div>'
@@ -558,7 +664,7 @@ function staffView() {
     + (notes.length ? '<div class="card" style="padding:14px;border-radius:26px">' + notes.map(notifHtml).join('') + '</div>' : '')
     + '<div class="week-h" id="semaine"><span>Tu as <b>' + wk.length + '</b> horaire' + (wk.length > 1 ? 's' : '') + ' cette semaine</span><span class="nav" style="margin-left:auto;gap:6px"><button class="round" data-a="prev" aria-label="Semaine précédente">' + ICON.left + '</button><button class="round" data-a="next" aria-label="Semaine suivante">' + ICON.right + '</button></span></div>'
     + '<p class="small muted" style="margin:-6px 4px 12px">' + esc(dShort(W) + ' – ' + dShort(addDays(W, 6))) + '</p>'
-    + '<div class="wdays">' + days.map((d) => { const sh = shiftsOf(p.id, d).filter((x) => x.pub), lv = leaveOn(p.id, d), ab = absentOn(p.id, d), l2 = lateOn(p.id, d); const on = sh.length && !lv && !ab; const c = PAL[p.c % PAL.length]; return '<div class="wshift' + (on ? '' : ' off') + (d === t ? ' today' : '') + '" style="' + (on ? 'background:' + c[0] + ';color:#111' : '') + '"><div class="d"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div><div class="grow">' + (lv ? '<div class="h">Congé</div>' : ab ? '<div class="h">Absence signalée</div>' : sh.length ? sh.map((x) => '<div class="h">' + x.start + ' - ' + x.end + '</div><div class="s">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · pause ' + x.pause + ' min' + (l2 ? ' · retard ' + fmtMin(l2.minutes) : '') + '</div>').join('') : '<div class="h" style="font-weight:400">' + (isOpen(d) ? 'Repos' : 'Fermé') + '</div>') + '</div>' + (on ? '<b style="font-weight:500">' + fmtH(sh.reduce((a, x) => a + hours(x), 0)) + '</b>' : '') + '</div>'; }).join('') + '</div>'
+    + '<div class="wdays">' + days.map((d) => { const sh = shiftsOf(p.id, d).filter((x) => x.pub), lv = leaveOn(p.id, d), ab = absentOn(p.id, d), l2 = lateOn(p.id, d); const on = sh.length && !lv && !ab; const c = PAL[p.c % PAL.length]; return '<div class="wshift' + (on ? '' : ' off') + (d === t ? ' today' : '') + '" style="' + (on ? 'background:' + c[0] + ';color:#111' : '') + '"><div class="d"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div><div class="grow">' + (lv ? '<div class="h">Congé</div>' : ab ? '<div class="h">Absence signalée</div>' : sh.length ? sh.map((x) => '<div class="h">' + x.start + ' - ' + x.end + '</div><div class="s">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · pause ' + x.pause + ' min' + (l2 ? ' · retard ' + fmtMin(l2.minutes) : '') + (punchOf(p.id, d) ? ' · pointé ' + punchOf(p.id, d).in + (punchOf(p.id, d).out ? ' → ' + punchOf(p.id, d).out : '') : '') + '</div><button class="wnote" data-a="notes" data-id="' + x.id + '">' + ICON.note + (notesOf(x.id).length ? notesOf(x.id).length + ' note' + (notesOf(x.id).length > 1 ? 's' : '') : 'Ajouter une note') + '</button>').join('') : '<div class="h" style="font-weight:400">' + (isOpen(d) ? 'Repos' : 'Fermé') + '</div>') + '</div>' + (on ? '<b style="font-weight:500">' + fmtH(sh.reduce((a, x) => a + hours(x), 0)) + '</b>' : '') + '</div>'; }).join('') + '</div>'
     + '<div class="card" style="margin-top:14px;border-radius:26px"><h2 style="font-size:17px">Mes demandes</h2>' + (mine.length ? mine.slice(0, 4).map((l) => '<div class="li"><div class="grow"><b style="font-weight:500">' + esc(dShort(l.start)) + ' → ' + esc(dShort(l.end)) + '</b><div class="small muted">' + esc(LTYPES[l.type]) + '</div></div><span class="st ' + ({ ok: 'ok', no: 'no', wait: 'wait' }[l.status]) + '">' + ({ ok: 'Acceptée', no: 'Refusée', wait: 'En attente' }[l.status]) + '</span></div>').join('') : '<p class="empty">Aucune demande.</p>') + '</div>'
     + '</div></div><nav class="appnav" aria-label="Actions"><button class="home" data-a="scrolltop">' + ICON.home + 'Accueil</button><button data-a="newlate" data-p="' + p.id + '" aria-label="Signaler un retard">' + ICON.clock.replace('width="16" height="16"', 'width="20" height="20"') + '<span>Retard</span></button><button data-a="newabs" data-p="' + p.id + '" aria-label="Signaler une absence">' + ICON.plus + '<span>Absence</span></button><button data-a="newleave" data-p="' + p.id + '" aria-label="Demander un congé">' + ICON.sun + '</button></nav></div>';
 }
@@ -630,6 +736,9 @@ function personModal(id) {
   const p = id ? P(id) : { first: '', last: '', salon: ui.salon !== 'all' ? ui.salon : D.salons[0].id, hours: 35 };
   openM(mhead(id ? 'Modifier l’employé' : 'Nouvel employé') + '<form data-f="person" data-id="' + (id || '') + '" style="margin-top:16px"><div class="f2"><div class="f"><label for="pf">Prénom</label><input id="pf" name="first" required value="' + esc(p.first) + '"></div><div class="f"><label for="pl">Nom</label><input id="pl" name="last" value="' + esc(p.last) + '"></div></div>'
     + '<div class="f2"><div class="f"><label for="ps">Salon</label><select id="ps" name="salon">' + D.salons.map((s) => '<option value="' + s.id + '"' + (s.id === p.salon ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></div><div class="f"><label for="ph">Heures par semaine</label><input id="ph" name="hours" type="number" min="1" max="48" required value="' + p.hours + '"></div></div>'
+    + '<div class="f2"><div class="f"><label for="pr">Statut</label><select id="pr" name="role">' + Object.entries(ROLES).map(([k, v]) => '<option value="' + k + '"' + ((p.role || 'salarie') === k ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></div><div class="f"><label for="pp">Code de connexion (4 chiffres)</label><input id="pp" name="pin" inputmode="numeric" pattern="\\d{4}" maxlength="4" value="' + esc(p.pin || '1234') + '"></div></div>'
+    + '<label class="switch" style="border:0;padding-top:0"><input type="checkbox" name="minor"' + (p.minor ? ' checked' : '') + '><span class="grow">Apprenti(e) mineur(e) : 8 h par jour, 35 h par semaine et 12 h de repos maximum</span></label>'
+    + '<label class="switch"><input type="checkbox" name="clock"' + (p.clock || p.role === 'apprenti' ? ' checked' : '') + '><span class="grow">Pointage de l’arrivée et du départ</span></label>'
     + '<div class="row">' + (id ? '<button type="button" class="btn danger" data-a="delperson" data-id="' + id + '">Supprimer</button>' : '') + '<span class="grow"></span><button class="btn blue" type="submit">Enregistrer</button></div></form>');
 }
 
@@ -730,16 +839,397 @@ const F = {
     save(); closeM(); render(); toast(ui.mode === 'staff' ? 'Absence signalée au gérant.' : 'Absence enregistrée.' + (has ? ' Pensez au remplacement.' : ''));
   },
   person(f, fd) {
-    const o = { first: String(fd.get('first')).trim(), last: String(fd.get('last') || '').trim(), salon: fd.get('salon'), hours: Number(fd.get('hours')) || 35 };
+    const pin = String(fd.get('pin') || ''); if (pin && !/^\d{4}$/.test(pin)) { toast('Le code doit contenir 4 chiffres.'); return; }
+    const o = { first: String(fd.get('first')).trim(), last: String(fd.get('last') || '').trim(), salon: fd.get('salon'), hours: Number(fd.get('hours')) || 35, role: fd.get('role') || 'salarie', minor: !!fd.get('minor'), clock: !!fd.get('clock'), pin: pin || '1234' };
     if (f.dataset.id) Object.assign(P(f.dataset.id), o); else D.people.push({ id: uid(), c: D.people.length % PAL.length, ...o });
     save(); closeM(); render();
   },
   salon(f, fd) { Object.assign(SAL(f.dataset.id), { name: String(fd.get('name')).trim(), min: Number(fd.get('min')) || 0 }); save(); closeM(); render(); },
 };
-document.addEventListener('click', (e) => { const t = e.target.closest('[data-a]'); if (!t || !A[t.dataset.a]) return; e.preventDefault(); A[t.dataset.a](t.dataset); });
+const NAVA = ['tab', 'salon', 'view', 'prev', 'next', 'now', 'gotoweek', 'day'];
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-a]'); if (!t || !A[t.dataset.a]) return; e.preventDefault(); const a = t.dataset.a; if (NAVA.includes(a)) go(() => A[a](t.dataset, t)); else A[a](t.dataset, t); });
 document.addEventListener('submit', (e) => { const f = e.target.closest('form[data-f]'); if (!f) return; e.preventDefault(); F[f.dataset.f](f, new FormData(f)); });
-document.addEventListener('change', (e) => { if (e.target.dataset.c === 'me') { ui.me = e.target.value; saveUi(); render(); } });
+document.addEventListener('change', (e) => { if (e.target.dataset.c === 'readaloud') { try { localStorage.setItem(KEY + '-read', e.target.checked ? '1' : '0'); } catch (x) {} if (e.target.checked) speak('La lecture des notifications est activée.'); } });
 dlg.addEventListener('click', (e) => { if (e.target === dlg) closeM(); });
+/* ===================== v5 : synchro, fluidité, connexion, glisser, notes, vocal ===================== */
+ICON.mic = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+ICON.note = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+const RO = () => ui.mode !== 'boss';
+/* ---- synchronisation instantanée entre onglets / fenêtres ---- */
+let chan = null, syncAt = Date.now(), undoSnap = null;
+try { chan = new BroadcastChannel(KEY); chan.onmessage = () => pullStore(); } catch (e) {}
+window.addEventListener('storage', (e) => { if (e.key === KEY) pullStore(); });
+const _save = save;
+save = function () { D.rev = (D.rev || 0) + 1; D.at = Date.now(); _save(); syncAt = Date.now(); try { if (chan) chan.postMessage({ rev: D.rev }); } catch (e) {} };
+function pullStore() {
+  let n; try { n = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return; }
+  if (!n || (n.rev || 0) === (D.rev || 0)) return;
+  const before = myNotifs().filter((x) => !x.read).length;
+  D = n; ['absences', 'notifs', 'lates', 'notes'].forEach((k) => { D[k] = D[k] || []; });
+  syncAt = Date.now();
+  const after = session ? myNotifs().filter((x) => !x.read) : [];
+  if (session && after.length > before && readAloud()) speak(after[0].text);
+  if (!dlg.open && !drag) render(true);
+  const s = document.querySelector('.sync'); if (s) { s.classList.remove('flash'); void s.offsetWidth; s.classList.add('flash'); }
+}
+setInterval(() => { const s = document.querySelector('.sync span'); if (s) s.textContent = syncLabel(); }, 15000);
+function syncLabel() { const s = Math.round((Date.now() - syncAt) / 1000); return s < 20 ? 'Synchronisé' : s < 3600 ? 'Synchronisé · ' + Math.round(s / 60 || 1) + ' min' : 'Synchronisé'; }
+function snap() { undoSnap = JSON.stringify(D); }
+A.undo = function () { if (!undoSnap) return; const keep = D.rev; D = JSON.parse(undoSnap); D.rev = keep; undoSnap = null; save(); render(); toast('Action annulée.'); };
+const _toast = toast;
+toast = function (m, undo) { m = String(m).replace(/\.{2,}/g, '.'); toastEl.innerHTML = '<span>' + esc(m) + '</span>' + (undo ? '<button data-a="undo">Annuler</button>' : ''); toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, undo ? 6000 : 3200); };
+/* ---- transitions fluides ---- */
+function go(fn) { const rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (document.startViewTransition && !rm) document.startViewTransition(() => fn()); else fn(); }
+/* ---- connexion par code ---- */
+let session = null; try { session = JSON.parse(localStorage.getItem(KEY + '-session') || 'null'); } catch (e) {}
+const saveSession = () => { try { localStorage.setItem(KEY + '-session', JSON.stringify(session)); } catch (e) {} };
+const login = { step: 'who', role: null, pid: null, code: '', err: false };
+D.bossPin = D.bossPin || '0000'; D.notes = D.notes || []; D.people.forEach((p) => { if (!p.pin) p.pin = '1234'; });
+function loginView() {
+  if (login.step === 'pin') {
+    const p = login.role === 'staff' ? P(login.pid) : null;
+    return '<div class="login"><div class="login-in"><button class="round" data-a="lback" aria-label="Retour">' + ICON.left + '</button><div class="lhead">' + (p ? avatar(p, 76) : '<span class="av" style="width:76px;height:76px;background:#111;color:#fff!important;font-size:24px">G</span>') + '<h1>' + esc(p ? p.first : 'Gérant') + '</h1><p class="muted" style="margin:0">Entrez votre code à 4 chiffres</p></div>'
+      + '<div class="dots' + (login.err ? ' shake' : '') + '" role="status" aria-label="' + login.code.length + ' chiffres sur 4' + (login.err ? ', code incorrect' : '') + '">' + [0, 1, 2, 3].map((i) => '<i class="' + (i < login.code.length ? 'on' : '') + '"></i>').join('') + '</div>'
+      + '<div class="pad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map((k) => (k === '' ? '<span></span>' : '<button data-a="key" data-k="' + k + '" aria-label="' + (k === 'del' ? 'Effacer' : k) + '">' + (k === 'del' ? ICON.left : k) + '</button>')).join('') + '</div>'
+      + '<p class="small muted">Codes de démonstration : gérant 0000 · salariés 1234</p></div></div>';
+  }
+  return '<div class="login"><div class="login-in wide"><div class="brand" style="justify-content:center;margin-bottom:26px">' + logo + 'Planning salons</div><h1 style="text-align:center">Bonjour</h1><p class="muted" style="text-align:center;margin:6px 0 26px">Qui se connecte ?</p>'
+    + '<button class="pcard lav" data-a="lwho" data-r="boss" style="width:100%;min-height:150px"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">Planning, congés et équipe des ' + D.salons.length + ' salons</span><span class="ttl">Gérant</span></button>'
+    + '<h2 style="margin:28px 4px 12px">Salariés</h2><div class="who-grid">' + D.people.map((p) => '<button class="who-b" data-a="lwho" data-r="staff" data-p="' + p.id + '">' + avatar(p, 54) + '<b>' + esc(p.first) + '</b><small>' + esc(SAL(p.salon) ? SAL(p.salon).name : '') + '</small></button>').join('') + '</div></div></div>';
+}
+A.lwho = (d) => { login.step = 'pin'; login.role = d.r; login.pid = d.p || null; login.code = ''; login.err = false; go(() => render()); };
+A.lback = () => { login.step = 'who'; go(() => render()); };
+A.key = (d) => {
+  if (d.k === 'del') login.code = login.code.slice(0, -1); else if (login.code.length < 4) login.code += d.k;
+  login.err = false;
+  if (login.code.length === 4) {
+    const ok = login.role === 'boss' ? login.code === D.bossPin : !!(P(login.pid) && login.code === P(login.pid).pin);
+    if (ok) { session = { role: login.role, pid: login.pid }; saveSession(); login.step = 'who'; login.code = ''; ui.week = monday(today()); ui.tab = 'planning'; ui.staffTab = 'me'; go(() => render()); return; }
+    login.err = true; login.code = ''; if (navigator.vibrate) navigator.vibrate(120);
+  }
+  render();
+};
+document.addEventListener('keydown', (e) => {
+  if (!session && login.step === 'pin') { if (/^\d$/.test(e.key)) A.key({ k: e.key }); else if (e.key === 'Backspace') A.key({ k: 'del' }); else if (e.key === 'Escape') A.lback(); }
+});
+A.account = () => {
+  const p = session.role === 'staff' ? P(session.pid) : null;
+  openM(mhead(p ? p.first + ' ' + p.last : 'Gérant', p ? (SAL(p.salon) ? SAL(p.salon).name : '') : 'Accès complet aux ' + D.salons.length + ' salons')
+    + '<label class="switch" style="margin-top:16px"><input type="checkbox" data-c="readaloud"' + (readAloud() ? ' checked' : '') + '><span class="grow">Lire les nouvelles notifications à voix haute</span></label>'
+    + '<div class="row" style="margin-top:12px"><span class="grow"></span><button class="btn" data-a="logout">Se déconnecter</button></div>');
+};
+A.logout = () => { session = null; saveSession(); closeM(); go(() => render()); };
+const readAloud = () => { try { return localStorage.getItem(KEY + '-read') === '1'; } catch (e) { return false; } };
+/* ---- rendu ---- */
+const _render = render;
+render = function (quiet) {
+  document.documentElement.classList.toggle('no-anim', !!quiet);
+  if (!session || (session.role === 'staff' && !P(session.pid))) { session = null; $app.innerHTML = loginView(); return; }
+  ui.mode = session.role; if (session.pid) ui.me = session.pid;
+  _render();
+  $app.insertAdjacentHTML('beforeend', '<button class="vfab" data-a="voice" aria-label="Assistant vocal">' + ICON.mic + '</button>');
+};
+/* ---- glisser-déposer au doigt ---- */
+let drag = null, eatClick = false;
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest('[data-drag]'); if (!el || RO() || e.button > 0) return;
+  drag = { id: el.dataset.drag, el, x: e.clientX, y: e.clientY, on: false, target: null };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  if (!drag.on) {
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+    drag.on = true; const g = drag.el.cloneNode(true); g.classList.add('drag-ghost'); g.style.width = drag.el.offsetWidth + 'px'; document.body.appendChild(g); drag.g = g; drag.el.classList.add('dragging-src'); document.body.classList.add('is-dragging');
+  }
+  e.preventDefault();
+  drag.g.style.left = e.clientX + 'px'; drag.g.style.top = e.clientY + 'px';
+  const t = document.elementFromPoint(e.clientX, e.clientY), dz = t && t.closest('[data-drop]');
+  if (dz !== drag.target) { if (drag.target) drag.target.classList.remove('drop-on'); drag.target = dz; if (dz) dz.classList.add('drop-on'); }
+}, { passive: false });
+function endDrag() {
+  if (!drag) return; const d = drag; drag = null;
+  if (!d.on) return;
+  eatClick = true; setTimeout(() => { eatClick = false; }, 50);
+  d.g.remove(); d.el.classList.remove('dragging-src'); document.body.classList.remove('is-dragging');
+  if (d.target) { d.target.classList.remove('drop-on'); moveShift(d.id, d.target.dataset); }
+}
+document.addEventListener('pointerup', endDrag);
+document.addEventListener('pointercancel', () => { if (drag && drag.on) { drag.g.remove(); drag.el.classList.remove('dragging-src'); document.body.classList.remove('is-dragging'); if (drag.target) drag.target.classList.remove('drop-on'); } drag = null; });
+document.addEventListener('click', (e) => { if (eatClick) { e.stopPropagation(); e.preventDefault(); eatClick = false; } }, true);
+function moveShift(id, t) {
+  const sh = D.shifts.find((x) => x.id === id); if (!sh) return;
+  const pid = t.p || sh.pid, sid = t.s || sh.sid, date = t.d || t.dd || sh.date;
+  if (pid === sh.pid && sid === sh.sid && date === sh.date) return;
+  if (!isOpen(date)) { toast('Ce jour-là, le salon est fermé.'); return; }
+  snap();
+  const other = D.shifts.find((x) => x.id !== sh.id && x.pid === pid && x.sid === sid && x.date === date);
+  if (other) { Object.assign(other, { pid: sh.pid, sid: sh.sid, date: sh.date, pub: false, changed: true }); }
+  const wasPub = sh.pub; Object.assign(sh, { pid, sid, date, pub: false }); if (wasPub) sh.changed = true;
+  save(); go(() => render(true));
+  const pb = problems(sh);
+  toast((other ? 'Horaires échangés' : 'Horaire déplacé') + ' : ' + name(pid) + ', ' + dLong(date).toLowerCase() + (pb.length ? '. Attention : ' + pb[0].toLowerCase() : '') + '.', true);
+}
+/* ---- notes (clavier ou dictée) ---- */
+const notesOf = (shId) => D.notes.filter((n) => n.shId === shId).sort((a, b) => a.at - b.at);
+function notesBlock(sh) {
+  const list = notesOf(sh.id), canWrite = !RO() || sh.pid === ui.me;
+  return '<div class="notes"><h2 style="font-size:16px;margin-bottom:10px">Notes</h2>' + (list.length ? list.map((n) => '<div class="note">' + esc(n.text) + '<small>' + esc(n.by) + ' · ' + esc(new Date(n.at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + (n.voice ? ' · dictée' : '') + (canWrite && (!RO() || n.byId === ui.me) ? ' · <a href="#" data-a="delnote" data-id="' + n.id + '">supprimer</a>' : '') + '</small></div>').join('') : '<p class="small muted" style="margin:0 0 10px">Aucune note pour cet horaire.</p>')
+    + (canWrite ? '<form data-f="note" data-sh="' + sh.id + '" class="note-form"><textarea id="nt" name="text" rows="1" placeholder="Écrire une note…" aria-label="Nouvelle note" maxlength="400"></textarea><button type="button" class="mic" data-a="dictate" data-target="nt" aria-label="Dicter la note">' + ICON.mic.replace('width="24" height="24"', 'width="20" height="20"') + '</button><button class="btn blue" type="submit">Ajouter</button></form>' : '') + '</div>';
+}
+function addNote(shId, text, voice) {
+  text = String(text || '').trim(); if (!text) return false;
+  const sh = D.shifts.find((x) => x.id === shId); if (!sh) return false;
+  const by = ui.mode === 'boss' ? 'Gérant' : name(ui.me);
+  D.notes.push({ id: uid(), shId, text, by, byId: ui.mode === 'boss' ? 'boss' : ui.me, at: Date.now(), voice: !!voice });
+  if (ui.mode === 'boss' && sh.pid) notify(sh.pid, 'Nouvelle note sur votre horaire du ' + dLong(sh.date).toLowerCase() + ' : ' + text, 'cal');
+  else notify('boss', name(ui.me) + ' a ajouté une note (' + dLong(sh.date).toLowerCase() + ') : ' + text, 'cal');
+  save(); return true;
+}
+F.note = (f, fd) => { if (addNote(f.dataset.sh, fd.get('text'), f.dataset.voice === '1')) { const sh = D.shifts.find((x) => x.id === f.dataset.sh); render(true); toast('Note ajoutée.'); if (ui.mode === 'boss') cellModal(sh.pid, sh.sid, sh.date); else notesModal(sh.id); } };
+A.delnote = (d) => { snap(); const n = D.notes.find((x) => x.id === d.id); D.notes = D.notes.filter((x) => x.id !== d.id); save(); render(true); toast('Note supprimée.', true); if (n) { const sh = D.shifts.find((x) => x.id === n.shId); if (sh) { if (ui.mode === 'boss') cellModal(sh.pid, sh.sid, sh.date); else notesModal(sh.id); } } };
+function notesModal(shId) { const sh = D.shifts.find((x) => x.id === shId); if (!sh) return; openM(mhead('Notes', dLong(sh.date) + ' · ' + sh.start + ' - ' + sh.end + ' · ' + SAL(sh.sid).name) + notesBlock(sh)); }
+A.notes = (d) => notesModal(d.id);
+const _cellModal = cellModal;
+cellModal = function (pid, sid, date) { _cellModal(pid, sid, date); const cur = shiftsOf(pid, date).find((x) => x.sid === sid); if (cur) dlg.querySelector('.modal').insertAdjacentHTML('beforeend', notesBlock(cur)); };
+/* ---- dictée (reconnaissance vocale du navigateur) ---- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function listen(onText, onEnd, interim) {
+  if (!SR) return false;
+  try { if (rec) rec.abort(); } catch (e) {}
+  rec = new SR(); rec.lang = 'fr-FR'; rec.interimResults = true; rec.continuous = false;
+  let final = '';
+  rec.onresult = (ev) => { let txt = ''; for (let i = ev.resultIndex; i < ev.results.length; i++) { txt += ev.results[i][0].transcript; if (ev.results[i].isFinal) final += ev.results[i][0].transcript; } if (interim) interim(final || txt); };
+  rec.onerror = () => {};
+  rec.onend = () => { rec = null; onEnd(final.trim()); };
+  try { rec.start(); } catch (e) { return false; }
+  return true;
+}
+A.dictate = (d, el) => {
+  const ta = document.getElementById(d.target), btn = el;
+  if (rec) { rec.stop(); return; }
+  const base = ta.value ? ta.value.replace(/\s*$/, ' ') : '';
+  const ok = listen(null, (txt) => { btn.classList.remove('on'); if (txt) { ta.value = base + txt.charAt(0).toUpperCase() + txt.slice(1); ta.closest('form').dataset.voice = '1'; ta.focus(); } }, (t) => { ta.value = base + t; });
+  if (ok) btn.classList.add('on'); else toast('La dictée n’est pas disponible sur ce navigateur. Utilisez Chrome ou Safari.');
+};
+function speak(txt) { try { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(txt.replace(/(\d{1,2}):00/g, '$1 heures').replace(/(\d{1,2}):(\d{2})/g, '$1 heures $2')); u.lang = 'fr-FR'; const v = speechSynthesis.getVoices().find((x) => /^fr/i.test(x.lang)); if (v) u.voice = v; u.rate = 1.03; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+/* ---- assistant vocal ---- */
+let vPending = null;
+const VEX = { boss: ['Mets Léa samedi de 9 h à 17 h', 'Qui travaille samedi ?', 'Karim est malade vendredi', 'Combien d’heures pour Sofia ?', 'Note pour Léa samedi : formation couleur', 'Publie la semaine', 'Lis mes notifications'], staff: ['Je pointe mon arrivée', 'Je serai en retard de 15 minutes', 'Je suis malade demain', 'Qui travaille avec moi aujourd’hui ?', 'Combien d’heures cette semaine ?', 'Note pour demain : je pars à 17 h', 'Je veux poser des congés'] };
+A.voice = () => {
+  vPending = null;
+  openM(mhead('Assistant', ui.mode === 'boss' ? 'Parlez pour gérer le planning' : 'Parlez pour prévenir ou poser une question')
+    + '<div class="voice"><button class="orb" id="orb" data-a="listen" aria-label="Parler">' + ICON.mic.replace('width="24" height="24"', 'width="40" height="40"') + '</button>'
+    + '<p class="v-status" id="vstatus">' + (SR ? 'Touchez la bulle et parlez' : 'Écrivez votre demande ci-dessous') + '</p><p class="v-text" id="vtext"></p><div class="v-reply" id="vreply"></div><div id="vconfirm"></div>'
+    + '<form data-f="voice" class="v-form"><input name="q" id="vq" placeholder="Ou écrivez votre demande…" autocomplete="off" aria-label="Votre demande"><button class="btn blue" type="submit">Envoyer</button></form>'
+    + '<div class="v-ex">' + VEX[ui.mode === 'boss' ? 'boss' : 'staff'].map((q) => '<button data-a="vex" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div></div>');
+  if (SR) A.listen();
+};
+A.listen = () => {
+  const orb = document.getElementById('orb'), st = document.getElementById('vstatus'), tx = document.getElementById('vtext');
+  if (rec) { rec.stop(); return; }
+  if (!SR) { document.getElementById('vq').focus(); return; }
+  speechSynthesis && speechSynthesis.cancel();
+  orb.classList.add('listen'); st.textContent = 'Je vous écoute…'; tx.textContent = '';
+  listen((t) => { tx.textContent = t; }, (txt) => { orb.classList.remove('listen'); if (txt) { tx.textContent = '« ' + txt + ' »'; runCommand(txt); } else st.textContent = 'Je n’ai rien entendu. Touchez la bulle pour réessayer.'; }, (t) => { tx.textContent = t; });
+};
+A.vex = (d) => { const tx = document.getElementById('vtext'); if (tx) tx.textContent = '« ' + d.q + ' »'; runCommand(d.q); };
+F.voice = (f, fd) => { const q = String(fd.get('q') || '').trim(); if (!q) return; document.getElementById('vtext').textContent = '« ' + q + ' »'; f.reset(); runCommand(q); };
+A.vconfirm = () => { if (!vPending) return; const fn = vPending; vPending = null; snap(); fn(); };
+A.vcancel = () => { vPending = null; const c = document.getElementById('vconfirm'); if (c) c.innerHTML = ''; reply('D’accord, j’annule.'); };
+function reply(txt, confirmLabel) {
+  const box = document.getElementById('vreply'), st = document.getElementById('vstatus'), c = document.getElementById('vconfirm');
+  if (st) st.textContent = SR ? 'Touchez la bulle pour une autre demande' : '';
+  if (box) { box.textContent = txt; box.classList.add('on'); }
+  if (c) c.innerHTML = confirmLabel ? '<div class="row" style="justify-content:center;margin-bottom:8px"><button class="btn" data-a="vcancel">Annuler</button><button class="btn blue" data-a="vconfirm">' + esc(confirmLabel) + '</button></div>' : '';
+  speak(txt);
+}
+const NUMW = { 'quarante-cinq': 45, 'vingt-cinq': 25, 'dix-sept': 17, 'dix-huit': 18, 'dix-neuf': 19, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, trente: 30, quarante: 40, cinquante: 50 };
+const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').replace(/[,.;!?]/g, ' ').replace(/\s+/g, ' ').trim();
+const nums = (t) => t.replace(/\b(quarante-cinq|vingt-cinq|dix-sept|dix-huit|dix-neuf|une|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante)\b/g, (m) => String(NUMW[m]));
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const DAYN = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const MON = ['janvier', 'fevrier', 'mars', 'avril', 'mai', 'juin', 'juillet', 'aout', 'septembre', 'octobre', 'novembre', 'decembre'];
+function findDate(t, inWeek) {
+  if (/apres-demain|apres demain/.test(t)) return addDays(today(), 2);
+  if (/\bdemain\b/.test(t)) return addDays(today(), 1);
+  if (/aujourd hui|ce matin|ce soir|maintenant/.test(t)) return today();
+  const m = t.match(/\b(\d{1,2}) (janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b/);
+  if (m) { const y = parse(today()).getFullYear(); let d = ymd(new Date(y, MON.indexOf(m[2]), +m[1])); if (d < addDays(today(), -60)) d = ymd(new Date(y + 1, MON.indexOf(m[2]), +m[1])); return d; }
+  const i = DAYN.findIndex((d) => new RegExp('\\b' + d + '\\b').test(t));
+  if (i >= 0) { const nextW = /semaine prochaine/.test(t); let W = inWeek ? ui.week : monday(today()); if (nextW) W = addDays(W, 7); let d = addDays(W, i); if (!inWeek && !nextW && d < today()) d = addDays(d, 7); return d; }
+  return null;
+}
+function findTimes(t) { t = t.replace(/\bmidi\b/g, '12 h').replace(/\bminuit\b/g, '0 h'); const re = /\b(\d{1,2}) ?(?:h|heures?|:) ?(\d{2})?(?! ?min)/g, out = []; let m; while ((m = re.exec(t))) { const h = +m[1], mi = m[2] ? +m[2] : 0; if (h <= 23 && mi < 60) out.push(pad(h) + ':' + pad(mi)); } return out; }
+function findMinutes(t) { if (/demi[- ]heure/.test(t)) return 30; if (/quart d heure/.test(t)) return 15; let m = t.match(/(\d+) ?(?:min|minutes?)\b/); if (m) return +m[1]; m = t.match(/(\d+) ?(?:h|heures?)\b/); if (m) return +m[1] * 60; return null; }
+function findPerson(t) {
+  const L = D.people.map((p) => ({ p, f: norm(p.first), l: norm(p.last) }));
+  const has = (w) => w && new RegExp('\\b' + reEsc(w) + '\\b').test(t);
+  const hit = L.find((x) => has(x.f) && has(x.l)) || L.find((x) => has(x.f)) || L.find((x) => has(x.l));
+  return hit ? hit.p : null;
+}
+function findSalon(t) { return D.salons.find((s) => new RegExp('\\b' + reEsc(norm(s.name)) + '\\b').test(t)) || null; }
+const hSay = (t) => { const [h, m] = t.split(':').map(Number); return h + ' h' + (m ? ' ' + pad(m) : ''); };
+function runCommand(raw) {
+  const t = nums(norm(raw)), boss = ui.mode === 'boss', me = P(ui.me);
+  const self = /\b(je|j|moi|mon|ma|mes)\b/.test(t);
+  const who = findPerson(t) || (!boss || self ? me : null);
+  const dayLbl = (d) => (d === today() ? 'aujourd’hui' : d === addDays(today(), 1) ? 'demain' : dLong(d).toLowerCase());
+  vPending = null;
+  // pointage
+  if (/\bpoint|je suis arrive|j arrive|je commence|je pars|je m en vais|je termine|fin de (ma )?journee/.test(t) && !boss) {
+    if (!clocks(me)) return reply('Le pointage n’est pas activé pour vous.');
+    const pu = punchOf(me.id, today()), out = /depart|pars|m en vais|termine|fin de/.test(t) || (pu && !pu.out && !/arriv/.test(t));
+    if (out) { if (!pu) return reply('Vous n’avez pas encore pointé votre arrivée.'); if (pu.out) return reply('Votre départ est déjà pointé à ' + pu.out + '.'); vPending = () => { A.punchout(); reply('Départ pointé. Bonne soirée !'); }; return reply('Pointer votre départ maintenant, à ' + nowHM() + ' ?', 'Pointer mon départ'); }
+    if (pu) return reply('Votre arrivée est déjà pointée à ' + pu.in + '.');
+    vPending = () => { A.punchin(); reply('Arrivée pointée. Bonne journée !'); }; return reply('Pointer votre arrivée maintenant, à ' + nowHM() + ' ?', 'Pointer mon arrivée');
+  }
+  // notifications
+  if (/notification|nouvelles|quoi de neuf/.test(t)) {
+    const un = myNotifs().filter((n) => !n.read);
+    if (!un.length) return reply('Vous n’avez aucune nouvelle notification.');
+    un.forEach((n) => { n.read = true; }); save(); render(true);
+    return reply(un.length + ' notification' + (un.length > 1 ? 's' : '') + '. ' + un.slice(0, 4).map((n) => n.text).join(' '));
+  }
+  // note
+  if (/\bnote\b/.test(t)) {
+    if (!who) return reply('Pour qui est la note ? Par exemple : « Note pour Léa samedi : formation couleur ».');
+    const date = findDate(t, boss) || today();
+    const sh = shiftsOf(who.id, date)[0];
+    if (!sh) return reply(who.first + ' n’a pas d’horaire ' + dayLbl(date) + '. Une note s’ajoute sur un horaire.');
+    let text = raw.includes(':') ? raw.slice(raw.indexOf(':') + 1) : raw.replace(/.*?\bnote\b/i, '').replace(new RegExp('\\b(pour|a|à)\\s+' + reEsc(who.first) + '\\b', 'i'), '').replace(/\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|demain|aujourd’hui|aujourd'hui)\b/gi, '');
+    text = text.trim().replace(/^(que|qu)\s+/i, ''); if (!text) return reply('Que dois-je écrire dans la note ?');
+    vPending = () => { addNote(sh.id, text.charAt(0).toUpperCase() + text.slice(1), true); render(true); reply('Note ajoutée.'); toast('Note ajoutée.', true); };
+    return reply('Ajouter la note « ' + text + ' » sur l’horaire de ' + who.first + ' ' + dayLbl(date) + ' ?', 'Ajouter la note');
+  }
+  // retard
+  if (/retard/.test(t)) {
+    if (!who) return reply('Qui sera en retard ?');
+    const min = findMinutes(t) || 15, date = findDate(t, false) || today();
+    vPending = () => { F.late(null, { get: (k) => ({ pid: who.id, date, minutes: min, note: '' })[k] }); reply('C’est noté, le gérant est prévenu.'); };
+    return reply((who.id === ui.me && !boss ? 'Je préviens le gérant : retard de ' : 'Enregistrer un retard de ') + fmtMin(min) + (who.id === ui.me && !boss ? '' : ' pour ' + who.first) + ' ' + dayLbl(date) + ' ?', 'Confirmer le retard');
+  }
+  // absence
+  if (/absent|absence|malade|maladie|viendra pas|viendrai pas|peux pas venir|pourrai pas venir/.test(t)) {
+    if (!who) return reply('Qui sera absent ?');
+    const date = findDate(t, false) || today(), type = /malade|maladie/.test(t) ? 'maladie' : 'imprevu';
+    vPending = () => { F.abs(null, { get: (k) => ({ pid: who.id, date, type })[k] }); reply('Absence enregistrée' + (boss ? '.' : ', le gérant est prévenu.')); };
+    return reply('Déclarer ' + (who.id === ui.me && !boss ? 'votre absence' : 'l’absence de ' + who.first) + ' ' + dayLbl(date) + ' (' + ATYPES[type].toLowerCase() + ') ?', 'Confirmer l’absence');
+  }
+  // congés
+  if (/conge|vacances|\brtt\b/.test(t) && !/qui/.test(t)) {
+    closeM(); setTimeout(() => leaveModal(boss ? undefined : ui.me), 150); return;
+  }
+  // qui travaille
+  if (/\bqui\b/.test(t) && /travaill|bosse|est la|sera la|present|de service|avec moi/.test(t)) {
+    const date = findDate(t, false) || today(), sal = findSalon(t) || (/avec moi/.test(t) && me ? SAL(me.salon) : null);
+    const list = D.shifts.filter((s) => s.date === date && (!sal || s.sid === sal.id) && (boss || s.pub) && !absentOn(s.pid, date)).sort((a, b) => a.sid.localeCompare(b.sid) || mins(a.start) - mins(b.start));
+    if (!list.length) return reply('Personne n’est prévu ' + dayLbl(date) + (sal ? ' au ' + sal.name : '') + '.');
+    const by = {}; list.forEach((s) => { (by[s.sid] = by[s.sid] || []).push(P(s.pid).first + ' de ' + hSay(s.start) + ' à ' + hSay(s.end)); });
+    return reply(dayLbl(date).replace(/^./, (c) => c.toUpperCase()) + ' : ' + Object.entries(by).map(([sid, arr]) => SAL(sid).name + ', ' + arr.join(', ')).join('. ') + '.');
+  }
+  // heures
+  if (/combien d heures|nombre d heures|mes heures|heures/.test(t) && !findTimes(t).length) {
+    if (!who) return reply('Pour quel salarié ?');
+    const W = monday(today()), h = weekHours(who.id, W);
+    return reply((who.id === ui.me && !boss ? 'Vous avez ' : who.first + ' a ') + fmtH(h).replace('h30', ' heures 30').replace(/h$/, ' heures') + ' planifiées cette semaine, pour un contrat de ' + who.hours + ' heures.');
+  }
+  if (!boss) return reply('Je peux prévenir d’un retard ou d’une absence, ajouter une note, dire qui travaille ou compter vos heures. Par exemple : « Je serai en retard de 10 minutes ».');
+  // publier
+  if (/publi/.test(t)) { vPending = () => { closeM(); A.publish(); }; return reply('Publier le planning affiché et prévenir les salariés ?', 'Voir et publier'); }
+  // navigation
+  if (/semaine (prochaine|suivante)/.test(t) && !who) { go(() => { ui.week = addDays(ui.week, 7); render(); }); return reply('Voici la semaine prochaine.'); }
+  if (/semaine (precedente|derniere)/.test(t) && !who) { go(() => { ui.week = addDays(ui.week, -7); render(); }); return reply('Voici la semaine précédente.'); }
+  if (/(montre|affiche|ouvre|va)\b/.test(t) && !who) { const k = /equipe/.test(t) ? 'equipe' : /conge|absence/.test(t) ? 'conges' : 'planning'; go(() => { ui.tab = k; render(); }); return reply('C’est affiché.'); }
+  // retirer un horaire
+  if (who && /(supprime|enleve|retire|annule|repos)/.test(t)) {
+    const date = findDate(t, true); if (!date) return reply('Quel jour ?');
+    const list = shiftsOf(who.id, date); if (!list.length) return reply(who.first + ' n’a pas d’horaire ' + dayLbl(date) + '.');
+    vPending = () => { D.shifts = D.shifts.filter((x) => !list.includes(x)); save(); render(true); reply('C’est fait, ' + who.first + ' est en repos.'); toast(who.first + ' en repos ' + dayLbl(date) + '.', true); };
+    return reply('Mettre ' + who.first + ' en repos ' + dayLbl(date) + ' ?', 'Mettre en repos');
+  }
+  // créer un horaire
+  const times = findTimes(t), pre = /journee/.test(t) ? PRESETS[0] : /fermeture/.test(t) ? PRESETS[1] : /apres-midi|apres midi/.test(t) ? PRESETS[3] : /matin/.test(t) ? PRESETS[2] : null;
+  if (who && (times.length || pre)) {
+    const date = findDate(t, true); if (!date) return reply('Pour quel jour ? Par exemple : « Mets ' + who.first + ' samedi de 9 h à 17 h ».');
+    let start = pre ? pre[1] : times[0], end = pre ? pre[2] : times[1];
+    if (times.length) { start = times[0]; end = times[1] || pad(Math.min(23, +times[0].slice(0, 2) + 8)) + ':' + times[0].slice(3); }
+    if (mins(end) <= mins(start)) return reply('L’heure de fin doit être après le début.');
+    const pause = (mins(end) - mins(start)) > 360 ? 60 : 0, sid = (findSalon(t) || SAL(who.salon) || D.salons[0]).id;
+    vPending = () => { setShift(who.id, sid, date, start, end, pause); toast('Horaire ajouté pour ' + who.first + '.', true); };
+    return reply('Ajouter ' + who.first + ' ' + dayLbl(date) + ' de ' + hSay(start) + ' à ' + hSay(end) + ' (' + SAL(sid).name + ') ?', 'Ajouter l’horaire');
+  }
+  return reply('Je n’ai pas compris. Essayez par exemple : « Mets Léa samedi de 9 h à 17 h », « Qui travaille samedi ? » ou « Karim est malade vendredi ».');
+}
+/* ---- application installable (hors connexion) ---- */
+if ('serviceWorker' in navigator && location.protocol === 'https:') window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+/* ---- rôles : gérant, salarié, apprenti ; pointage ---- */
+D.people.forEach((p) => { if (!p.role) p.role = 'salarie'; });
+const ROLES = { salarie: 'Salarié(e)', apprenti: 'Apprenti(e)' };
+const roleLbl = (p) => (p.role === 'apprenti' ? 'Apprenti(e)' + (p.minor ? ' mineur(e)' : '') : '');
+const clocks = (p) => !!p && (p.role === 'apprenti' || !!p.clock);
+const punchOf = (pid, date) => D.punches.find((x) => x.pid === pid && x.date === date);
+const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const punchH = (pu) => (pu && pu.out ? Math.max(0, (mins(pu.out) - mins(pu.in)) / 60) : 0);
+if (!D.punches) {
+  D.punches = [];
+  D.people.filter(clocks).forEach((p) => { for (let i = 1; i <= 3; i++) { const d = addDays(today(), -i), sh = D.shifts.find((x) => x.pid === p.id && x.date === d); if (sh) D.punches.push({ id: uid(), pid: p.id, date: d, in: addMin(sh.start, i === 2 ? 7 : 1), out: addMin(sh.end, 4) }); } });
+  _save();
+}
+const _problems = problems;
+problems = function (s) {
+  const out = _problems(s), p = P(s.pid);
+  if (p && p.minor) {
+    if (shiftsOf(s.pid, s.date).reduce((a, o) => a + hours(o), 0) > 8) out.push('Apprenti mineur : plus de 8 h par jour');
+    if (weekHours(s.pid, monday(s.date)) > 35) out.push('Apprenti mineur : plus de 35 h par semaine');
+    const prev = shiftsOf(s.pid, addDays(s.date, -1)).sort((a, b) => mins(b.end) - mins(a.end))[0];
+    if (prev && (24 * 60 - mins(prev.end) + mins(s.start)) / 60 < 12) out.push('Apprenti mineur : moins de 12 h de repos');
+  }
+  return out;
+};
+function punchCard(p) {
+  const t = today(), pu = punchOf(p.id, t), sh = shiftsOf(p.id, t)[0];
+  const wk = D.punches.filter((x) => x.pid === p.id && monday(x.date) === monday(t)).reduce((a, x) => a + punchH(x), 0);
+  let body;
+  if (!pu) body = '<div class="small muted">' + (sh ? 'Prévu aujourd’hui ' + sh.start + ' - ' + sh.end : 'Pas d’horaire prévu aujourd’hui') + '</div><button class="btn blue punch-b" data-a="punchin">Pointer mon arrivée</button>';
+  else if (!pu.out) body = '<div class="small muted">Arrivée pointée à <b style="color:#111">' + pu.in + '</b></div><button class="btn blue punch-b" data-a="punchout">Pointer mon départ</button>';
+  else body = '<div class="small muted">Journée pointée : <b style="color:#111">' + pu.in + ' → ' + pu.out + '</b> · ' + fmtH(punchH(pu)) + '</div>';
+  return '<div class="card punch"><div class="row"><div class="grow"><div class="small muted">Pointage</div><div class="clock" data-clock>' + nowHM() + '</div></div><span class="st ok">' + fmtH(wk) + ' pointées cette semaine</span></div>' + body + '</div>';
+}
+setInterval(() => { document.querySelectorAll('[data-clock]').forEach((el) => { el.textContent = nowHM(); }); }, 10000);
+A.punchin = () => {
+  const p = P(ui.me), t = today(), now = nowHM(); if (!p || punchOf(p.id, t)) return;
+  snap(); D.punches.push({ id: uid(), pid: p.id, date: t, in: now, out: null });
+  const sh = shiftsOf(p.id, t)[0]; let lateMin = 0;
+  if (sh && mins(now) > mins(sh.start) + 5) { lateMin = mins(now) - mins(sh.start); if (!lateOn(p.id, t)) D.lates.push({ id: uid(), pid: p.id, date: t, minutes: lateMin, note: 'Détecté au pointage' }); }
+  notify('boss', name(p.id) + ' a pointé son arrivée à ' + now + (lateMin ? ' (' + fmtMin(lateMin) + ' de retard)' : '') + '.', lateMin ? 'clock' : 'ok');
+  save(); render(true); toast('Arrivée pointée à ' + now + (lateMin ? ' · retard de ' + fmtMin(lateMin) : '') + '.', true);
+};
+A.punchout = () => { const p = P(ui.me), pu = p && punchOf(p.id, today()); if (!pu || pu.out) return; snap(); pu.out = nowHM(); notify('boss', name(p.id) + ' a pointé son départ à ' + pu.out + ' (' + fmtH(punchH(pu)) + ').', 'ok'); save(); render(true); toast('Départ pointé à ' + pu.out + ' · ' + fmtH(punchH(pu)) + ' aujourd’hui.', true); };
+function punchBoard() {
+  const t = today(), list = D.people.filter(clocks);
+  if (!list.length) return '';
+  return '<div class="card" style="margin-bottom:16px"><div class="row" style="margin-bottom:6px"><h2 class="grow" style="margin:0">Pointage du jour</h2><span class="small muted">' + esc(dLong(t)) + '</span></div>'
+    + list.map((p) => { const pu = punchOf(p.id, t), sh = shiftsOf(p.id, t)[0], wk = D.punches.filter((x) => x.pid === p.id && monday(x.date) === monday(t)).reduce((a, x) => a + punchH(x), 0), plan = weekHours(p.id, monday(t)); const st = !pu ? (sh ? '<span class="st wait">Pas encore arrivé(e) · prévu ' + sh.start + '</span>' : '<span class="st">Repos</span>') : !pu.out ? '<span class="st ok">Présent(e) depuis ' + pu.in + '</span>' : '<span class="st">' + pu.in + ' → ' + pu.out + '</span>'; return '<div class="li">' + avatar(p) + '<div class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b><div class="small muted">' + esc(roleLbl(p) || ROLES[p.role]) + ' · ' + fmtH(wk) + ' pointées / ' + fmtH(plan) + ' planifiées cette semaine</div></div>' + st + '<button class="btn ghost sm" data-a="punchfix" data-p="' + p.id + '">Corriger</button></div>'; }).join('') + '</div>';
+}
+A.punchfix = (d) => { const p = P(d.p), pu = punchOf(p.id, today()) || {}; openM(mhead('Corriger le pointage', p.first + ' ' + p.last + ' · ' + dLong(today())) + '<form data-f="punchfix" data-p="' + p.id + '" style="margin-top:16px"><div class="f2"><div class="f"><label for="pi">Arrivée</label><input id="pi" name="in" type="time" value="' + (pu.in || '') + '"></div><div class="f"><label for="po">Départ</label><input id="po" name="out" type="time" value="' + (pu.out || '') + '"></div></div><div class="row"><span class="grow"></span><button class="btn blue" type="submit">Enregistrer</button></div></form>'); };
+F.punchfix = (f, fd) => { const pid = f.dataset.p, t = today(); snap(); let pu = punchOf(pid, t); const i = fd.get('in'), o = fd.get('out'); if (!i) { D.punches = D.punches.filter((x) => x !== pu); } else { if (!pu) { pu = { id: uid(), pid, date: t }; D.punches.push(pu); } pu.in = i; pu.out = o || null; } save(); closeM(); render(true); toast('Pointage corrigé.', true); };
+/* ---- espace salarié : onglets et planning de toute l’équipe ---- */
+ui.staffTab = ui.staffTab || 'me';
+const staffTabs = () => '<div class="seg staff-tabs" role="group" aria-label="Affichage"><button data-a="stab" data-v="me" aria-pressed="' + (ui.staffTab !== 'team') + '">Mon espace</button><button data-a="stab" data-v="team" aria-pressed="' + (ui.staffTab === 'team') + '">Planning de l’équipe</button></div>';
+A.stab = (d) => { ui.staffTab = d.v; go(() => render()); };
+function teamPlanning() {
+  const shown = D.salons.filter((s) => ui.salon === 'all' || s.id === ui.salon);
+  const a = parse(ui.week), b = parse(addDays(ui.week, 6));
+  const lbl = a.getDate() + (a.getMonth() !== b.getMonth() ? ' ' + MONTHS[a.getMonth()] : '') + ' – ' + b.getDate() + ' ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear();
+  return '<div class="bar"><h1>Planning de l’équipe</h1><span class="grow"></span>' + salonSeg() + '</div><div class="bar"><div class="nav"><button class="round" data-a="prev" aria-label="Semaine précédente">' + ICON.left + '</button><b>' + esc(lbl) + '</b><button class="round" data-a="next" aria-label="Semaine suivante">' + ICON.right + '</button></div></div><div class="ro">' + (isMobile() ? dayList(shown) : weekGrid(shown)) + '</div>';
+}
+const _staffView = staffView;
+staffView = function () { if (ui.staffTab === 'team') return '<div class="app" style="max-width:1240px">' + staffTabs() + teamPlanning() + '</div>'; return _staffView(); };
+/* ---- codes d’accès (page Équipe) ---- */
+function codesCard() { return '<div class="card" style="margin-top:16px"><h2>Codes d’accès</h2><form data-f="bosspin" class="row"><div class="f grow" style="margin:0"><label for="bp">Code du gérant (4 chiffres)</label><input id="bp" name="pin" inputmode="numeric" pattern="\\d{4}" maxlength="4" required value="' + esc(D.bossPin) + '"></div><button class="btn blue" type="submit" style="align-self:flex-end">Enregistrer</button></form><p class="small muted" style="margin:10px 0 0">Le code de chaque salarié se change dans sa fiche (bouton « Modifier »).</p></div>'; }
+F.bosspin = (f, fd) => { const v = String(fd.get('pin')); if (!/^\d{4}$/.test(v)) { toast('Le code doit contenir 4 chiffres.'); return; } D.bossPin = v; save(); toast('Code du gérant enregistré.'); };
+
 let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
 render();
 </script>

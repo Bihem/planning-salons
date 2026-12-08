@@ -1,7 +1,23 @@
 # Planning salons
 
-Logiciel de planning simple pour 3 salons de coiffure : planning de la semaine, congés, équipe, espace salarié.
+Logiciel de planning pour une entreprise de coiffure à plusieurs salons : planning de la semaine et du mois, congés, absences, retards, pointage des apprentis, notes et assistant vocal.
 
 Site : https://dikengadesign.fr/planning-salons/
 
-Les données sont enregistrées dans le navigateur de chaque utilisateur (version de démonstration).
+## Fonctions
+
+- **Connexion par code** à 4 chiffres : gérant, salariés, apprentis (codes de démonstration : gérant 0000, salariés 1234 ; à changer dans Équipe).
+- **Planning** semaine et mois, plusieurs salons, horaires en un clic, glisser-déposer au doigt ou à la souris (vers un autre jour ou une autre personne, échange automatique), copie de la semaine passée, publication avec notifications.
+- **Tous les salariés voient le planning de toute l'équipe** (lecture seule, horaires publiés uniquement).
+- **Congés, absences, retards** : demandes, validation, remplacements proposés automatiquement.
+- **Pointage** (apprentis, ou toute personne pour qui il est activé) : arrivée et départ, retard détecté automatiquement, correction par le gérant.
+- **Règles horaires** : 10 h/jour, 11 h de repos, 48 h/semaine ; apprentis mineurs : 8 h/jour, 35 h/semaine, 12 h de repos.
+- **Notes** sur chaque horaire, écrites ou dictées.
+- **Assistant vocal** en français (reconnaissance et synthèse vocale du navigateur) : créer un horaire, déclarer une absence ou un retard, pointer, ajouter une note, demander qui travaille, compter les heures, lire les notifications. Chaque modification est confirmée avant d'être enregistrée.
+- **Annuler** après chaque action, transitions fluides (View Transitions), application installable sur téléphone et utilisable hors connexion (PWA).
+
+## Synchronisation
+
+Toutes les modifications s'affichent instantanément dans tous les onglets et fenêtres ouverts sur le même appareil (BroadcastChannel). Les données sont enregistrées dans le navigateur.
+
+Pour synchroniser entre plusieurs téléphones et ordinateurs (gérant et salariés sur leurs propres appareils), il faut ajouter un serveur : toutes les écritures passent déjà par une seule fonction `save()`, qu'il suffit de brancher sur une base temps réel (Cloudflare Durable Objects, Supabase Realtime…).
