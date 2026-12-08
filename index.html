@@ -6,7 +6,7 @@
 <title>Planning salons</title>
 <meta name="theme-color" content="#f5f5f7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f5f5f7;--white:#fff;--ink:#1d1d1f;--sub:#6e6e73;--dim:#a1a1a6;--line:#e5e5ea;--soft:#f2f2f4;--gray:#e8e8ed;--blue:#0071e3;--blue-h:#0077ed;--green:#1f9d55;--orange:#c4610a;--orange-bg:#fff4e5;--red:#d70015;--red-bg:#fff0f1;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.05)}
 *{box-sizing:border-box;min-width:0}
@@ -130,6 +130,86 @@ dialog::backdrop{background:rgba(0,0,0,.28);backdrop-filter:blur(4px)}
 .acts .btn{height:48px;justify-content:center}
 @media(max-width:720px){.nav b{min-width:0;font-size:15px}.pl .who{width:140px}.person .av{display:none}.mday{min-height:84px}.mchip{font-size:10px}}
 /* --- finitions premium --- */
+/* style cartes pastel : Outfit, lavande / bleu ciel / jaune, pilules noires, flèches fines */
+:root{--blue:#111;--blue-h:#2a2a2a;--lav:#a99ddc;--sky:#b6cbef;--butter:#e4dc7c;--bg:#f4f4f2;--gray:#ebebe8;--soft:#f1f1ee;--line:#e4e4e0}
+body,button,input,select{font-family:Outfit,-apple-system,system-ui,sans-serif}
+body{letter-spacing:-.005em;background:var(--bg)}
+h1{font-weight:500;letter-spacing:-.045em;font-size:clamp(34px,4vw,52px)}
+h2{font-weight:500;letter-spacing:-.02em}
+.brand{font-weight:600;letter-spacing:-.02em}
+.top{background:rgba(244,244,242,.82)}
+.btn{font-weight:500}
+.btn.blue{background:#111;color:#fff}.btn.blue:hover{background:#2a2a2a}
+.btn.ghost{color:#111;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.btn.ghost:hover{background:rgba(0,0,0,.05)}
+.seg{background:#e6e6e2;border-radius:999px;padding:4px}
+.seg button{border-radius:999px}
+.seg button[aria-pressed=true],.seg button[aria-current=true]{background:#111;color:#fff;box-shadow:none}
+.round{background:#fff;border:1px solid var(--line)}
+.round svg,.arrow svg{display:block}
+.bell{background:#111;color:#fff}.bell:hover{background:#2a2a2a}
+.badge{background:#f5c84c;color:#111;border-color:var(--bg)}
+.pl thead th.today b,.mday.today .num{background:#111}
+.sh{border-left:0;border-radius:10px;font-weight:500;color:#111!important}
+.sh span{opacity:.6}
+.sh.draft{outline-color:#111!important;outline-width:1.2px}
+.av{color:#111!important;font-weight:500}
+.dayb.sel{background:#111}
+.notice{background:#f7f2c8;color:#4a4200}
+.alert{background:#f7f2c8;color:#4a4200}
+.st.wait{background:#f7f2c8;color:#6b5d00}
+.tag.late{background:#f7f2c8;color:#6b5d00}
+.chip input:checked+span{background:#111}
+.preset:hover,.cand:hover{border-color:#111}.preset.on{border-color:#111;background:#f4f4f2}
+.f input:focus,.f select:focus{border-color:#111;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+:focus-visible{outline-color:rgba(17,17,17,.45)}
+/* cartes pastel */
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.pcard{position:relative;border:0;text-align:left;border-radius:34px;padding:22px 24px 24px;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end;color:#111;cursor:pointer;transition:transform .2s ease}
+.pcard:hover{transform:translateY(-2px)}
+.pcard .lbl{font-size:14px;font-weight:400;opacity:.75}
+.pcard .num{font-size:28px;font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.pcard .ttl{font-size:clamp(34px,3.4vw,46px);font-weight:500;letter-spacing:-.045em;line-height:1;margin-top:6px}
+.pcard .arrow{position:absolute;top:20px;right:22px}
+.lav{background:var(--lav)}.sky{background:var(--sky)}.butter{background:var(--butter)}
+.tabbar button{color:#8a8a85}
+@media(max-width:760px){
+  .stack{grid-template-columns:1fr;gap:0;margin-bottom:22px}
+  .stack .pcard{min-height:150px;margin-top:-44px;padding-top:62px;box-shadow:0 -1px 0 rgba(0,0,0,.02)}
+  .stack .pcard:first-child{margin-top:0;padding-top:22px}
+  .stack .pcard:not(:first-child) .arrow{top:58px}
+  .stack .pcard:nth-child(1){z-index:3}.stack .pcard:nth-child(2){z-index:2}.stack .pcard:nth-child(3){z-index:1}
+  nav.tabbar{background:rgba(255,255,255,.96);padding:10px 18px calc(10px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center}
+  .tabbar button[data-a]{flex:0 0 auto;margin:0;flex-direction:row;gap:8px;padding:12px 16px;border-radius:999px;font-size:15px;color:#111}
+  .tabbar button[data-a] span.lbl{display:none}
+  .tabbar button[data-a][aria-current=true]{background:#111;color:#fff;padding:12px 22px}
+  .tabbar button[data-a][aria-current=true] span.lbl{display:inline}
+  .tabbar button[data-a] .badge{top:2px;right:2px}
+}
+/* espace salarié façon app */
+.app{max-width:440px;margin:0 auto}
+.app .stack{grid-template-columns:1fr;gap:0}
+.app .pcard{min-height:150px;margin-top:-46px;padding-top:64px}
+.app .pcard:not(:first-child) .arrow{top:60px}
+.app .pcard:first-child{margin-top:0;padding-top:24px;min-height:300px;justify-content:space-between}
+.app .pcard:nth-child(1){z-index:3}.app .pcard:nth-child(2){z-index:2}.app .pcard:nth-child(3){z-index:1}
+.hi{font-size:clamp(52px,14vw,64px);font-weight:500;letter-spacing:-.05em;line-height:.95}
+.hi-sub{font-size:16px;opacity:.75;margin-top:10px;max-width:260px;line-height:1.3}
+.hi-sub em{font-style:normal;color:#fff;font-weight:500}
+.teampill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.55);border-radius:999px;padding:5px 16px 5px 5px;font-size:14px;align-self:flex-start;margin-top:22px}
+.teampill .colls span{border-color:var(--lav)}
+.app-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.burger{display:flex;flex-direction:column;gap:5px;width:26px}.burger i{display:block;height:1.6px;background:#111;border-radius:2px}
+.week-h{display:flex;align-items:center;gap:8px;margin:22px 4px 12px;font-size:20px;font-weight:400;letter-spacing:-.02em}
+.week-h b{font-weight:500;color:#7d6fc4}
+.week-h a,.week-h button{margin-left:auto;font-size:14px;color:#7d6fc4;border:0;background:none;display:inline-flex;align-items:center;gap:4px}
+.wshift{border-radius:24px}
+.wshift.off{background:#fff}
+.wshift.today{box-shadow:0 0 0 1.5px #111}
+.appnav{position:sticky;bottom:12px;margin-top:18px;background:#fff;border-radius:999px;padding:8px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.appnav button{border:0;background:none;display:inline-flex;align-items:center;gap:8px;padding:12px 14px;border-radius:999px;font-size:14px;color:#111}
+.appnav button.home{background:#111;color:#fff;padding:12px 20px}
+.appnav button:not(.home):hover{background:var(--soft)}
 body{background:var(--bg)}
 h1{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em}
 .wrap{padding-top:34px}
@@ -217,7 +297,7 @@ const hours = (s) => Math.max(0, (mins(s.end) - mins(s.start) - (Number(s.pause)
 const fmtH = (h) => { const r = Math.round(h * 2) / 2; return (r % 1 ? Math.floor(r) + 'h30' : r + 'h'); };
 const HOL = { '2026-12-25': 'Noël', '2027-01-01': 'Jour de l’an', '2027-03-29': 'Lundi de Pâques', '2027-05-01': 'Fête du travail', '2027-05-06': 'Ascension', '2027-05-08': '8 mai', '2027-05-17': 'Pentecôte', '2027-07-14': '14 juillet', '2027-08-15': 'Assomption', '2027-11-01': 'Toussaint', '2027-11-11': '11 novembre', '2027-12-25': 'Noël' };
 const PRESETS = [['Journée', '09:00', '17:30', 60], ['Fermeture', '10:30', '19:00', 60], ['Matin', '09:00', '13:00', 0], ['Après-midi', '14:00', '19:00', 0]];
-const PAL = [['#dbeafe', '#93c5fd', '#1e40af'], ['#ede9fe', '#c4b5fd', '#5b21b6'], ['#dcfce7', '#86efac', '#166534'], ['#ffedd5', '#fdba74', '#9a3412'], ['#fce7f3', '#f9a8d4', '#9d174d'], ['#fef9c3', '#fde047', '#854d0e'], ['#ccfbf1', '#5eead4', '#115e59'], ['#fee2e2', '#fca5a5', '#991b1b'], ['#e0e7ff', '#a5b4fc', '#3730a3']];
+const PAL = [['#a99ddc', '#7d6fc4', '#111'], ['#b6cbef', '#7f9fd9', '#111'], ['#e4dc7c', '#c2b84a', '#111'], ['#bfe3c7', '#86c495', '#111'], ['#f3c3a8', '#df9a75', '#111'], ['#d9d1f5', '#a99ddc', '#111'], ['#cfe1f7', '#8fb3e6', '#111'], ['#efe9b0', '#cfc369', '#111'], ['#f1c6d8', '#dc8fb2', '#111']];
 const LTYPES = { cp: 'Congés payés', rtt: 'RTT', ss: 'Sans solde', autre: 'Autre' };
 const ATYPES = { maladie: 'Maladie', imprevu: 'Imprévu', autre: 'Autre motif' };
 const LATE = [5, 10, 15, 20, 30, 45, 60];
@@ -227,6 +307,13 @@ const ICON = {
   bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
   cal: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>',
   swap: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>',
+  arrow: '<svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 26 26 8M11 8h15v15"/></svg>',
+  arrowS: '<svg width="14" height="14" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 26 26 8M11 8h15v15"/></svg>',
+  left: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  right: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"/></svg>',
+  sun: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  plus: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
   clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   tPlan: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/></svg>',
   tLeave: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
@@ -237,11 +324,11 @@ const ICON = {
 function toast(m) { toastEl.textContent = m; toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, 3200); }
 
 /* ---------- Données (enregistrées dans ce navigateur) ---------- */
-const KEY = 'planning-salons-v3';
+const KEY = 'planning-salons-v4';
 let D;
 function seed() {
   const W = monday(today()), d = (n) => addDays(W, n), now = Date.now();
-  const salons = [{ id: 'a', name: 'Salon A', color: '#0071e3', min: 2 }, { id: 'b', name: 'Salon B', color: '#af52de', min: 2 }, { id: 'c', name: 'Salon C', color: '#34c759', min: 2 }];
+  const salons = [{ id: 'a', name: 'Salon A', color: '#7d6fc4', min: 2 }, { id: 'b', name: 'Salon B', color: '#6f95d6', min: 2 }, { id: 'c', name: 'Salon C', color: '#bfb33f', min: 2 }];
   const ppl = [['Léa', 'Martin', 'a'], ['Karim', 'Benali', 'a'], ['Sofia', 'Diallo', 'a'], ['Inès', 'Moreau', 'b'], ['Hugo', 'Petit', 'b'], ['Maya', 'Rossi', 'b'], ['Nadia', 'Haddad', 'c'], ['Tom', 'Lefèvre', 'c'], ['Jade', 'Lambert', 'c']];
   const people = ppl.map(([first, last, salon], i) => ({ id: 'p' + i, first, last, salon, hours: i % 3 === 2 ? 24 : 35, c: i % PAL.length }));
   const T = { j: ['09:00', '17:30', 60], f: ['10:30', '19:00', 60], m: ['09:00', '13:00', 0], a: ['14:00', '19:00', 0] };
@@ -313,12 +400,12 @@ function topBar() {
   const waiting = D.leaves.filter((l) => l.status === 'wait').length;
   const unread = myNotifs().filter((n) => !n.read).length;
   const tabs = ui.mode === 'boss' ? '<nav class="seg" aria-label="Menu">' + [['planning', 'Planning'], ['conges', 'Congés et absences' + (waiting ? ' · ' + waiting : '')], ['equipe', 'Équipe']].map(([k, l]) => '<button data-a="tab" data-v="' + k + '" aria-current="' + (ui.tab === k) + '">' + l + '</button>').join('') + '</nav>' : '';
-  return '<div class="top"><div class="top-in"><div class="brand">' + logo + 'Planning salons</div>' + tabs + '<div class="right"><button class="bell" data-a="notifs" aria-label="Notifications, ' + unread + ' non lues">' + ICON.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</button><div class="seg sm" role="group" aria-label="Espace"><button data-a="mode" data-v="boss" aria-pressed="' + (ui.mode === 'boss') + '">Gérant</button><button data-a="mode" data-v="staff" aria-pressed="' + (ui.mode === 'staff') + '">Salarié</button></div></div></div></div>';
+  return '<div class="top"><div class="top-in"><div class="brand">' + logo + 'Planning salons</div>' + tabs + '<div class="right">' + (ui.mode === 'boss' ? '<button class="bell" data-a="notifs" aria-label="Notifications, ' + unread + ' non lues">' + ICON.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</button>' : '') + '<div class="seg sm" role="group" aria-label="Espace"><button data-a="mode" data-v="boss" aria-pressed="' + (ui.mode === 'boss') + '">Gérant</button><button data-a="mode" data-v="staff" aria-pressed="' + (ui.mode === 'staff') + '">Salarié</button></div></div></div></div>';
 }
 function tabBar() {
   if (ui.mode !== 'boss') return '';
   const waiting = D.leaves.filter((l) => l.status === 'wait').length;
-  return '<nav class="tabbar" aria-label="Menu">' + [['planning', 'Planning', ICON.tPlan, 0], ['conges', 'Congés', ICON.tLeave, waiting], ['equipe', 'Équipe', ICON.tTeam, 0]].map(([k, l, ic, n]) => '<button data-a="tab" data-v="' + k + '" aria-current="' + (ui.tab === k) + '">' + ic + l + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('') + '</nav>';
+  return '<nav class="tabbar" aria-label="Menu">' + [['planning', 'Planning', ICON.tPlan, 0], ['conges', 'Congés', ICON.tLeave, waiting], ['equipe', 'Équipe', ICON.tTeam, 0]].map(([k, l, ic, n]) => '<button data-a="tab" data-v="' + k + '" aria-current="' + (ui.tab === k) + '" aria-label="' + l + '">' + ic + '<span class="lbl">' + l + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>').join('') + '</nav>';
 }
 function salonSeg() { return '<div class="seg" role="group" aria-label="Salon">' + D.salons.map((s) => '<button data-a="salon" data-v="' + s.id + '" aria-pressed="' + (ui.salon === s.id) + '"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + '</button>').join('') + '<button data-a="salon" data-v="all" aria-pressed="' + (ui.salon === 'all') + '">Tous</button></div>'; }
 
@@ -332,8 +419,13 @@ function planning() {
   else { const m = parse(ui.month); lbl = MONTHSL[m.getMonth()] + ' ' + m.getFullYear(); }
   const r = range();
   const draft = D.shifts.filter((s) => s.date >= r[0] && s.date <= r[1] && !s.pub && shown.some((x) => x.id === s.sid)).length;
-  let html = '<div class="bar"><h1>Planning</h1><span class="grow"></span>' + salonSeg() + '</div>'
-    + '<div class="bar"><div class="nav"><button class="round" data-a="prev" aria-label="Précédent">‹</button><b>' + esc(lbl) + '</b><button class="round" data-a="next" aria-label="Suivant">›</button></div><button class="btn sm hide-m" data-a="now">Aujourd’hui</button>'
+  const wkH = D.shifts.filter((s) => monday(s.date) === ui.week && shown.some((x) => x.id === s.sid)).reduce((a, s) => a + hours(s), 0);
+  const waitN = D.leaves.filter((l) => l.status === 'wait').length, lateN = D.lates.filter((l) => l.date === today()).length;
+  const stack = '<div class="stack"><button class="pcard lav" data-a="publish"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">' + (draft ? 'À envoyer à l’équipe' : 'Tout est envoyé') + '</span><span class="num">' + (draft ? draft + ' horaire' + (draft > 1 ? 's' : '') : '✓') + '</span><span class="ttl">Publier</span></button>'
+    + '<button class="pcard sky" data-a="tab" data-v="equipe"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">Planifiées cette semaine</span><span class="num">' + fmtH(wkH) + '</span><span class="ttl">Heures</span></button>'
+    + '<button class="pcard butter" data-a="tab" data-v="conges"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">' + (lateN ? lateN + ' retard' + (lateN > 1 ? 's' : '') + ' aujourd’hui' : 'Demandes en attente') + '</span><span class="num">' + waitN + ' demande' + (waitN > 1 ? 's' : '') + '</span><span class="ttl">Congés</span></button></div>';
+  let html = '<div class="bar"><h1>Bonjour</h1><span class="grow"></span>' + salonSeg() + '</div>' + stack
+    + '<div class="bar"><div class="nav"><button class="round" data-a="prev" aria-label="Précédent">' + ICON.left + '</button><b>' + esc(lbl) + '</b><button class="round" data-a="next" aria-label="Suivant">' + ICON.right + '</button></div><button class="btn sm hide-m" data-a="now">Aujourd’hui</button>'
     + '<div class="seg sm" role="group" aria-label="Affichage"><button data-a="view" data-v="week" aria-pressed="' + isWeek + '">Semaine</button><button data-a="view" data-v="month" aria-pressed="' + !isWeek + '">Mois</button></div>'
     + '<span class="grow"></span>' + (isWeek ? '<button class="btn" data-a="copy">' + (isMobile() ? 'Copier sem. passée' : 'Copier la semaine dernière') + '</button>' : '') + '<button class="btn blue" data-a="publish">Publier' + (draft ? ' (' + draft + ')' : '') + '</button></div>';
   if (draft) html += '<div class="notice">' + ICON.warn + draft + ' horaire' + (draft > 1 ? 's' : '') + ' pas encore envoyé' + (draft > 1 ? 's' : '') + ' aux salariés. Cliquez sur « Publier » quand c’est prêt.</div>';
@@ -429,20 +521,32 @@ function equipe() {
 function staffView() {
   const p = P(ui.me); if (!p) return '<p class="empty">Aucun employé.</p>';
   const W = ui.week, t = today(), days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i));
-  const c = PAL[p.c % PAL.length];
-  const notes = myNotifs().slice(0, 3);
   const colls = D.people.filter((x) => x.salon === p.salon && x.id !== p.id && shiftsOf(x.id, t).length);
-  const mine = D.leaves.filter((l) => l.pid === p.id).sort((a, b) => b.start.localeCompare(a.start)).slice(0, 4);
-  const tot = D.shifts.filter((x) => x.pid === p.id && monday(x.date) === W && x.pub).reduce((a, x) => a + hours(x), 0);
-  return '<div class="phone"><label class="who-sel">Démo : je suis <select data-c="me" aria-label="Choisir le salarié">' + D.people.map((x) => '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.first + ' ' + x.last) + '</option>').join('') + '</select></label>'
-    + '<div class="hello">Bonjour ' + esc(p.first) + '</div>' + (() => { const sh = shiftsOf(p.id, t).filter((x) => x.pub)[0], lt = lateOn(p.id, t); if (!sh || leaveOn(p.id, t) || absentOn(p.id, t)) return ''; return '<div class="card" style="margin-bottom:14px;padding:16px"><div class="row"><div class="grow"><div class="small muted">Aujourd’hui</div><div style="font-size:22px;font-weight:700;letter-spacing:-.02em">' + sh.start + ' - ' + sh.end + '</div><div class="small muted">' + esc(SAL(sh.sid).name) + (lt ? ' · <span style="color:var(--orange);font-weight:600">retard signalé : ' + fmtMin(lt.minutes) + '</span>' : '') + '</div></div><button class="btn' + (lt ? '' : ' blue') + '" data-a="newlate" data-p="' + p.id + '">' + ICON.clock + (lt ? 'Modifier' : 'Je serai en retard') + '</button></div></div>'; })()
-    + (notes.length ? '<div class="card" style="margin-bottom:14px;padding:14px"><h2 style="font-size:15px;margin-bottom:8px">Informations</h2>' + notes.map(notifHtml).join('') + '</div>' : '')
-    + '<div class="card" style="margin-bottom:14px;padding:14px"><div class="row"><div class="grow"><h2 style="font-size:15px;margin:0">Vos collègues aujourd’hui</h2><div class="small muted">' + esc(SAL(p.salon) ? SAL(p.salon).name : '') + '</div></div><div class="colls">' + (colls.length ? colls.map((x) => avatar(x, 34)).join('') : '<span class="small muted">Personne</span>') + '</div></div></div>'
-    + '<div class="bar" style="margin:18px 0 10px"><h2 style="margin:0" class="grow">Horaires de la semaine</h2><span class="muted small">' + fmtH(tot) + '</span></div>'
-    + '<div class="bar"><div class="nav"><button class="round" data-a="prev" aria-label="Semaine précédente">‹</button><b style="min-width:0;font-size:15px">' + esc(dShort(W) + ' – ' + dShort(addDays(W, 6))) + '</b><button class="round" data-a="next" aria-label="Semaine suivante">›</button></div></div>'
-    + days.map((d) => { const sh = shiftsOf(p.id, d).filter((x) => x.pub), lv = leaveOn(p.id, d), ab = absentOn(p.id, d); const on = sh.length && !lv && !ab; return '<div class="wshift' + (on ? '' : ' off') + (d === t ? ' today' : '') + '" style="' + (on ? 'background:' + c[0] + ';color:' + c[2] : '') + '"><div class="d"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div><div class="grow">' + (lv ? '<div class="h" style="color:var(--green)">Congé</div>' : ab ? '<div class="h" style="color:var(--red)">Absence signalée</div>' : sh.length ? sh.map((x) => '<div class="h">' + x.start + ' - ' + x.end + '</div><div class="s">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · pause ' + x.pause + ' min' + (lateOn(p.id, d) ? ' · retard ' + fmtMin(lateOn(p.id, d).minutes) : '') + '</div>').join('') : '<div class="h" style="font-weight:400">' + (isOpen(d) ? 'Repos' : 'Fermé') + '</div>') + '</div>' + (on ? '<b>' + fmtH(sh.reduce((a, x) => a + hours(x), 0)) + '</b>' : '') + '</div>'; }).join('')
-    + '<div class="acts"><button class="btn blue" style="grid-column:1/-1" data-a="newleave" data-p="' + p.id + '">Demander un congé</button><button class="btn" data-a="newlate" data-p="' + p.id + '">' + ICON.clock + 'Signaler un retard</button><button class="btn" data-a="newabs" data-p="' + p.id + '">Signaler une absence</button></div>'
-    + '<div class="card"><h2 style="font-size:15px">Mes demandes</h2>' + (mine.length ? mine.map((l) => '<div class="li"><div class="grow"><b>' + esc(dShort(l.start)) + ' → ' + esc(dShort(l.end)) + '</b><div class="small muted">' + esc(LTYPES[l.type]) + '</div></div><span class="st ' + ({ ok: 'ok', no: 'no', wait: 'wait' }[l.status]) + '">' + ({ ok: 'Acceptée', no: 'Refusée', wait: 'En attente' }[l.status]) + '</span></div>').join('') : '<p class="empty">Aucune demande.</p>') + '</div></div>';
+  const mine = D.leaves.filter((l) => l.pid === p.id).sort((a, b) => b.start.localeCompare(a.start));
+  const wk = D.shifts.filter((x) => x.pid === p.id && monday(x.date) === W && x.pub);
+  const tot = wk.reduce((a, x) => a + hours(x), 0);
+  const todaySh = shiftsOf(p.id, t).filter((x) => x.pub)[0], lt = lateOn(p.id, t);
+  const nextLeave = D.leaves.filter((l) => l.pid === p.id && l.status === 'ok' && l.start >= t).sort((a, b) => a.start.localeCompare(b.start))[0];
+  const daysTo = nextLeave ? Math.round((parse(nextLeave.start) - parse(t)) / 864e5) : 0;
+  const next = D.shifts.filter((x) => x.pid === p.id && x.pub && x.date > t).sort((a, b) => a.date.localeCompare(b.date) || mins(a.start) - mins(b.start))[0];
+  const waitN = mine.filter((l) => l.status === 'wait').length;
+  const sub = todaySh ? 'Aujourd’hui <em>' + todaySh.start + ' - ' + todaySh.end + '</em>' + (lt ? ' · retard ' + fmtMin(lt.minutes) : '') : nextLeave ? 'Plus que <em>' + daysTo + ' jours</em> avant tes congés' : next ? 'Prochain horaire <em>' + esc(dLong(next.date).toLowerCase()) + '</em> à ' + next.start : 'Aucun horaire prévu';
+  const unread = myNotifs().filter((n) => !n.read).length;
+  const notes = myNotifs().slice(0, 2);
+  return '<div class="app"><label class="who-sel">Démo : je suis <select data-c="me" aria-label="Choisir le salarié">' + D.people.map((x) => '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.first + ' ' + x.last) + '</option>').join('') + '</select></label>'
+    + '<div class="stack">'
+    + '<div class="pcard lav" style="cursor:default"><div class="app-top"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><button class="bell" data-a="notifs" aria-label="Notifications, ' + unread + ' non lues">' + ICON.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</button></div>'
+    + '<div><div class="hi">Bonjour<br>' + esc(p.first) + '</div><div class="hi-sub">' + sub + '</div>'
+    + '<div class="teampill"><span class="colls">' + (colls.length ? colls.slice(0, 4).map((x) => avatar(x, 34)).join('') : '') + '</span>' + (colls.length ? 'Ton équipe aujourd’hui' : 'Personne d’autre aujourd’hui') + '</div></div></div>'
+    + '<button class="pcard sky" data-a="scrollweek"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">Cette semaine</span><span class="num">' + fmtH(tot) + ' · ' + wk.length + ' horaire' + (wk.length > 1 ? 's' : '') + '</span><span class="ttl">Horaires</span></button>'
+    + '<button class="pcard butter" data-a="newleave" data-p="' + p.id + '"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">' + (waitN ? waitN + ' demande' + (waitN > 1 ? 's' : '') + ' en attente' : 'Demander des jours') + '</span><span class="num">' + (nextLeave ? 'Le ' + dShort(nextLeave.start) : 'Aucun prévu') + '</span><span class="ttl">Congés</span></button>'
+    + '</div>'
+    + (notes.length ? '<div class="card" style="padding:14px;border-radius:26px">' + notes.map(notifHtml).join('') + '</div>' : '')
+    + '<div class="week-h" id="semaine"><span>Tu as <b>' + wk.length + '</b> horaire' + (wk.length > 1 ? 's' : '') + ' cette semaine</span><span class="nav" style="margin-left:auto;gap:6px"><button class="round" data-a="prev" aria-label="Semaine précédente">' + ICON.left + '</button><button class="round" data-a="next" aria-label="Semaine suivante">' + ICON.right + '</button></span></div>'
+    + '<p class="small muted" style="margin:-6px 4px 12px">' + esc(dShort(W) + ' – ' + dShort(addDays(W, 6))) + '</p>'
+    + days.map((d) => { const sh = shiftsOf(p.id, d).filter((x) => x.pub), lv = leaveOn(p.id, d), ab = absentOn(p.id, d), l2 = lateOn(p.id, d); const on = sh.length && !lv && !ab; const c = PAL[p.c % PAL.length]; return '<div class="wshift' + (on ? '' : ' off') + (d === t ? ' today' : '') + '" style="' + (on ? 'background:' + c[0] + ';color:#111' : '') + '"><div class="d"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div><div class="grow">' + (lv ? '<div class="h">Congé</div>' : ab ? '<div class="h">Absence signalée</div>' : sh.length ? sh.map((x) => '<div class="h">' + x.start + ' - ' + x.end + '</div><div class="s">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · pause ' + x.pause + ' min' + (l2 ? ' · retard ' + fmtMin(l2.minutes) : '') + '</div>').join('') : '<div class="h" style="font-weight:400">' + (isOpen(d) ? 'Repos' : 'Fermé') + '</div>') + '</div>' + (on ? '<b style="font-weight:500">' + fmtH(sh.reduce((a, x) => a + hours(x), 0)) + '</b>' : '') + '</div>'; }).join('')
+    + '<div class="card" style="margin-top:14px;border-radius:26px"><h2 style="font-size:17px">Mes demandes</h2>' + (mine.length ? mine.slice(0, 4).map((l) => '<div class="li"><div class="grow"><b style="font-weight:500">' + esc(dShort(l.start)) + ' → ' + esc(dShort(l.end)) + '</b><div class="small muted">' + esc(LTYPES[l.type]) + '</div></div><span class="st ' + ({ ok: 'ok', no: 'no', wait: 'wait' }[l.status]) + '">' + ({ ok: 'Acceptée', no: 'Refusée', wait: 'En attente' }[l.status]) + '</span></div>').join('') : '<p class="empty">Aucune demande.</p>') + '</div>'
+    + '<nav class="appnav" aria-label="Actions"><button class="home" data-a="scrolltop">' + ICON.home + 'Accueil</button><button data-a="newlate" data-p="' + p.id + '" aria-label="Signaler un retard">' + ICON.clock.replace('width="16" height="16"', 'width="20" height="20"') + '<span>Retard</span></button><button data-a="newabs" data-p="' + p.id + '" aria-label="Signaler une absence">' + ICON.plus + '<span>Absence</span></button><button data-a="newleave" data-p="' + p.id + '" aria-label="Demander un congé">' + ICON.sun + '</button></nav></div>';
 }
 function notifHtml(n) { return '<div class="notif' + (n.read ? '' : ' new') + '"><span class="ic" style="color:' + (n.kind === 'warn' ? 'var(--orange)' : n.kind === 'ok' ? 'var(--green)' : 'var(--blue)') + '">' + (ICON[n.kind] || ICON.cal) + '</span><div class="grow"><div class="small">' + esc(n.text) + '</div><div class="small muted" style="font-size:12px">' + esc(new Date(n.at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })) + '</div></div></div>'; }
 
@@ -574,6 +678,8 @@ const A = {
   newlate(d) { lateModal(d.p); },
   dellate(d) { D.lates = D.lates.filter((x) => x.id !== d.id); save(); render(); },
   day(d) { ui.day = d.d; render(); },
+  scrollweek() { const el = document.getElementById('semaine'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  scrolltop() { window.scrollTo({ top: 0, behavior: 'smooth' }); },
   delabs(d) { D.absences = D.absences.filter((x) => x.id !== d.id); save(); render(); },
   approve(d) { const l = D.leaves.find((x) => x.id === d.id); if (!l) return; l.status = 'ok'; const before = D.shifts.length; D.shifts = D.shifts.filter((s) => !(s.pid === l.pid && s.date >= l.start && s.date <= l.end)); notify(l.pid, 'Votre demande de congés du ' + dShort(l.start) + ' au ' + dShort(l.end) + ' est validée.', 'ok'); save(); render(); const r = before - D.shifts.length; toast('Congé accepté' + (r ? ', ' + r + ' horaire' + (r > 1 ? 's' : '') + ' retiré' + (r > 1 ? 's' : '') + ' du planning' : '') + '. Le salarié est prévenu.'); },
   refuse(d) { const l = D.leaves.find((x) => x.id === d.id); if (!l) return; l.status = 'no'; notify(l.pid, 'Votre demande de congés du ' + dShort(l.start) + ' est refusée. Parlez-en avec votre gérant.', 'warn'); save(); render(); toast('Demande refusée. Le salarié est prévenu.'); },
