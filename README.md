@@ -26,8 +26,11 @@ Site : https://dikengadesign.fr/planning-salons/
 - **Assistant vocal** en français (reconnaissance et synthèse vocale du navigateur) : créer un horaire, déclarer une absence ou un retard, pointer, ajouter une note, demander qui travaille, compter les heures, lire les notifications. Chaque modification est confirmée avant d'être enregistrée.
 - **Annuler** après chaque action, transitions fluides (View Transitions), application installable sur téléphone et utilisable hors connexion (PWA).
 
-## Synchronisation
+## Serveur et synchronisation
 
-Toutes les modifications s'affichent instantanément dans tous les onglets et fenêtres ouverts sur le même appareil (BroadcastChannel). Les données sont enregistrées dans le navigateur.
+Les données sont sur un serveur Cloudflare (Worker + Durable Object SQLite, dossier `server/`), mis en ligne automatiquement par Cloudflare à chaque modification du dossier `server/` sur la branche `main` : https://planning-salons-api.talseumeclothes.workers.dev
 
-Pour synchroniser entre plusieurs téléphones et ordinateurs (gérant et salariés sur leurs propres appareils), il faut ajouter un serveur : toutes les écritures passent déjà par une seule fonction `save()`, qu'il suffit de brancher sur une base temps réel (Cloudflare Durable Objects, Supabase Realtime…).
+- **Comptes** : le gérant se connecte avec son mot de passe (choisi à l'installation) ; chaque salarié ou apprenti reçoit un lien personnel (onglet Équipe → Accès), qui le connecte sans mot de passe. Un nouveau lien ou « Retirer l'accès » déconnecte ses appareils.
+- **Droits vérifiés par le serveur** : un salarié ne reçoit que les horaires publiés, ses propres demandes, notifications et pointages ; ni les motifs d'absence, ni les heures de contrat, ni les données des autres. Il ne peut modifier que ses propres demandes.
+- **Temps réel** (WebSocket), **fusion élément par élément** des modifications simultanées, **hors connexion** : les modifications sont gardées puis envoyées au retour d'Internet.
+- Le sélecteur Gérant / Salarié / Apprenti sert au gérant à prévisualiser les espaces ; il n'apparaît pas chez les salariés.

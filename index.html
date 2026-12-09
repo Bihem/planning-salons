@@ -545,6 +545,12 @@ table.hs{width:100%;border-collapse:collapse;font-size:14px}
   .pubb{font-size:10px;padding:2px 6px;margin-left:6px}
   .pl thead th.sname{white-space:normal}
 }
+/* ===== v12 ===== */
+.sync.off i{background:var(--orange)!important}
+.preview-tag{font-size:11px;font-weight:600;color:var(--orange);background:var(--orange-bg);border-radius:999px;padding:4px 9px}
+.login .switch{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;background:#fff;font-size:14.5px;color:#111}
+.login .alert{text-align:left}
+#acc-url{font-size:13px}
 </style>
 </head>
 <body>
@@ -1779,8 +1785,205 @@ tabBar = function () { const n = (D.swaps || []).filter((w) => w.status === 'wai
 const _notifsV11 = A.notifs;
 A.notifs = function () { const unread = myNotifs().filter((n) => !n.read).length; _notifsV11(); const m = dlg.querySelector('.modal'); if (m && unread) m.insertAdjacentHTML('beforeend', '<p class="small muted" style="margin:12px 0 0">' + unread + ' notification' + (unread > 1 ? 's' : '') + ' marquée' + (unread > 1 ? 's' : '') + ' comme lue' + (unread > 1 ? 's' : '') + '.</p>'); };
 
+/* ===================== v12 : serveur Cloudflare — données partagées entre tous les appareils, temps réel,
+   comptes (gérant : mot de passe ; salariés : lien personnel), hors connexion avec envoi au retour d'Internet ===================== */
+const API_DEFAULT = 'https://planning-salons-api.talseumeclothes.workers.dev';
+const qs = new URLSearchParams(location.search);
+if (qs.get('api')) { try { localStorage.setItem(KEY + '-api', qs.get('api')); } catch (e) {} }
+const API = ((() => { try { return localStorage.getItem(KEY + '-api'); } catch (e) { return null; } })() || API_DEFAULT).replace(/\/$/, '') + '/api';
+const COLLS = ['salons', 'people', 'shifts', 'leaves', 'absences', 'lates', 'notifs', 'notes', 'dnotes', 'punches', 'swaps', 'log', 'punchFixes'];
+const CID = uid();
+const live = () => !!(auth && !auth.demo);
+let auth = null; try { auth = JSON.parse(localStorage.getItem(KEY + '-auth') || 'null'); } catch (e) {}
+const saveAuth = () => { try { if (auth) localStorage.setItem(KEY + '-auth', JSON.stringify(auth)); else localStorage.removeItem(KEY + '-auth'); } catch (e) {} };
+let outbox = []; try { outbox = JSON.parse(localStorage.getItem(KEY + '-outbox') || '[]'); } catch (e) {}
+const saveOutbox = () => { try { localStorage.setItem(KEY + '-outbox', JSON.stringify(outbox)); } catch (e) {} };
+let base = null, srvRev = 0, net = 'idle', ws = null, wsTry = 0, flushing = false, authView = { step: 'check', err: '', ready: null, busy: false };
+try { base = JSON.parse(localStorage.getItem(KEY + '-base') || 'null'); } catch (e) {}
+const saveBase = () => { try { localStorage.setItem(KEY + '-base', JSON.stringify(base)); } catch (e) {} };
+
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, { method: opts.body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', ...(auth ? { Authorization: 'Bearer ' + auth.token } : {}) }, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401 && data.error === 'auth' && auth) { signOut(true); throw new Error('auth'); }
+  if (!r.ok) { const e = new Error(data.error || 'Erreur ' + r.status); e.status = r.status; throw e; }
+  return data;
+}
+/* --- différences entre le dernier état connu du serveur et l'état affiché, élément par élément --- */
+const snapOf = (doc) => { const s = {}; COLLS.forEach((c) => { s[c] = {}; (doc[c] || []).forEach((x) => { if (x && x.id != null) s[c][x.id] = JSON.stringify(x); }); }); return s; };
+function diffOps() {
+  if (!base) return [];
+  const ops = [];
+  COLLS.forEach((c) => {
+    const cur = {}; (D[c] || []).forEach((x) => { if (x && x.id == null) x.id = uid(); if (x) cur[x.id] = x; });
+    const old = base[c] || {};
+    Object.keys(cur).forEach((id) => { const s = JSON.stringify(cur[id]); if (old[id] !== s) ops.push({ c, id, v: cur[id] }); });
+    Object.keys(old).forEach((id) => { if (!(id in cur)) ops.push({ c, id, del: true }); });
+  });
+  return ops;
+}
+function enqueue(ops) { ops.forEach((op) => { outbox = outbox.filter((o) => !(o.c === op.c && String(o.id) === String(op.id))); outbox.push(op); }); saveOutbox(); }
+function applyOps(doc, ops) { ops.forEach((op) => { const arr = doc[op.c] = doc[op.c] || []; const i = arr.findIndex((x) => String(x.id) === String(op.id)); if (op.del) { if (i >= 0) arr.splice(i, 1); } else if (i >= 0) arr[i] = JSON.parse(JSON.stringify(op.v)); else arr.push(JSON.parse(JSON.stringify(op.v))); }); return doc; }
+function applyServer(doc, remote) {
+  enqueue(diffOps()); /* ce qui a changé ici pendant l'échange n'est pas perdu */
+  const keepPin = D.bossPin, keepLog = auth && auth.role === 'boss' ? null : D.log;
+  srvRev = doc.rev || 0;
+  const next = JSON.parse(JSON.stringify(doc)); delete next.rev;
+  applyOps(next, outbox);
+  ['absences', 'notifs', 'lates', 'notes', 'dnotes', 'punches', 'swaps', 'log', 'punchFixes', 'leaves', 'shifts', 'people', 'salons'].forEach((k) => { next[k] = next[k] || []; });
+  next.bossPin = keepPin || '0000'; next.rev = D.rev || 0; if (keepLog && !next.log.length) next.log = [];
+  D = next; base = snapOf(D); saveBase(); _saveV11();
+  if (typeof lastKey !== 'undefined') { lastKey = keyOf(); lastFull = JSON.stringify(D); }
+  if (remote) { undoStack.length = 0; redoStack.length = 0; }
+  if (!dlg.open && !drag && !tdrag) render(true);
+}
+let flushT = 0;
+function queueSync() { clearTimeout(flushT); flushT = setTimeout(flush, 250); }
+async function flush() {
+  if (!live() || !base) return;
+  enqueue(diffOps()); base = snapOf(D); saveBase();
+  if (!outbox.length) { setNet('ok'); return; }
+  if (flushing) { queueSync(); return; }
+  if (!navigator.onLine) { setNet('off'); return; }
+  flushing = true; setNet('sending');
+  const sending = outbox.slice();
+  try {
+    const r = await api('/patch', { body: { ops: sending, client: CID } });
+    outbox = outbox.filter((o) => !sending.some((s) => s.c === o.c && String(s.id) === String(o.id) && JSON.stringify(s) === JSON.stringify(o))); saveOutbox();
+    applyServer(r.doc, false);
+    if (r.refused) toast(r.refused === 1 ? 'Une modification n’a pas été acceptée : elle est réservée au gérant.' : r.refused + ' modifications n’ont pas été acceptées : elles sont réservées au gérant.');
+    setNet(outbox.length ? 'sending' : 'ok'); if (outbox.length) queueSync();
+  } catch (e) { setNet(e.message === 'auth' ? 'idle' : 'off'); setTimeout(queueSync, 5000); }
+  flushing = false;
+}
+async function pull() {
+  if (!live()) return;
+  if (outbox.length || diffOps().length) return flush();
+  try { const r = await api('/state'); applyServer(r.doc, r.doc.rev !== srvRev); setNet('ok'); } catch (e) { if (e.message !== 'auth') setNet('off'); }
+}
+function setNet(s) { net = s; const el = document.querySelector('.sync span'), dot = document.querySelector('.sync'); if (el) el.textContent = syncLabel(); if (dot) dot.classList.toggle('off', s === 'off'); }
+syncLabel = function () { if (!live()) return 'Démonstration'; if (net === 'off') return 'Hors ligne' + (outbox.length ? ' · ' + outbox.length + ' en attente' : ''); if (net === 'sending') return 'Envoi…'; return 'Synchronisé'; };
+/* --- temps réel --- */
+function connectWs() {
+  if (!live() || (ws && ws.readyState < 2)) return;
+  try { ws = new WebSocket(API.replace(/^http/, 'ws') + '/ws?token=' + encodeURIComponent(auth.token)); } catch (e) { return; }
+  ws.onopen = () => { wsTry = 0; pull(); };
+  ws.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m.t === 'rev' && m.rev > srvRev && m.from !== CID) pull(); };
+  ws.onclose = () => { ws = null; if (live()) setTimeout(connectWs, Math.min(30000, 1000 * 2 ** wsTry++)); };
+}
+setInterval(() => { if (ws && ws.readyState === 1) try { ws.send('ping'); } catch (e) {} }, 25000);
+setInterval(() => { if (live() && base && diffOps().length) queueSync(); }, 2000);
+setInterval(() => { if (live() && (!ws || ws.readyState !== 1)) pull(); }, 20000);
+window.addEventListener('online', () => { if (!live()) return; setNet('sending'); flush().then(pull); connectWs(); });
+window.addEventListener('offline', () => setNet('off'));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && live()) { pull(); connectWs(); } });
+const _saveV12 = save; save = function () { _saveV12(); if (live()) queueSync(); };
+const _pullStoreV12 = pullStore; pullStore = function () { if (!live()) _pullStoreV12(); };
+/* --- connexion --- */
+async function signedIn(r) {
+  auth = { token: r.token, role: r.role, pid: r.pid || null }; saveAuth();
+  session = r.role === 'boss' ? { role: 'boss', pid: null } : { role: 'staff', pid: r.pid }; saveSession();
+  outbox = []; saveOutbox(); base = null;
+  const st = await api('/state'); D = { rev: 0 }; base = {}; applyServer(st.doc, true); base = snapOf(D); saveBase();
+  ui.tab = 'planning'; ui.staffTab = 'me'; ui.week = monday(today()); connectWs(); setNet('ok'); go(() => render());
+}
+function signOut(expired) {
+  try { if (ws) ws.close(); } catch (e) {} ws = null;
+  if (!expired && auth) api('/logout', { body: {} }).catch(() => {});
+  auth = null; saveAuth(); outbox = []; saveOutbox(); base = null; saveBase(); session = null; saveSession();
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  D = seed(); authView = { step: 'check', err: expired ? 'Votre accès a été retiré ou a expiré. Reconnectez-vous.' : '', ready: null }; closeM(); render(); checkServer();
+}
+async function checkServer() { try { const r = await fetch(API + '/status').then((x) => x.json()); authView.ready = r.ready; authView.step = r.ready ? 'login' : 'setup'; } catch (e) { authView.step = 'down'; } if (!auth) render(); }
+function authScreen() {
+  const v = authView, head = '<div class="brand" style="justify-content:center;margin-bottom:22px">' + logo + 'Planning salons</div>', err = v.err ? '<div class="alert" style="margin:0 0 14px">' + esc(v.err) + '</div>' : '';
+  let body;
+  if (v.step === 'check') body = '<p class="muted" style="text-align:center">Connexion au serveur…</p>';
+  else if (v.step === 'down') body = '<h1 style="text-align:center">Serveur injoignable</h1><p class="muted" style="text-align:center;margin:8px 0 20px">Vérifiez la connexion Internet, puis réessayez.</p><button class="btn blue" style="width:100%" data-a="authretry">Réessayer</button><p class="small muted" style="text-align:center;margin-top:18px"><a href="#" data-a="demo">Ouvrir la démonstration hors ligne</a></p>';
+  else if (v.step === 'joining') body = '<p class="muted" style="text-align:center">Ouverture de votre accès…</p>';
+  else if (v.step === 'setup') body = '<h1 style="text-align:center">Installer le logiciel</h1><p class="muted" style="text-align:center;margin:6px 0 22px">Première ouverture : choisissez le mot de passe du gérant. Les salariés n’en ont pas besoin : vous leur enverrez un lien personnel.</p>' + err
+    + '<form data-f="setup"><div class="f"><label for="sp1">Mot de passe du gérant (8 caractères minimum)</label><input id="sp1" name="p1" type="password" minlength="8" required autocomplete="new-password"></div><div class="f"><label for="sp2">Confirmer le mot de passe</label><input id="sp2" name="p2" type="password" minlength="8" required autocomplete="new-password"></div>'
+    + '<div class="f"><label>Pour commencer</label><label class="switch"><input type="radio" name="start" value="demo" checked><span class="grow">Garder les données d’exemple (pour essayer)</span></label><label class="switch"><input type="radio" name="start" value="empty"><span class="grow">Commencer vide : je saisis mes salons et mon équipe</span></label></div>'
+    + '<button class="btn blue" type="submit" style="width:100%"' + (v.busy ? ' disabled' : '') + '>' + (v.busy ? 'Installation…' : 'Installer') + '</button></form>';
+  else body = '<h1 style="text-align:center">Bonjour</h1><p class="muted" style="text-align:center;margin:6px 0 22px">Espace gérant</p>' + err
+    + '<form data-f="login"><div class="f"><label for="lp1">Mot de passe</label><input id="lp1" name="p" type="password" required autocomplete="current-password"></div><button class="btn blue" type="submit" style="width:100%"' + (v.busy ? ' disabled' : '') + '>' + (v.busy ? 'Connexion…' : 'Se connecter') + '</button></form>'
+    + '<div class="card" style="margin-top:22px;text-align:left"><b>Salarié ou apprenti ?</b><p class="small muted" style="margin:6px 0 0">Ouvrez le lien personnel que votre gérant vous a envoyé. Vous resterez connecté sur votre téléphone.</p></div>';
+  return '<div class="login"><div class="login-in">' + head + body + '</div></div>';
+}
+F.setup = async (f, fd) => {
+  if (fd.get('p1') !== fd.get('p2')) { authView.err = 'Les deux mots de passe ne sont pas identiques.'; render(); return; }
+  authView.busy = true; authView.err = ''; render();
+  const data = fd.get('start') === 'empty' ? { salons: D.salons.map((s) => ({ ...s })) } : JSON.parse(JSON.stringify(D));
+  try { await signedIn(await api('/setup', { body: { password: fd.get('p1'), data } })); toast('Logiciel installé. Envoyez maintenant leur lien à vos salariés depuis l’onglet Équipe.'); }
+  catch (e) { authView.err = e.message; authView.busy = false; if (e.status === 409) authView.step = 'login'; render(); }
+};
+F.login = async (f, fd) => {
+  authView.busy = true; authView.err = ''; render();
+  try { await signedIn(await api('/login', { body: { password: fd.get('p') } })); }
+  catch (e) { authView.err = e.message === 'Failed to fetch' ? 'Serveur injoignable. Vérifiez la connexion Internet.' : e.message; authView.busy = false; render(); const i = document.getElementById('lp1'); if (i) i.focus(); }
+};
+A.authretry = () => { authView.step = 'check'; render(); checkServer(); };
+A.demo = () => { auth = { demo: true }; render(); };
+/* --- affichage : écran de connexion tant qu'on n'est pas connecté ; un salarié reste dans son espace --- */
+const _renderV12 = render;
+render = function (quiet) {
+  if (!auth) { $app.innerHTML = authScreen(); return; }
+  if (auth.demo) { _renderV12(quiet); return; }
+  if (auth.role === 'staff') { session = { role: 'staff', pid: auth.pid }; } else if (!session) session = { role: 'boss', pid: null };
+  _renderV12(quiet);
+  if (auth.role === 'staff') { $app.querySelectorAll('.rolesw').forEach((e) => e.remove()); }
+  else { const sw = $app.querySelector('.rolesw'); if (sw && session.role === 'staff') sw.insertAdjacentHTML('beforebegin', '<span class="preview-tag">Aperçu</span>'); }
+  document.querySelectorAll('[data-a="reset"]').forEach((b) => { const c = b.closest('.card'); if (c) c.remove(); });
+  const bp = document.getElementById('bp'); if (bp) { const c = bp.closest('.card'); if (c) c.remove(); }
+  if (ui.mode === 'boss' && ui.tab === 'equipe' && auth.role === 'boss') $app.querySelectorAll('.li').forEach((li) => { const ed = li.querySelector('[data-a="person"][data-id]'); if (ed && !li.querySelector('[data-a="access"]')) ed.insertAdjacentHTML('beforebegin', '<button class="btn ghost sm" data-a="access" data-p="' + ed.dataset.id + '">' + ICON.link + 'Accès</button>'); });
+  setNet(net);
+};
+ICON.link = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+/* --- liens d'accès des salariés --- */
+const inviteUrl = (code) => location.origin + location.pathname + '?invite=' + encodeURIComponent(code);
+A.access = async (d) => {
+  const p = P(d.p); if (!p) return;
+  let info = { invited: [], devices: {} }; try { info = await api('/access'); } catch (e) {}
+  const has = info.invited.includes(p.id), n = info.devices[p.id] || 0;
+  openM(mhead('Accès de ' + p.first, has ? 'Lien créé · ' + n + ' appareil' + (n > 1 ? 's' : '') + ' connecté' + (n > 1 ? 's' : '') : 'Pas encore de lien') + '<p class="small muted" style="margin:14px 0">Le lien ouvre directement l’espace de ' + esc(p.first) + ' sur son téléphone, sans mot de passe. Il ne voit que les horaires publiés et ses propres informations. Envoyez-le par SMS ou WhatsApp.</p><div id="acc-box"></div><div class="row" style="margin-top:8px">' + (has ? '<button class="btn danger" data-a="revoke" data-p="' + p.id + '">Retirer l’accès</button>' : '') + '<span class="grow"></span><button class="btn blue" data-a="mkinvite" data-p="' + p.id + '">' + (has ? 'Créer un nouveau lien' : 'Créer le lien') + '</button></div>' + (has ? '<p class="small muted" style="margin:10px 0 0">Un nouveau lien remplace l’ancien et déconnecte ses appareils.</p>' : ''));
+};
+A.mkinvite = async (d) => {
+  try {
+    const r = await api('/invite', { body: { pid: d.p } }), url = inviteUrl(r.code), p = P(d.p);
+    const box = document.getElementById('acc-box'); if (!box) return;
+    box.innerHTML = '<div class="f"><label for="acc-url">Lien personnel de ' + esc(p.first) + '</label><input id="acc-url" readonly value="' + esc(url) + '"></div><div class="row"><button class="btn" data-a="copyinv">Copier</button>' + (navigator.share ? '<button class="btn" data-a="shareinv" data-p="' + p.id + '">Envoyer…</button>' : '') + '<a class="btn" href="sms:?&body=' + encodeURIComponent('Bonjour ' + p.first + ', voici ton accès au planning des salons : ' + url) + '">SMS</a></div>';
+    toast('Lien créé pour ' + p.first + '.');
+  } catch (e) { toast(e.message); }
+};
+A.copyinv = async () => { const i = document.getElementById('acc-url'); if (!i) return; try { await navigator.clipboard.writeText(i.value); } catch (e) { i.select(); document.execCommand('copy'); } toast('Lien copié.'); };
+A.shareinv = (d) => { const i = document.getElementById('acc-url'), p = P(d.p); if (i && navigator.share) navigator.share({ title: 'Planning salons', text: 'Bonjour ' + p.first + ', voici ton accès au planning des salons :', url: i.value }).catch(() => {}); };
+A.revoke = async (d) => { try { await api('/revoke', { body: { pid: d.p } }); closeM(); toast('Accès retiré : ' + name(d.p) + ' est déconnecté(e) de tous ses appareils.'); } catch (e) { toast(e.message); } };
+/* --- compte : mot de passe, déconnexion --- */
+A.account = () => {
+  if (!auth || auth.demo) return;
+  const staff = auth.role === 'staff', p = staff ? P(auth.pid) : null;
+  openM(mhead(p ? p.first + ' ' + p.last : 'Gérant', p ? (SAL(p.salon) ? SAL(p.salon).name : '') : 'Accès complet aux ' + D.salons.length + ' salons')
+    + '<label class="switch" style="margin-top:16px"><input type="checkbox" data-c="readaloud"' + (readAloud() ? ' checked' : '') + '><span class="grow">Lire les nouvelles notifications à voix haute</span></label>'
+    + (staff ? '' : '<form data-f="pwd" style="margin-top:16px"><div class="f"><label for="np">Nouveau mot de passe du gérant</label><input id="np" name="p" type="password" minlength="8" autocomplete="new-password" required></div><div class="row"><span class="grow"></span><button class="btn" type="submit">Changer le mot de passe</button></div></form>')
+    + '<div class="row" style="margin-top:12px"><span class="small muted grow">' + esc(syncLabel()) + '</span><button class="btn" data-a="signout">Se déconnecter</button></div>');
+};
+F.pwd = async (f, fd) => { try { await api('/password', { body: { password: fd.get('p') } }); closeM(); toast('Mot de passe changé. Les autres appareils du gérant sont déconnectés.'); } catch (e) { toast(e.message); } };
+A.signout = () => signOut(false);
+/* --- démarrage --- */
+(async function boot() {
+  const inv = qs.get('invite');
+  if (inv) {
+    history.replaceState(null, '', location.pathname);
+    authView.step = 'joining'; auth = null; render();
+    try { await signedIn(await api('/join', { body: { code: inv } })); toast('Bienvenue ! Votre espace est prêt. Pensez à ajouter l’application à l’écran d’accueil.'); }
+    catch (e) { authView.err = e.message === 'Failed to fetch' ? 'Serveur injoignable.' : e.message; checkServer(); }
+    return;
+  }
+  if (auth && !auth.demo) { if (!base) base = snapOf(D); render(); connectWs(); pull(); flush(); }
+  else { auth = null; render(); checkServer(); }
+})();
+
 let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
-render();
 </script>
 </body>
 </html>
