@@ -422,10 +422,20 @@ button.dnb:not(.has):hover{background:rgba(0,0,0,.04);color:#555}
   .wrap>.bar .round{width:38px;height:38px}
   .tip{font-size:12px}
 }
-.rolesw button{padding:7px 14px;font-size:13.5px}
+.rolesw{background:#fff;border:1px solid var(--line);padding:3px;gap:2px}
+.rolesw button{padding:7px 14px 7px 10px;font-size:13.5px;font-weight:500;color:var(--sub)}
+.rolesw button i{width:9px;height:9px;border-radius:999px;display:inline-block;flex:none}
+.rolesw button[data-v=boss] i{background:var(--lav)}.rolesw button[data-v=salarie] i{background:var(--sky)}.rolesw button[data-v=apprenti] i{background:var(--butter)}
+.rolesw button[aria-pressed=true]{color:#111}
+.rolesw button[data-v=boss][aria-pressed=true]{background:var(--lav)}
+.rolesw button[data-v=salarie][aria-pressed=true]{background:var(--sky)}
+.rolesw button[data-v=apprenti][aria-pressed=true]{background:var(--butter)}
+.rolesw button[aria-pressed=true] i{background:#111}
+.rolesw button:not([aria-pressed=true]):hover{background:var(--soft);color:#111}
 @media(max-width:760px){
   .brand{font-size:0;gap:0}
-  .rolesw button{padding:7px 10px;font-size:12.5px}
+  .rolesw button,.right .rolesw button{padding:7px 9px 7px 8px;font-size:12.5px;gap:5px}
+  .rolesw button i{width:7px;height:7px}
   .top .sync{display:none}
   .top .right{gap:6px}
 }
@@ -1379,7 +1389,7 @@ document.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-dr
 
 /* ---- en haut à droite : changer d'espace (Gérant / Salarié / Apprenti), avec le code de chacun ---- */
 const curRole = () => (ui.mode === 'boss' ? 'boss' : (P(ui.me) && P(ui.me).role === 'apprenti' ? 'apprenti' : 'salarie'));
-const roleSeg = () => '<div class="seg rolesw" role="group" aria-label="Espace">' + [['boss', 'Gérant'], ['salarie', 'Salarié'], ['apprenti', 'Apprenti']].map(([k, l]) => '<button data-a="swrole" data-v="' + k + '" aria-pressed="' + (curRole() === k) + '">' + l + '</button>').join('') + '</div>';
+const roleSeg = () => '<div class="seg rolesw" role="group" aria-label="Espace">' + [['boss', 'Gérant'], ['salarie', 'Salarié'], ['apprenti', 'Apprenti']].map(([k, l]) => '<button data-a="swrole" data-v="' + k + '" aria-pressed="' + (curRole() === k) + '"><i aria-hidden="true"></i>' + l + '</button>').join('') + '</div>';
 const _topBar = topBar;
 topBar = function () { return _topBar().replace('<div class="right">', '<div class="right">' + roleSeg()); };
 function toPin(role, pid) { session = null; saveSession(); closeM(); login.step = 'pin'; login.role = role; login.pid = pid || null; login.code = ''; login.err = false; go(() => render()); }
