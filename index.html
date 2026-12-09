@@ -501,6 +501,12 @@ body.is-dragging .rzb{border-color:var(--sc,#111);color:#111;background:rgba(169
   .salon-sheet{margin:0 -12px 14px}
   .rf{font-size:10.5px}
 }
+/* ===== v10 ===== */
+body.is-dragging .toast,body.is-dragging .vfab{opacity:0;pointer-events:none}
+.undo-b[disabled]{opacity:.35;pointer-events:none}
+.pl td.closed.drop-on{background:rgba(169,157,220,.25)!important}
+.toast button+button{margin-left:6px}
+@media(max-width:760px){.wrap>.bar:has(.nav){grid-template-columns:auto auto 1fr auto}.undo-b{padding:0 12px!important}}
 </style>
 </head>
 <body>
@@ -1374,7 +1380,7 @@ cell = function (p, s, d) {
   const lv = leaveOn(p.id, d), ab = absentOn(p.id, d);
   const list = shiftsOf(p.id, d).sort((a, b) => mins(a.start) - mins(b.start));
   const here = list.filter((x) => x.sid === s.id), away = list.filter((x) => x.sid !== s.id);
-  if (!isOpen(d) && !here.length) return '<td class="closed">' + (HOL[d] ? 'Férié' : 'Fermé') + '</td>';
+  if (!isOpen(d) && !here.length) return '<td class="closed"' + (RO() ? '' : ' data-drop="1" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '"') + '>' + (HOL[d] ? 'Férié' : 'Fermé') + '</td>';
   let inner = here.map((x) => { const pb = problems(x), c = pal(x.pid), nl = notesOf(x.id); return '<span class="sh' + (x.pub ? '' : ' draft') + (pb.length ? ' warn' : '') + '" data-drag="' + x.id + '" style="background:' + c[0] + ';border-color:' + c[1] + ';color:' + c[2] + '">' + x.start + ' - ' + x.end + '<span>' + fmtH(hours(x)) + '</span></span>' + (nl.length ? '<span class="nt">' + ICON.note + esc(nl[nl.length - 1].text) + (nl.length > 1 ? ' (+' + (nl.length - 1) + ')' : '') + '</span>' : '') + (pb.length && !RO() ? '<span class="why">' + esc(pb[0]) + '</span>' : ''); }).join('');
   inner += away.map((x) => '<span class="tag">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · ' + x.start + '</span>').join('');
   if (lv) inner += '<span class="tag lv">' + (lv.type === 'cp' ? 'Congé' : esc(LTYPES[lv.type])) + '</span>';
@@ -1504,7 +1510,7 @@ weekGrid = function (shown) {
     const guestIds = [...new Set(D.shifts.filter((x) => x.sid === s.id && monday(x.date) === W && P(x.pid) && P(x.pid).salon !== s.id && (x.pub || !RO())).map((x) => x.pid))];
     const row = (p, guest) => { const tot = weekHours(p.id, W); const from = SAL(p.salon); return '<tr' + (guest ? ' class="guest"' : '') + '><th class="who"><div class="person">' + avatar(p) + '<div><b>' + esc(p.first) + '<span class="ln"> ' + esc(p.last) + '</span></b><small class="' + (tot > p.hours && !guest ? 'over' : '') + '">' + (guest ? '<span class="rf">Renfort · ' + esc(from ? from.name : '') + '</span>' : (roleLbl(p) ? '<span class="rl">' + roleLbl(p) + ' · </span>' : '') + fmtH(tot) + '<span class="ln"> / ' + p.hours + 'h</span>') + '</small></div></div></th>' + days.map((d) => { const c = cell(p, s, d); return guest ? c.replace(/<span class="tag( late| pu)?">[^<]*<\/span>/g, '').replace(/<td class="closed">[^<]*<\/td>/, '<td class="closed"></td>') : c; }).join('') + '</tr>'; };
     const rows = (home.map((p) => row(p, false)).join('') || '<tr><td colspan="8" class="empty" style="padding:16px">Personne dans ce salon. Ajoutez des employés dans l’onglet Équipe.</td></tr>') + guestIds.map((id) => row(P(id), true)).join('');
-    const zone = (multi && !RO()) ? '<tr class="rz"><th class="who"><span class="rz-l">' + ICON.swap + 'Renfort</span></th>' + days.map((d) => isOpen(d) ? '<td data-drop="1" data-s="' + s.id + '" data-d="' + d + '"><div class="rzb">Glisser ici</div></td>' : '<td class="closed"></td>').join('') + '</tr>' : '';
+    const zone = (multi && !RO()) ? '<tr class="rz"><th class="who"><span class="rz-l">' + ICON.swap + 'Renfort</span></th>' + days.map((d) => '<td data-drop="1" data-s="' + s.id + '" data-d="' + d + '"' + (isOpen(d) ? '' : ' class="closed"') + '><div class="rzb">Glisser ici</div></td>').join('') + '</tr>' : '';
     const tot = '<tr class="tot"><th class="who">Heures · présents</th>' + days.map((d) => { if (!isOpen(d)) return '<td></td>'; const n = present(s.id, d), h = D.shifts.filter((x) => x.sid === s.id && x.date === d).reduce((a, x) => a + hours(x), 0); return '<td>' + fmtH(h) + ' · <span class="' + (n < s.min ? 'low' : '') + '">' + n + '/' + s.min + '</span>' + (n < s.min && !RO() ? '<div><button class="btn ghost sm" data-a="replaceday" data-s="' + s.id + '" data-d="' + d + '">Trouver quelqu’un</button></div>' : '') + '</td>'; }).join('') + '</tr>';
     return '<div class="sheet salon-sheet" style="--sc:' + s.color + '"><div class="scroll plsync"><table class="pl">' + head + '<tbody>' + notesRow + rows + zone + tot + '</tbody></table></div></div>';
   }).join('');
@@ -1535,6 +1541,54 @@ tAuto = function () {
   if (d.cy < 90) window.scrollBy(0, -10); else if (d.cy > window.innerHeight - 120) window.scrollBy(0, 10);
   tTarget(); tloop = requestAnimationFrame(tAuto);
 };
+
+/* ===================== v10 : on peut se tromper, rien n'est bloqué, tout s'annule ===================== */
+const undoStack = [], redoStack = [];
+snap = function () { undoStack.push(JSON.stringify(D)); if (undoStack.length > 40) undoStack.shift(); redoStack.length = 0; };
+function restore(json) { const keep = D.rev; D = JSON.parse(json); D.rev = keep; ['absences', 'notifs', 'lates', 'notes', 'dnotes', 'punches'].forEach((k) => { D[k] = D[k] || []; }); save(); go(() => render(true)); }
+A.undo = function () { if (!undoStack.length) { toast('Rien à annuler.'); return; } redoStack.push(JSON.stringify(D)); restore(undoStack.pop()); toast('Action annulée' + (undoStack.length ? ' · encore ' + undoStack.length + ' possible' + (undoStack.length > 1 ? 's' : '') : '') + '.', undoStack.length > 0, redoStack.length > 0); };
+A.redo = function () { if (!redoStack.length) return; undoStack.push(JSON.stringify(D)); restore(redoStack.pop()); toast('Action refaite.', true); };
+toast = function (m, undo, redo) { m = String(m).replace(/\.{2,}/g, '.'); toastEl.innerHTML = '<span>' + esc(m) + '</span>' + (redo ? '<button data-a="redo">Refaire</button>' : '') + (undo ? '<button data-a="undo">Annuler</button>' : ''); toastEl.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { toastEl.hidden = true; }, undo || redo ? 7000 : 3200); };
+/* déplacer : jamais refusé, même un jour fermé ou sur un autre salon ; le message dit simplement ce qui s'est passé */
+moveShift = function (id, t) {
+  const sh = D.shifts.find((x) => x.id === id); if (!sh) return;
+  const pid = t.p || sh.pid, sid = t.s || sh.sid, date = t.d || t.dd || sh.date;
+  if (pid === sh.pid && sid === sh.sid && date === sh.date) return;
+  snap();
+  const fromSid = sh.sid;
+  const other = D.shifts.find((x) => x.id !== sh.id && x.pid === pid && x.sid === sid && x.date === date);
+  if (other) Object.assign(other, { pid: sh.pid, sid: sh.sid, date: sh.date, pub: false, changed: true });
+  const wasPub = sh.pub; Object.assign(sh, { pid, sid, date, pub: false }); if (wasPub) sh.changed = true;
+  save(); go(() => render(true));
+  const p = P(pid), pb = problems(sh), warn = [];
+  if (!isOpen(date)) warn.push('le salon est normalement fermé ce jour-là');
+  if (pb.length) warn.push(pb[0].toLowerCase());
+  const what = other ? 'Horaires échangés' : sid !== fromSid ? (p ? p.first : '') + ' travaillera au ' + SAL(sid).name + (p && p.salon !== sid ? ' (renfort)' : '') : 'Horaire déplacé : ' + name(pid);
+  toast(what + ', ' + dLong(date).toLowerCase() + (warn.length ? '. À vérifier : ' + warn.join(', ') : '') + '.', true);
+};
+/* raccourcis clavier sur ordinateur : Ctrl/Cmd+Z annule, Ctrl/Cmd+Maj+Z refait */
+document.addEventListener('keydown', (e) => {
+  if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z' || e.target.closest('input,textarea') || dlg.open) return;
+  e.preventDefault(); if (e.shiftKey) A.redo(); else A.undo();
+});
+/* bouton Annuler toujours visible dans la barre du planning quand il y a quelque chose à annuler */
+ICON.undo = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>';
+const _renderV10 = render;
+render = function (quiet) {
+  _renderV10(quiet);
+  const bar = $app.querySelector('.bar [data-a="copy"]'); 
+  if (bar && ui.mode === 'boss') bar.insertAdjacentHTML('beforebegin', '<button class="btn undo-b" data-a="undo" aria-label="Annuler la dernière action"' + (undoStack.length ? '' : ' disabled') + '>' + ICON.undo + '<span class="hide-m">Annuler</span></button>');
+};
+
+/* glisser à la souris : la page défile toute seule près des bords (pour aller d'un salon à l'autre) */
+let mY = 0, mX = 0, mLoop = 0;
+document.addEventListener('pointermove', (e) => { mX = e.clientX; mY = e.clientY; if (drag && drag.on && !mLoop) mLoop = requestAnimationFrame(mAuto); });
+function mAuto() {
+  mLoop = 0; if (!drag || !drag.on) return;
+  const dy = mY < 100 ? -14 : mY > window.innerHeight - 100 ? 14 : 0;
+  if (dy) { window.scrollBy(0, dy); const t = document.elementFromPoint(mX, mY), dz = t && t.closest('[data-drop]'); if (dz !== drag.target) { if (drag.target) drag.target.classList.remove('drop-on'); drag.target = dz; if (dz) dz.classList.add('drop-on'); } }
+  mLoop = requestAnimationFrame(mAuto);
+}
 
 let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
 render();
