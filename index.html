@@ -422,6 +422,13 @@ button.dnb:not(.has):hover{background:rgba(0,0,0,.04);color:#555}
   .wrap>.bar .round{width:38px;height:38px}
   .tip{font-size:12px}
 }
+.rolesw button{padding:7px 14px;font-size:13.5px}
+@media(max-width:760px){
+  .brand{font-size:0;gap:0}
+  .rolesw button{padding:7px 10px;font-size:12.5px}
+  .top .sync{display:none}
+  .top .right{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -1369,6 +1376,22 @@ document.addEventListener('touchmove', (e) => {
 document.addEventListener('touchend', (e) => { if (tdrag && tdrag.on) e.preventDefault(); tEnd(false); }, { passive: false });
 document.addEventListener('touchcancel', () => tEnd(true));
 document.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-drag]')) e.preventDefault(); });
+
+/* ---- en haut à droite : changer d'espace (Gérant / Salarié / Apprenti), avec le code de chacun ---- */
+const curRole = () => (ui.mode === 'boss' ? 'boss' : (P(ui.me) && P(ui.me).role === 'apprenti' ? 'apprenti' : 'salarie'));
+const roleSeg = () => '<div class="seg rolesw" role="group" aria-label="Espace">' + [['boss', 'Gérant'], ['salarie', 'Salarié'], ['apprenti', 'Apprenti']].map(([k, l]) => '<button data-a="swrole" data-v="' + k + '" aria-pressed="' + (curRole() === k) + '">' + l + '</button>').join('') + '</div>';
+const _topBar = topBar;
+topBar = function () { return _topBar().replace('<div class="right">', '<div class="right">' + roleSeg()); };
+function toPin(role, pid) { session = null; saveSession(); closeM(); login.step = 'pin'; login.role = role; login.pid = pid || null; login.code = ''; login.err = false; go(() => render()); }
+A.swrole = (d) => {
+  if (d.v === curRole()) return;
+  if (d.v === 'boss') { toPin('boss'); return; }
+  const list = D.people.filter((p) => (d.v === 'apprenti' ? p.role === 'apprenti' : p.role !== 'apprenti'));
+  if (!list.length) { toast(d.v === 'apprenti' ? 'Aucun apprenti dans l’équipe. Ajoutez-en un dans Équipe.' : 'Aucun salarié dans l’équipe.'); return; }
+  if (list.length === 1) { toPin('staff', list[0].id); return; }
+  openM(mhead(d.v === 'apprenti' ? 'Apprentis' : 'Salariés', 'Qui se connecte ?') + '<div class="who-grid" style="margin-top:16px">' + list.map((p) => '<button class="who-b" data-a="swpick" data-p="' + p.id + '">' + avatar(p, 54) + '<b>' + esc(p.first) + '</b><small>' + esc(SAL(p.salon) ? SAL(p.salon).name : '') + '</small></button>').join('') + '</div>');
+};
+A.swpick = (d) => toPin('staff', d.p);
 
 let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
 render();
