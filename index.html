@@ -1409,6 +1409,12 @@ function enterAs(role, pid) { closeM(); session = { role, pid: pid || null }; sa
 const _lwho = A.lwho; A.lwho = (d) => (NO_PIN ? enterAs(d.r, d.p) : _lwho(d));
 const _toPin = toPin; toPin = (role, pid) => (NO_PIN ? enterAs(role, pid) : _toPin(role, pid));
 
+/* ---- plus d'écran « Qui se connecte ? » : ouverture directe sur l'espace gérant ---- */
+const _renderNP = render;
+render = function (quiet) { if (NO_PIN && (!session || (session.role === 'staff' && !P(session.pid)))) { session = { role: 'boss', pid: null }; saveSession(); } return _renderNP(quiet); };
+const _account = A.account;
+A.account = () => { _account(); if (NO_PIN) { const b = dlg.querySelector('[data-a="logout"]'); if (b) b.remove(); } };
+
 let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
 render();
 </script>
