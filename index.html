@@ -644,6 +644,98 @@ body.is-dragging .pl tr.rz{display:table-row}
 /* v13b : grandes cartes de retour, aussi sur téléphone */
 @media(max-width:760px){.stack.big{display:grid!important}}
 .stack.big{margin-bottom:20px}
+/* ===== v14 : application salarié, congés, mobile ===== */
+.sapp{max-width:620px;margin:0 auto;padding-bottom:130px}
+.sa-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 2px 18px}
+.sa-h h1{font-size:clamp(28px,7vw,36px);letter-spacing:-.03em;margin:0}
+.hero{border-radius:28px;padding:22px 22px 20px;background:var(--hc);color:#111;margin-bottom:22px}
+.hero-k{font-size:13.5px;opacity:.7;font-weight:500}
+.hero-t{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1.1;margin-top:8px}
+.hero-s{font-size:15px;opacity:.75;margin-top:4px}
+.hero-b{margin-top:18px;width:100%;min-height:54px;border:0;border-radius:18px;background:#111;color:#fff;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px}
+.hero-b small{font-weight:400;opacity:.7;font-size:13px}
+.hero-ok{margin-top:16px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.6);border-radius:14px;padding:12px 14px;font-weight:500}
+.sec-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sec-h .wk{flex:1;justify-content:space-between}
+.sec-h .tot{font-weight:600;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;white-space:nowrap}
+.slist{display:flex;flex-direction:column;gap:8px}
+.srow{display:flex;align-items:center;gap:14px;width:100%;border:0;background:#fff;border-radius:18px;padding:10px 14px 10px 10px;text-align:left;color:#111;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.03)}
+button.srow{background:color-mix(in srgb,var(--hc) 45%,#fff);box-shadow:inset 4px 0 0 var(--hb)}
+.srow.off{background:transparent;box-shadow:none;padding-top:6px;padding-bottom:6px}
+.srow.off .sr-m b{font-weight:400;color:var(--sub)}
+.sr-d{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.srow.off .sr-d{background:#fff}
+.sr-d span{font-size:11.5px;color:var(--sub);font-weight:500}.sr-d b{font-size:17px;line-height:1.1}
+.sr-d.on{background:#111;color:#fff}.sr-d.on span{color:rgba(255,255,255,.7)}
+.sr-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sr-m b{font-size:16.5px;font-weight:600;letter-spacing:-.01em}.sr-m small{font-size:13px;color:rgba(0,0,0,.6)}
+.sr-m small svg{width:11px;height:11px;vertical-align:-1px}
+.sr-r{display:flex;align-items:center;gap:4px;font-weight:600;font-size:14px;color:rgba(0,0,0,.65)}
+.hint{font-size:13px;color:var(--sub);text-align:center;margin:14px 0 0}
+.dstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0 0 16px}
+.db{border:0;background:#fff;border-radius:16px;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#111}
+.db span{font-size:12px;color:var(--sub);font-weight:500}.db b{font-size:17px}
+.db.today b{color:var(--orange)}
+.db.sel{background:#111;color:#fff}.db.sel span{color:rgba(255,255,255,.7)}.db.sel.today b{color:#fff}
+.dtitle{font-size:20px;margin:4px 2px 12px}
+.dnote-b{display:flex;align-items:center;gap:8px;background:#fff6c2;color:#4a4200;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:14px;font-weight:500}
+.tcard{background:#fff;border-radius:22px;padding:14px 16px;margin-bottom:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.03)}
+.tcard-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-bottom:6px}.tcard-h small{margin-left:auto;font-weight:500;color:var(--sub);font-size:13px}
+.trow{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--soft)}
+.trow .grow b{display:block;font-size:15.5px}.trow .grow small{color:#6b5fb0;font-size:12px;font-weight:600}
+.trow.me{background:linear-gradient(90deg,rgba(169,157,220,.18),transparent);margin:0 -16px;padding-left:16px;padding-right:16px}
+.tt{font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.tfoot{font-size:13px;color:var(--sub);border-top:1px solid var(--soft);padding-top:10px;margin-top:4px}
+.acts{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:24px}
+.act{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;border:0;border-radius:22px;padding:18px 18px;text-align:left;color:#111}
+.act svg{grid-row:1/3;width:26px;height:26px}
+.act b{font-size:17px;font-weight:600}.act small{font-size:13px;opacity:.7}
+.act.butter{background:var(--butter)}.act.lav{background:var(--lav)}.act.sky{background:var(--sky)}
+h2.sub{font-size:18px;margin:0 2px 10px}
+.rq{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.03)}
+.rq .grow{min-width:0}.rq .grow b{display:block;font-size:15px}.rq .grow small{font-size:13px;color:var(--sub)}
+.xbtn{width:34px;height:34px;border-radius:999px;border:0;background:var(--soft);font-size:18px;flex:none}
+/* barre d'onglets du salarié (comme une application) */
+.sbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;width:min(440px,calc(100% - 20px));display:flex;gap:6px;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:26px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06)}
+.sbar button{flex:1;border:0;background:none;border-radius:20px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:#6e6e73;position:relative}
+.sbar button[aria-current=true]{background:#111;color:#fff}
+.sbar svg{width:22px;height:22px}
+.sbar .badge{position:absolute;top:4px;right:calc(50% - 24px);font-style:normal}
+.vfab{bottom:calc(96px + env(safe-area-inset-bottom))}
+/* page Congés */
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 2px 16px;max-width:640px}
+.ch h1{margin:0}
+.ctabs{width:100%;max-width:640px;display:flex;margin-bottom:18px;overflow-x:auto;scrollbar-width:none}
+.ctabs button{flex:1;justify-content:center;min-height:40px}
+.ctabs .cn{font-style:normal;background:var(--orange);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.cbody{max-width:640px;display:flex;flex-direction:column;gap:12px}
+.rcard{background:#fff;border-radius:22px;padding:16px;box-shadow:0 0 0 .5px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.03)}
+.rc-h{display:flex;align-items:center;gap:12px}.rc-h b{display:block;font-size:16px}.rc-h small{color:var(--sub);font-size:13px}
+.tag2{border-radius:999px;font-size:12px;font-weight:600;padding:5px 10px;white-space:nowrap}.tag2.butter{background:var(--butter)}.tag2.sky{background:var(--sky)}
+.rc-d{margin:12px 0 0;font-size:15px}
+.rc-w{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--orange);font-size:13.5px;font-weight:500}
+.rc-n{margin-top:8px;color:var(--sub);font-size:14px}
+.rc-a{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:14px}.rc-a .btn{justify-content:center;min-height:46px}
+.emptyc{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border-radius:22px;padding:34px 16px;color:var(--sub);text-align:center}
+.emptyc svg{width:28px;height:28px;color:var(--green)}.emptyc b{color:#111;font-size:16px}
+/* compte : choix de l'espace */
+.mi.role .rdot{width:14px;height:14px;border-radius:99px;flex:none}
+.mi.role.lav .rdot{background:var(--lav)}.mi.role.sky .rdot{background:var(--sky)}.mi.role.butter .rdot{background:var(--butter)}
+.mi.role span:nth-child(2){flex:1}
+.mi.role.on{background:#fff;box-shadow:0 0 0 2px #111}
+@media(max-width:760px){
+  .top .rolesw{display:none}
+  .top .brand{font-size:16px!important;gap:8px!important}
+  .stack.big{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+  .stack.big .pcard{min-height:92px;margin:0!important;padding:12px 12px 12px!important;border-radius:20px;justify-content:space-between}
+  .stack.big .pcard .arrow,.stack.big .pcard .lbl{display:none}
+  .stack.big .pcard .num{font-size:15px;font-weight:600;order:2}
+  .stack.big .pcard .ttl{font-size:14px;font-weight:600;letter-spacing:0;margin:0;opacity:.7;order:1}
+  .stack.big .pcard:not(:first-child) .arrow{top:auto}
+  .wrap{padding-left:14px;padding-right:14px}
+  .ctabs button{padding:8px 10px;font-size:13.5px}
+  .hero-t{font-size:36px}
+}
 </style>
 </head>
 <body>
@@ -2065,7 +2157,7 @@ A.account = () => {
 F.pwd = async (f, fd) => { try { await api('/password', { body: { password: fd.get('p') } }); closeM(); toast('Mot de passe changé. Les autres appareils du gérant sont déconnectés.'); } catch (e) { toast(e.message); } };
 A.signout = () => signOut(false);
 /* --- démarrage --- */
-(async function boot() {
+setTimeout(async function boot() {
   if (!SERVER_ON) { auth = { demo: true }; render(); return; }
   const inv = qs.get('invite');
   if (inv) {
@@ -2077,7 +2169,7 @@ A.signout = () => signOut(false);
   }
   if (auth && !auth.demo) { if (!base) base = snapOf(D); render(); connectWs(); pull(); flush(); }
   else { auth = null; render(); checkServer(); }
-})();
+});
 
 /* ===================== v13 : planning simplifié, inspiré de Skello — une barre d'outils, des cartes d'horaires épurées,
    l'effectif et la note du jour dans l'en-tête, la ligne Renfort seulement pendant un glisser ===================== */
@@ -2159,6 +2251,132 @@ cell = function (p, s, d) {
   if (ro) { const mine = here.find((x) => x.pid === ui.me); return '<td>' + (mine ? '<button class="cellbtn" data-a="notes" data-id="' + mine.id + '">' + inner + '</button>' : '<div class="cellbtn">' + inner + '</div>') + '</td>'; }
   return '<td' + drop + '><button class="cellbtn" data-a="cell" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '" aria-label="' + esc(name(p.id) + ', ' + dLong(d) + (here.length ? ', ' + here.map((x) => x.start + ' à ' + x.end).join(', ') : ', ajouter un horaire')) + '">' + inner + '</button></td>';
 };
+
+/* ===================== v14 : application simple pour les salariés (Mon planning / Équipe / Demandes),
+   page Congés par onglets, en-tête mobile allégé ===================== */
+ICON.tUser = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 9h18M8 2v4M16 2v4"/><circle cx="12" cy="15" r="2"/></svg>';
+ICON.tReq = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 4h8M6 8h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M9 14h6M12 11v6"/></svg>';
+ICON.chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+const dRange = (a, b) => (a === b ? dLong(a) : dShort(a) + ' → ' + dShort(b));
+const nDays = (l) => { let n = 0; for (let d = l.start; d <= l.end; d = addDays(d, 1)) if (isOpen(d)) n++; return n; };
+const ST = { wait: ['wait', 'En attente'], ok: ['ok', 'Acceptée'], no: ['no', 'Refusée'] };
+const weekLbl = () => { const a = parse(ui.week), b = parse(addDays(ui.week, 6)); return a.getDate() + (a.getMonth() !== b.getMonth() ? ' ' + MONTHS[a.getMonth()] : '') + ' – ' + b.getDate() + ' ' + MONTHS[b.getMonth()]; };
+const weekNav = () => '<div class="wk"><button class="wk-a" data-a="prev" aria-label="Semaine précédente">' + ICON.left + '</button><b>' + esc(weekLbl()) + '</b><button class="wk-a" data-a="next" aria-label="Semaine suivante">' + ICON.right + '</button></div>';
+
+/* ---------- espace salarié / apprenti ---------- */
+staffView = function () {
+  const p = P(ui.me); if (!p) return '<p class="empty">Aucun employé.</p>';
+  const tab = ['me', 'team', 'req'].includes(ui.staffTab) ? ui.staffTab : 'me';
+  const unread = myNotifs().filter((n) => !n.read).length;
+  const title = { me: 'Bonjour ' + p.first, team: 'Mon équipe', req: 'Mes demandes' }[tab];
+  const head = '<div class="sa-h"><h1>' + esc(title) + '</h1><button class="bell" data-a="notifs" aria-label="Notifications, ' + unread + ' non lues">' + ICON.bell + (unread ? '<span class="badge">' + unread + '</span>' : '') + '</button></div>';
+  const body = tab === 'team' ? staffTeam(p) : tab === 'req' ? staffReq(p) : staffMe(p);
+  const waitN = D.leaves.filter((l) => l.pid === p.id && l.status === 'wait').length + (D.swaps || []).filter((w) => w.status === 'wait' && (w.from === p.id || w.to === p.id)).length;
+  const bar = '<nav class="sbar" aria-label="Menu">' + [['me', 'Planning', ICON.tUser, 0], ['team', 'Équipe', ICON.tTeam, 0], ['req', 'Demandes', ICON.tReq, waitN]].map(([k, l, ic, n]) => '<button data-a="stab" data-v="' + k + '" aria-current="' + (tab === k) + '">' + ic + '<span>' + l + '</span>' + (n ? '<i class="badge">' + n + '</i>' : '') + '</button>').join('') + '</nav>';
+  return '<div class="sapp">' + head + body + '</div>' + bar;
+};
+function staffMe(p) {
+  const t = today(), W = ui.week, days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i)), c = PAL[p.c % PAL.length];
+  const tSh = shiftsOf(p.id, t).filter((x) => x.pub).sort((a, b) => mins(a.start) - mins(b.start))[0], lv = leaveOn(p.id, t), ab = absentOn(p.id, t);
+  const next = D.shifts.filter((x) => x.pid === p.id && x.pub && x.date > t).sort((a, b) => a.date.localeCompare(b.date) || mins(a.start) - mins(b.start))[0];
+  let hero = '<div class="hero" style="--hc:' + c[0] + '"><div class="hero-k">Aujourd’hui · ' + esc(dLong(t)) + '</div>';
+  if (lv) hero += '<div class="hero-t">En congé</div><div class="hero-s">Bonnes vacances !</div>';
+  else if (ab) hero += '<div class="hero-t">Absence signalée</div><div class="hero-s">Ton gérant est prévenu.</div>';
+  else if (tSh) hero += '<div class="hero-t">' + tSh.start + ' – ' + tSh.end + '</div><div class="hero-s">' + esc(SAL(tSh.sid) ? SAL(tSh.sid).name : '') + ' · ' + fmtH(hours(tSh)) + (tSh.pause ? ' · pause ' + tSh.pause + ' min' : '') + '</div>';
+  else hero += '<div class="hero-t">Repos</div><div class="hero-s">' + (next ? 'Prochain horaire : ' + esc(dLong(next.date).toLowerCase()) + ' à ' + next.start : 'Aucun horaire prévu pour l’instant.') + '</div>';
+  if (clocks(p) && !lv && !ab) { const pu = punchOf(p.id, t); hero += !pu ? '<button class="hero-b" data-a="punchin">' + ICON.clock + 'Pointer mon arrivée</button>' : !pu.out ? '<button class="hero-b" data-a="punchout">' + ICON.clock + 'Pointer mon départ <small>arrivée ' + pu.in + '</small></button>' : '<div class="hero-ok">' + ICON.ok + 'Journée pointée : ' + pu.in + ' → ' + pu.out + '</div>'; }
+  hero += '</div>';
+  const wk = D.shifts.filter((x) => x.pid === p.id && monday(x.date) === W && x.pub), tot = wk.reduce((a, x) => a + hours(x), 0);
+  const rows = days.map((d) => {
+    const sh = shiftsOf(p.id, d).filter((x) => x.pub).sort((a, b) => mins(a.start) - mins(b.start)), l = leaveOn(p.id, d), a = absentOn(p.id, d);
+    const dc = '<div class="sr-d' + (d === t ? ' on' : '') + '"><span>' + DAYS[wd(d)] + '</span><b>' + parse(d).getDate() + '</b></div>';
+    if (l || a || !sh.length) return '<div class="srow off">' + dc + '<div class="sr-m"><b>' + (l ? 'Congé' : a ? 'Absence' : isOpen(d) ? 'Repos' : (HOL[d] ? esc(HOL[d]) : 'Fermé')) + '</b></div></div>';
+    return sh.map((x) => { const nn = notesOf(x.id).length; return '<button class="srow" data-a="notes" data-id="' + x.id + '" style="--hc:' + c[0] + ';--hb:' + c[1] + '">' + dc + '<div class="sr-m"><b>' + x.start + ' – ' + x.end + '</b><small>' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + (nn ? ' · ' + ICON.noteS + ' ' + nn : '') + (swapOf(x.id) ? ' · échange demandé' : '') + '</small></div><span class="sr-r">' + fmtH(hours(x)) + ICON.chev + '</span></button>'; }).join('');
+  }).join('');
+  return hero + '<div class="sec-h">' + weekNav() + '<span class="tot">' + fmtH(tot) + '</span></div><div class="slist">' + rows + '</div><p class="hint">Touchez un horaire pour ajouter une note ou demander un échange.</p>';
+}
+A.tday = (d) => { ui.tday = d.d; render(); };
+function staffTeam(p) {
+  const W = ui.week, days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i)), t = today();
+  if (!ui.tday || monday(ui.tday) !== W) ui.tday = days.includes(t) ? t : W;
+  const d = ui.tday;
+  const strip = '<div class="dstrip">' + days.map((x) => '<button class="db' + (x === d ? ' sel' : '') + (x === t ? ' today' : '') + '" data-a="tday" data-d="' + x + '"><span>' + DAYS[wd(x)].slice(0, 1) + '</span><b>' + parse(x).getDate() + '</b></button>').join('') + '</div>';
+  const salons = D.salons.slice().sort((a, b) => (a.id === p.salon ? -1 : b.id === p.salon ? 1 : 0));
+  const cards = salons.map((s) => {
+    if (!isOpen(d)) return '';
+    const sh = D.shifts.filter((x) => x.sid === s.id && x.date === d && x.pub && P(x.pid)).sort((a, b) => mins(a.start) - mins(b.start));
+    const working = new Set(sh.map((x) => x.pid));
+    const offs = D.people.filter((x) => x.salon === s.id && !working.has(x.id));
+    const rows = sh.map((x) => { const q = P(x.pid), ab = absentOn(q.id, d); return '<div class="trow' + (q.id === p.id ? ' me' : '') + '">' + avatar(q, 36) + '<div class="grow"><b>' + esc(q.first) + (q.id === p.id ? ' (moi)' : '') + '</b>' + (q.salon !== s.id ? '<small>Renfort</small>' : '') + '</div>' + (ab ? '<span class="pill ab">Absent</span>' : '<span class="tt">' + x.start + ' – ' + x.end + '</span>') + '</div>'; }).join('');
+    const lvs = offs.filter((x) => leaveOn(x.id, d)).map((x) => x.first), rest = offs.filter((x) => !leaveOn(x.id, d)).map((x) => x.first);
+    return '<div class="tcard"><div class="tcard-h"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + '<small>' + sh.length + ' personne' + (sh.length > 1 ? 's' : '') + '</small></div>' + (rows || '<p class="empty" style="padding:8px 0">Personne de prévu.</p>') + (lvs.length || rest.length ? '<div class="tfoot">' + (lvs.length ? 'En congé : ' + esc(lvs.join(', ')) + (rest.length ? ' · ' : '') : '') + (rest.length ? 'Repos : ' + esc(rest.join(', ')) : '') + '</div>' : '') + '</div>';
+  }).join('');
+  const dn = D.salons.map((s) => dnoteOf(s.id, d)).filter(Boolean);
+  return '<div class="sec-h">' + weekNav() + '</div>' + strip + '<h2 class="dtitle">' + esc(dLong(d)) + (HOL[d] ? ' · ' + esc(HOL[d]) : '') + '</h2>'
+    + dn.map((n) => '<div class="dnote-b">' + ICON.noteS + esc(n.text) + '</div>').join('')
+    + (isOpen(d) ? cards : '<div class="tcard"><p class="empty">Les salons sont fermés ce jour-là.</p></div>');
+}
+function staffReq(p) {
+  const acts = '<div class="acts">'
+    + '<button class="act butter" data-a="newleave" data-p="' + p.id + '">' + ICON.sun + '<b>Demander un congé</b><small>Le gérant valide</small></button>'
+    + '<button class="act lav" data-a="newabs" data-p="' + p.id + '">' + ICON.plus + '<b>Signaler une absence</b><small>Maladie, imprévu…</small></button>'
+    + '<button class="act sky" data-a="newlate" data-p="' + p.id + '">' + ICON.clock.replace('width="16" height="16"', 'width="24" height="24"') + '<b>Prévenir d’un retard</b><small>Le gérant est prévenu</small></button></div>';
+  const items = [];
+  D.leaves.filter((l) => l.pid === p.id).forEach((l) => items.push({ d: l.start, h: (LTYPES[l.type] || 'Congé') + ' · ' + dRange(l.start, l.end), s: nDays(l) + ' jour' + (nDays(l) > 1 ? 's' : ''), st: ST[l.status] || ST.wait }));
+  D.absences.filter((a) => a.pid === p.id).forEach((a) => items.push({ d: a.date, h: 'Absence · ' + dLong(a.date), s: ATYPES[a.type] || '', st: ['ok', 'Signalée'] }));
+  D.lates.filter((a) => a.pid === p.id).forEach((a) => items.push({ d: a.date, h: 'Retard · ' + dLong(a.date), s: fmtMin(a.minutes), st: ['ok', 'Signalé'] }));
+  (D.swaps || []).filter((w) => w.from === p.id || w.to === p.id).forEach((w) => { const a = D.shifts.find((x) => x.id === w.a), b = D.shifts.find((x) => x.id === w.b); const other = w.from === p.id ? w.to : w.from; items.push({ d: (a || b || { date: '' }).date, h: 'Échange avec ' + name(other).split(' ')[0], s: (a ? dShort(a.date) + ' ' + a.start : '') + ' ↔ ' + (b ? dShort(b.date) + ' ' + b.start : ''), st: ST[w.status] || ST.wait }); });
+  items.sort((a, b) => b.d.localeCompare(a.d));
+  return acts + '<h2 class="sub">Historique</h2><div class="slist">' + (items.length ? items.slice(0, 30).map((i) => '<div class="rq"><div class="grow"><b>' + esc(i.h) + '</b><small>' + esc(i.s) + '</small></div><span class="st ' + i.st[0] + '">' + i.st[1] + '</span></div>').join('') : '<p class="empty">Aucune demande pour l’instant.</p>') + '</div>';
+}
+
+/* ---------- gérant : page Congés par onglets ---------- */
+conges = function () {
+  const tab = ui.cTab || 'wait';
+  const wait = D.leaves.filter((l) => l.status === 'wait' && P(l.pid)).sort((a, b) => a.start.localeCompare(b.start));
+  const swaps = (D.swaps || []).filter((w) => w.status === 'wait');
+  const abs = D.absences.filter((a) => P(a.pid)).sort((a, b) => b.date.localeCompare(a.date));
+  const lates = D.lates.filter((a) => P(a.pid)).sort((a, b) => b.date.localeCompare(a.date));
+  const done = D.leaves.filter((l) => l.status !== 'wait' && P(l.pid)).sort((a, b) => b.start.localeCompare(a.start));
+  const upAbs = abs.filter((a) => a.date >= today()).length;
+  const tabs = [['wait', 'À valider', wait.length + swaps.length], ['abs', 'Absences', upAbs], ['late', 'Retards', 0], ['hist', 'Historique', 0]];
+  let body = '';
+  if (tab === 'wait') {
+    body = wait.map((l) => { const p = P(l.pid), s = SAL(p.salon), others = D.leaves.filter((o) => o.id !== l.id && o.status !== 'no' && P(o.pid) && P(o.pid).salon === p.salon && o.start <= l.end && o.end >= l.start).map((o) => P(o.pid).first), n = nDays(l);
+      return '<div class="rcard"><div class="rc-h">' + avatar(p, 40) + '<div class="grow"><b>' + esc(p.first + ' ' + p.last) + '</b><small>' + esc(s ? s.name : '') + '</small></div><span class="tag2 butter">' + esc(LTYPES[l.type] || 'Congé') + '</span></div><div class="rc-d"><b>' + esc(dRange(l.start, l.end)) + '</b> · ' + n + ' jour' + (n > 1 ? 's' : '') + '</div>' + (others.length ? '<div class="rc-w">' + ICON.warn + 'Aussi absent' + (others.length > 1 ? 's' : '') + ' : ' + esc(others.join(', ')) + '</div>' : '') + (l.note ? '<div class="rc-n">« ' + esc(l.note) + ' »</div>' : '') + '<div class="rc-a"><button class="btn" data-a="refuse" data-id="' + l.id + '">Refuser</button><button class="btn blue" data-a="approve" data-id="' + l.id + '">' + ICON.ok + 'Accepter</button></div></div>'; }).join('')
+      + swaps.map((w) => { const a = D.shifts.find((x) => x.id === w.a), b = D.shifts.find((x) => x.id === w.b); return '<div class="rcard"><div class="rc-h">' + (P(w.from) ? avatar(P(w.from), 40) : '') + '<div class="grow"><b>' + esc(name(w.from).split(' ')[0] + ' ↔ ' + name(w.to).split(' ')[0]) + '</b><small>Demande d’échange</small></div><span class="tag2 sky">Échange</span></div><div class="rc-d">' + esc(name(w.from).split(' ')[0]) + ' : <b>' + esc(a ? dShort(a.date) + ' ' + a.start + '–' + a.end : '—') + '</b><br>' + esc(name(w.to).split(' ')[0]) + ' : <b>' + esc(b ? dShort(b.date) + ' ' + b.start + '–' + b.end : '—') + '</b></div><div class="rc-a"><button class="btn" data-a="swapno" data-id="' + w.id + '">Refuser</button><button class="btn blue" data-a="swapok" data-id="' + w.id + '">' + ICON.ok + 'Accepter</button></div></div>'; }).join('');
+    if (!body) body = '<div class="emptyc">' + ICON.ok + '<b>Tout est à jour</b><span>Aucune demande à valider.</span></div>';
+  } else if (tab === 'abs') {
+    body = abs.length ? '<div class="slist">' + abs.map((a) => { const sh = shiftsOf(a.pid, a.date); return '<div class="rq">' + avatar(P(a.pid), 36) + '<div class="grow"><b>' + esc(name(a.pid)) + '</b><small>' + esc(dLong(a.date)) + ' · ' + esc(ATYPES[a.type] || '') + '</small></div>' + (sh.length ? '<button class="btn sm blue" data-a="replace" data-id="' + sh[0].id + '">Remplacer</button>' : '<span class="st ok">Remplacé</span>') + '<button class="xbtn" data-a="delabs" data-id="' + a.id + '" aria-label="Supprimer">×</button></div>'; }).join('') + '</div>' : '<div class="emptyc"><b>Aucune absence</b></div>';
+  } else if (tab === 'late') {
+    body = lates.length ? '<div class="slist">' + lates.map((a) => '<div class="rq">' + avatar(P(a.pid), 36) + '<div class="grow"><b>' + esc(name(a.pid)) + '</b><small>' + esc(dLong(a.date)) + (a.note ? ' · « ' + esc(a.note) + ' »' : '') + '</small></div><span class="st wait">' + fmtMin(a.minutes) + '</span><button class="xbtn" data-a="dellate" data-id="' + a.id + '" aria-label="Supprimer">×</button></div>').join('') + '</div>' : '<div class="emptyc"><b>Aucun retard</b></div>';
+  } else {
+    body = done.length ? '<div class="slist">' + done.map((l) => '<div class="rq">' + avatar(P(l.pid), 36) + '<div class="grow"><b>' + esc(name(l.pid)) + '</b><small>' + esc(dRange(l.start, l.end)) + ' · ' + esc(LTYPES[l.type] || '') + '</small></div><span class="st ' + (l.status === 'ok' ? 'ok' : 'no') + '">' + (l.status === 'ok' ? 'Accepté' : 'Refusé') + '</span></div>').join('') + '</div>' : '<div class="emptyc"><b>Rien pour l’instant</b></div>';
+  }
+  return '<div class="ch"><h1>Congés</h1><button class="btn blue" data-a="addmenu">' + ICON.plus.replace('width="20" height="20"', 'width="18" height="18"') + 'Ajouter</button></div>'
+    + '<div class="seg ctabs" role="tablist">' + tabs.map(([k, l, n]) => '<button data-a="ctab" data-v="' + k + '" aria-pressed="' + (tab === k) + '">' + l + (n ? '<i class="cn">' + n + '</i>' : '') + '</button>').join('') + '</div>'
+    + '<div class="cbody">' + body + '</div>';
+};
+A.ctab = (d) => { ui.cTab = d.v; go(() => render()); };
+A.addmenu = () => openM(mhead('Ajouter') + '<div class="menu">'
+  + '<button class="mi" data-a="newleave">' + ICON.sun + '<span><b>Un congé</b><small>Validé directement</small></span></button>'
+  + '<button class="mi" data-a="newabs">' + ICON.plus + '<span><b>Une absence</b><small>Maladie, imprévu… puis remplacement</small></span></button>'
+  + '<button class="mi" data-a="newlate">' + ICON.clock.replace('width="16" height="16"', 'width="20" height="20"') + '<span><b>Un retard</b><small>Arrivée décalée</small></span></button></div>');
+
+/* ---------- compte (démonstration) : choix de l'espace, utile sur téléphone ---------- */
+const _accountV14 = A.account;
+A.account = function () {
+  if (auth && !auth.demo) return _accountV14();
+  const cur = curRole(), p = ui.mode === 'staff' ? P(ui.me) : null;
+  openM(mhead(p ? p.first + ' ' + p.last : 'Gérant', 'Changer d’espace') + '<div class="menu">'
+    + [['boss', 'Gérant', 'Planning, congés et équipe', 'lav'], ['salarie', 'Salarié', 'Son planning, son équipe, ses demandes', 'sky'], ['apprenti', 'Apprenti', 'Pareil, avec le pointage', 'butter']].map(([k, l, s2, c]) => '<button class="mi role ' + c + (cur === k ? ' on' : '') + '" data-a="swrole" data-v="' + k + '"><span class="rdot"></span><span><b>' + l + '</b><small>' + s2 + '</small></span>' + (cur === k ? ICON.ok : '') + '</button>').join('')
+    + '</div><label class="switch" style="margin-top:16px"><input type="checkbox" data-c="readaloud"' + (readAloud() ? ' checked' : '') + '><span class="grow">Lire les nouvelles notifications à voix haute</span></label>');
+};
+/* le choix d'un espace depuis la feuille du compte la referme */
+const _swroleV14 = A.swrole; A.swrole = function (d, el) { const wasOpen = dlg.open && el && el.classList && el.classList.contains('role'); if (wasOpen && d.v === curRole()) { closeM(); return; } return _swroleV14(d, el); };
+
+const _renderV14 = render;
+render = function (quiet) { _renderV14(quiet); const sb = $app.querySelector('main .sbar'); if (sb) $app.appendChild(sb); };
 
 let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
 </script>
