@@ -641,6 +641,9 @@ body.is-dragging .pl tr.rz{display:table-row}
   .dh{flex-direction:column;align-items:center;gap:0}
   .dh b{font-size:15px;min-width:26px;height:26px;line-height:26px}
 }
+/* v13b : grandes cartes de retour, aussi sur téléphone */
+@media(max-width:760px){.stack.big{display:grid!important}}
+.stack.big{margin-bottom:20px}
 </style>
 </head>
 <body>
@@ -2095,7 +2098,12 @@ planning = function () {
     + '<button class="ibtn" data-a="undo" aria-label="Annuler la dernière action" title="Annuler"' + (undoStack.length ? '' : ' disabled') + '>' + ICON.undo + '</button>'
     + '<button class="ibtn" data-a="more" aria-label="Plus d’actions" title="Plus">' + ICON.dots + '</button>'
     + '<button class="btn blue pub" data-a="publish">' + ICON.send + 'Publier' + (draft ? '<span class="cnt">' + draft + '</span>' : '') + '</button></div></div>';
-  return tb + (isWeek ? weekGrid(shown) : monthGrid(shown));
+  const wkH = D.shifts.filter((x) => monday(x.date) === ui.week && shown.some((y) => y.id === x.sid)).reduce((a, x) => a + hours(x), 0);
+  const waitN = D.leaves.filter((l) => l.status === 'wait').length + (D.swaps || []).filter((w) => w.status === 'wait').length, lateN = D.lates.filter((l) => l.date === today()).length;
+  const stack = '<div class="stack big"><button class="pcard lav" data-a="publish"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">' + (draft ? 'À envoyer à l’équipe' : 'Tout est envoyé') + '</span><span class="num">' + (draft ? draft + ' horaire' + (draft > 1 ? 's' : '') : '✓') + '</span><span class="ttl">Publier</span></button>'
+    + '<button class="pcard sky" data-a="hours"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">Planifiées cette semaine</span><span class="num">' + fmtH(wkH) + '</span><span class="ttl">Heures</span></button>'
+    + '<button class="pcard butter" data-a="tab" data-v="conges"><span class="arrow">' + ICON.arrow + '</span><span class="lbl">' + (lateN ? lateN + ' retard' + (lateN > 1 ? 's' : '') + ' aujourd’hui' : 'Demandes en attente') + '</span><span class="num">' + waitN + ' demande' + (waitN > 1 ? 's' : '') + '</span><span class="ttl">Congés</span></button></div>';
+  return stack + tb + (isWeek ? weekGrid(shown) : monthGrid(shown));
 };
 A.more = () => {
   const isWeek = ui.view === 'week';
