@@ -6,7 +6,7 @@ Site : https://dikengadesign.fr/planning-salons/
 
 ## Fonctions
 
-- **Connexion par code** à 4 chiffres : gérant, salariés, apprentis (codes de démonstration : gérant 0000, salariés 1234 ; à changer dans Équipe).
+- **Connexion** : gérant, salariés, apprentis. Les codes à 4 chiffres sont désactivés pour le moment (mettre `NO_PIN` à `false` dans index.html pour les réactiver).
 - **Planning** semaine et mois, plusieurs salons, horaires en un clic, glisser-déposer au doigt ou à la souris (vers un autre jour ou une autre personne, échange automatique), copie de la semaine passée, publication avec notifications.
 - **Tous les salariés voient le planning de toute l'équipe** (lecture seule, horaires publiés uniquement).
 - **Congés, absences, retards** : demandes, validation, remplacements proposés automatiquement.

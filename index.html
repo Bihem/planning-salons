@@ -1403,6 +1403,12 @@ A.swrole = (d) => {
 };
 A.swpick = (d) => toPin('staff', d.p);
 
+/* ---- connexion sans code (codes désactivés pour le moment : passer NO_PIN à false pour les remettre) ---- */
+const NO_PIN = true;
+function enterAs(role, pid) { closeM(); session = { role, pid: pid || null }; saveSession(); login.step = 'who'; login.code = ''; ui.week = monday(today()); ui.tab = 'planning'; ui.staffTab = 'me'; go(() => render()); }
+const _lwho = A.lwho; A.lwho = (d) => (NO_PIN ? enterAs(d.r, d.p) : _lwho(d));
+const _toPin = toPin; toPin = (role, pid) => (NO_PIN ? enterAs(role, pid) : _toPin(role, pid));
+
 let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
 render();
 </script>
