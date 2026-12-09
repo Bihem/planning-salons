@@ -12,7 +12,9 @@ Site : https://dikengadesign.fr/planning-salons/
 - **Congés, absences, retards** : demandes, validation, remplacements proposés automatiquement.
 - **Pointage** (apprentis, ou toute personne pour qui il est activé) : arrivée et départ, retard détecté automatiquement, correction par le gérant.
 - **Règles horaires** : 10 h/jour, 11 h de repos, 48 h/semaine ; apprentis mineurs : 8 h/jour, 35 h/semaine, 12 h de repos.
-- **Notes** sur chaque horaire, écrites ou dictées.
+- **Sur téléphone, le même planning que sur ordinateur** : toute l'équipe sur la semaine, défilement de côté, première colonne fixe.
+- **Glisser au doigt** : appui long d'une demi-seconde sur un horaire, puis glisser vers un autre jour ou une autre personne (la page défile toute seule au bord de l'écran).
+- **Notes** sur chaque horaire, écrites ou dictées, affichées en clair dans le planning, et **note du jour** par salon (ligne jaune en haut du planning), visible par toute l'équipe.
 - **Assistant vocal** en français (reconnaissance et synthèse vocale du navigateur) : créer un horaire, déclarer une absence ou un retard, pointer, ajouter une note, demander qui travaille, compter les heures, lire les notifications. Chaque modification est confirmée avant d'être enregistrée.
 - **Annuler** après chaque action, transitions fluides (View Transitions), application installable sur téléphone et utilisable hors connexion (PWA).
 

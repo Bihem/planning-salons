@@ -383,6 +383,45 @@ body.is-dragging{cursor:grabbing;user-select:none}
 .tag.pu{background:#e9f7ee;color:#1f7a45}
 .rolechip{display:inline-block;font-size:11px;font-weight:500;background:#111;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 
+/* ===== v6 ===== */
+.sh{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.dragging-src{opacity:.35}
+.nt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;font-size:11.5px;line-height:1.3;color:#4a4200;background:#fff8c9;border-radius:7px;padding:4px 6px;font-weight:400}
+.nt svg{width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+.pl tr.dn th,.pl tr.dn td{background:#fffdf0;padding:5px}
+.dn-l{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#6b6000;font-weight:600}
+.dnb{display:block;width:100%;min-height:30px;border:0;border-radius:8px;background:transparent;color:var(--dim,#aaa);font-size:11.5px;line-height:1.3;text-align:left;padding:5px 6px;white-space:normal;overflow-wrap:anywhere}
+.dnb.has{background:#fff8c9;color:#4a4200}
+button.dnb:not(.has):hover{background:rgba(0,0,0,.04);color:#555}
+.tip{font-size:13px;color:var(--sub);margin:10px 4px 0}
+@media(max-width:760px){
+  .stack,.notice,.legend{display:none}
+  table.pl{min-width:0;width:auto}
+  .pl .who{width:86px;min-width:86px;padding:6px 6px}
+  .pl th,.pl td{padding:3px}
+  .pl td,.pl thead th:not(.who){width:76px;min-width:76px}
+  .pl thead th{padding:8px 2px;font-size:11.5px}
+  .pl thead th b{min-width:24px;height:24px;font-size:13.5px;margin-left:2px}
+  .person{gap:0}.person .ln,.person .rl{display:none}
+  .person b{font-size:13px}.person small{font-size:11px}
+  .sh{white-space:normal;font-size:11px;line-height:1.25;padding:5px 5px 5px 6px;column-gap:2px}
+  .sh span{font-size:10.5px}
+  .why{display:none}
+  .tag{font-size:10px}
+  .cellbtn{min-height:40px;gap:3px}
+  .cellbtn .plus{height:40px;color:#d4d4d8}
+  .pl tr.tot td{font-size:11px}
+  .pl tr.tot .btn{font-size:10.5px;padding:4px 6px;white-space:normal}
+  .dn-l{font-size:11px}
+  .nt{font-size:10.5px;-webkit-line-clamp:2}
+  .sheet{margin:0 -12px;border-radius:14px}
+  .wrap>.bar:first-child>h1{display:none}
+  .wrap>.bar{gap:8px;margin-bottom:12px}
+  .wrap>.bar .seg button{padding:8px 12px;font-size:14px}
+  .wrap>.bar .btn{padding:9px 14px;font-size:14px}
+  .wrap>.bar .round{width:38px;height:38px}
+  .tip{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -869,7 +908,7 @@ function pullStore() {
   syncAt = Date.now();
   const after = session ? myNotifs().filter((x) => !x.read) : [];
   if (session && after.length > before && readAloud()) speak(after[0].text);
-  if (!dlg.open && !drag) render(true);
+  if (!dlg.open && !drag && !tdrag) render(true);
   const s = document.querySelector('.sync'); if (s) { s.classList.remove('flash'); void s.offsetWidth; s.classList.add('flash'); }
 }
 setInterval(() => { const s = document.querySelector('.sync span'); if (s) s.textContent = syncLabel(); }, 15000);
@@ -1229,6 +1268,107 @@ staffView = function () { if (ui.staffTab === 'team') return '<div class="app" s
 /* ---- codes d’accès (page Équipe) ---- */
 function codesCard() { return '<div class="card" style="margin-top:16px"><h2>Codes d’accès</h2><form data-f="bosspin" class="row"><div class="f grow" style="margin:0"><label for="bp">Code du gérant (4 chiffres)</label><input id="bp" name="pin" inputmode="numeric" pattern="\\d{4}" maxlength="4" required value="' + esc(D.bossPin) + '"></div><button class="btn blue" type="submit" style="align-self:flex-end">Enregistrer</button></form><p class="small muted" style="margin:10px 0 0">Le code de chaque salarié se change dans sa fiche (bouton « Modifier »).</p></div>'; }
 F.bosspin = (f, fd) => { const v = String(fd.get('pin')); if (!/^\d{4}$/.test(v)) { toast('Le code doit contenir 4 chiffres.'); return; } D.bossPin = v; save(); toast('Code du gérant enregistré.'); };
+
+/* ===================== v6 : sur téléphone, le même planning que sur ordinateur, glisser au doigt, notes sur le planning ===================== */
+D.dnotes = D.dnotes || [];
+const dnoteOf = (sid, date) => (D.dnotes || []).find((n) => n.sid === sid && n.date === date);
+/* Le téléphone affiche la semaine entière avec toute l'équipe, comme l'ordinateur */
+dayList = (shown) => weekGrid(shown);
+weekGrid = function (shown) {
+  D.dnotes = D.dnotes || [];
+  const W = ui.week, days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i)), t = today();
+  const head = '<thead><tr><th class="who">Équipe</th>' + days.map((d) => '<th class="' + (d === t ? 'today' : '') + '">' + DAYS[wd(d)] + '<b>' + parse(d).getDate() + '</b>' + (HOL[d] ? '<div class="hol">' + esc(HOL[d]) + '</div>' : '') + '</th>').join('') + '</tr></thead>';
+  const body = shown.map((s) => {
+    const anyNote = days.some((d) => dnoteOf(s.id, d));
+    const notesRow = (!RO() || anyNote) ? '<tr class="dn"><th class="who"><span class="dn-l">' + ICON.note + 'Notes du jour</span></th>' + days.map((d) => { const n = dnoteOf(s.id, d); if (RO()) return '<td>' + (n ? '<div class="dnb has">' + esc(n.text) + '</div>' : '') + '</td>'; return '<td><button class="dnb' + (n ? ' has' : '') + '" data-a="dnote" data-s="' + s.id + '" data-d="' + d + '" aria-label="' + esc((n ? 'Modifier la note du ' : 'Ajouter une note pour ') + dLong(d)) + '">' + (n ? esc(n.text) : '+ note') + '</button></td>'; }).join('') + '</tr>' : '';
+    const ppl = D.people.filter((p) => p.salon === s.id);
+    const rows = ppl.map((p) => { const tot = weekHours(p.id, W); return '<tr><th class="who"><div class="person">' + avatar(p) + '<div><b>' + esc(p.first) + '<span class="ln"> ' + esc(p.last) + '</span></b><small class="' + (tot > p.hours ? 'over' : '') + '">' + (roleLbl(p) ? '<span class="rl">' + roleLbl(p) + ' · </span>' : '') + fmtH(tot) + '<span class="ln"> / ' + p.hours + 'h</span></small></div></div></th>' + days.map((d) => cell(p, s, d)).join('') + '</tr>'; }).join('') || '<tr><td colspan="8" class="empty" style="padding:16px">Personne dans ce salon. Ajoutez des employés dans l’onglet Équipe.</td></tr>';
+    const tot = '<tr class="tot"><th class="who">Heures · présents</th>' + days.map((d) => { if (!isOpen(d)) return '<td></td>'; const n = present(s.id, d), h = D.shifts.filter((x) => x.sid === s.id && x.date === d).reduce((a, x) => a + hours(x), 0); return '<td>' + fmtH(h) + ' · <span class="' + (n < s.min ? 'low' : '') + '">' + n + '/' + s.min + '</span>' + (n < s.min && !RO() ? '<div><button class="btn ghost sm" data-a="replaceday" data-s="' + s.id + '" data-d="' + d + '">Trouver quelqu’un</button></div>' : '') + '</td>'; }).join('') + '</tr>';
+    return (shown.length > 1 ? '<tr class="grp"><th colspan="8"><span class="dot" style="background:' + s.color + ';margin-right:8px"></span>' + esc(s.name) + '</th></tr>' : '') + notesRow + rows + tot;
+  }).join('');
+  return '<div class="sheet"><div class="scroll" id="plscroll"><table class="pl">' + head + '<tbody>' + body + '</tbody></table></div></div>'
+    + (RO() ? '' : '<p class="tip">Pour déplacer un horaire : ' + (('ontouchstart' in window) ? 'gardez le doigt appuyé dessus une demi-seconde, puis faites-le glisser' : 'faites-le glisser avec la souris') + ' vers un autre jour ou une autre personne.</p>')
+    + '<p class="legend"><span><i style="background:#dbeafe;border-left:3px solid #93c5fd"></i>Publié</span><span><i style="background:#fff;border:1.5px dashed #93c5fd"></i>Pas encore publié</span><span><i style="background:#fff8c9"></i>Note</span><span><i style="background:#e8f7ee"></i>Congé</span><span><i style="background:var(--red-bg)"></i>Absent</span><span><i style="box-shadow:0 0 0 2px var(--orange)"></i>À vérifier</span></p>';
+};
+/* Les notes s'affichent en clair dans la case de l'horaire */
+cell = function (p, s, d) {
+  const lv = leaveOn(p.id, d), ab = absentOn(p.id, d);
+  const list = shiftsOf(p.id, d).sort((a, b) => mins(a.start) - mins(b.start));
+  const here = list.filter((x) => x.sid === s.id), away = list.filter((x) => x.sid !== s.id);
+  if (!isOpen(d) && !here.length) return '<td class="closed">' + (HOL[d] ? 'Férié' : 'Fermé') + '</td>';
+  let inner = here.map((x) => { const pb = problems(x), c = pal(x.pid), nl = notesOf(x.id); return '<span class="sh' + (x.pub ? '' : ' draft') + (pb.length ? ' warn' : '') + '" data-drag="' + x.id + '" style="background:' + c[0] + ';border-color:' + c[1] + ';color:' + c[2] + '">' + x.start + ' - ' + x.end + '<span>' + fmtH(hours(x)) + '</span></span>' + (nl.length ? '<span class="nt">' + ICON.note + esc(nl[nl.length - 1].text) + (nl.length > 1 ? ' (+' + (nl.length - 1) + ')' : '') + '</span>' : '') + (pb.length && !RO() ? '<span class="why">' + esc(pb[0]) + '</span>' : ''); }).join('');
+  inner += away.map((x) => '<span class="tag">' + esc(SAL(x.sid) ? SAL(x.sid).name : '') + ' · ' + x.start + '</span>').join('');
+  if (lv) inner += '<span class="tag lv">' + (lv.type === 'cp' ? 'Congé' : esc(LTYPES[lv.type])) + '</span>';
+  if (ab) inner += '<span class="tag ab">Absent</span>';
+  const lt = lateOn(p.id, d); if (lt) inner += '<span class="tag late">Retard ' + fmtMin(lt.minutes) + '</span>';
+  const pu = punchOf(p.id, d); if (pu) inner += '<span class="tag pu">Pointé ' + pu.in + (pu.out ? ' → ' + pu.out : '') + '</span>';
+  if (!here.length && !lv && !ab && !RO()) inner += '<span class="plus" aria-hidden="true">+</span>';
+  if (RO()) { const mine = here.find((x) => x.pid === ui.me); return '<td>' + (mine ? '<button class="cellbtn" data-a="notes" data-id="' + mine.id + '">' + inner + '</button>' : '<div class="cellbtn">' + inner + '</div>') + '</td>'; }
+  return '<td data-drop="1" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '"><button class="cellbtn" data-a="cell" data-p="' + p.id + '" data-s="' + s.id + '" data-d="' + d + '" aria-label="' + esc(name(p.id) + ', ' + dLong(d) + (here.length ? ', ' + here.map((x) => x.start + ' à ' + x.end).join(', ') : ', ajouter un horaire')) + '">' + inner + '</button></td>';
+};
+/* Note du jour pour toute l'équipe d'un salon */
+A.dnote = (d) => {
+  const n = dnoteOf(d.s, d.d), mic = ICON.mic.replace('width="24" height="24"', 'width="20" height="20"');
+  openM(mhead('Note du jour', (SAL(d.s) ? SAL(d.s).name + ' · ' : '') + dLong(d.d) + ' · visible par toute l’équipe')
+    + '<form data-f="dnote" data-s="' + d.s + '" data-d="' + d.d + '" style="margin-top:14px"><div class="note-form"><textarea id="dnt" name="text" rows="3" maxlength="400" placeholder="Ex. : livraison des produits à 10 h, réunion à 13 h…" aria-label="Note du jour">' + esc(n ? n.text : '') + '</textarea><button type="button" class="mic" data-a="dictate" data-target="dnt" aria-label="Dicter la note">' + mic + '</button></div>'
+    + '<div class="row" style="margin-top:14px">' + (n ? '<button type="button" class="btn" data-a="deldnote" data-id="' + n.id + '">Supprimer</button>' : '') + '<span class="grow"></span><button class="btn blue" type="submit">Enregistrer</button></div></form>');
+  setTimeout(() => { const ta = document.getElementById('dnt'); if (ta && !('ontouchstart' in window)) ta.focus(); }, 60);
+};
+F.dnote = (f, fd) => {
+  const text = String(fd.get('text') || '').trim(), sid = f.dataset.s, date = f.dataset.d;
+  snap(); D.dnotes = D.dnotes || [];
+  const n = dnoteOf(sid, date);
+  if (!text) { D.dnotes = D.dnotes.filter((x) => x !== n); }
+  else if (n) Object.assign(n, { text, at: Date.now() });
+  else D.dnotes.push({ id: uid(), sid, date, text, by: 'Gérant', at: Date.now() });
+  if (text) new Set(D.shifts.filter((x) => x.sid === sid && x.date === date && x.pub).map((x) => x.pid)).forEach((pid) => notify(pid, 'Note pour le ' + dLong(date).toLowerCase() + ' : ' + text, 'cal'));
+  save(); closeM(); render(true); toast(text ? 'Note enregistrée.' : 'Note supprimée.', true);
+};
+A.deldnote = (d) => { snap(); D.dnotes = (D.dnotes || []).filter((x) => x.id !== d.id); save(); closeM(); render(true); toast('Note supprimée.', true); };
+/* Glisser au doigt : appui long (≈ 0,3 s) puis glisser, la page ne défile plus pendant le déplacement */
+let tdrag = null, tloop = 0;
+function tEnd(cancel) {
+  if (!tdrag) return; const d = tdrag; tdrag = null; clearTimeout(d.timer); cancelAnimationFrame(tloop);
+  if (!d.on) return;
+  eatClick = true; setTimeout(() => { eatClick = false; }, 400);
+  d.g.remove(); d.el.classList.remove('dragging-src'); document.body.classList.remove('is-dragging');
+  if (d.target) { d.target.classList.remove('drop-on'); if (!cancel) moveShift(d.id, d.target.dataset); }
+}
+function tTarget() {
+  const d = tdrag; if (!d || !d.on) return;
+  d.g.style.left = d.cx + 'px'; d.g.style.top = (d.cy - 30) + 'px';
+  const el = document.elementFromPoint(d.cx, d.cy), dz = el && el.closest('[data-drop]');
+  if (dz !== d.target) { if (d.target) d.target.classList.remove('drop-on'); d.target = dz; if (dz) dz.classList.add('drop-on'); }
+}
+function tAuto() {
+  const d = tdrag; if (!d || !d.on) return;
+  const sc = document.getElementById('plscroll');
+  if (sc) { const r = sc.getBoundingClientRect(), left = r.left + 110; if (d.cx < left + 30) sc.scrollLeft -= 9; else if (d.cx > r.right - 40) sc.scrollLeft += 9; }
+  if (d.cy < 90) window.scrollBy(0, -9); else if (d.cy > window.innerHeight - 110) window.scrollBy(0, 9);
+  tTarget(); tloop = requestAnimationFrame(tAuto);
+}
+document.addEventListener('touchstart', (e) => {
+  if (e.touches.length !== 1) { tEnd(true); return; }
+  const el = e.target.closest('[data-drag]'); if (!el || RO() || dlg.open) return;
+  drag = null; /* le doigt est géré ici, pas par la souris */
+  const t = e.touches[0];
+  tdrag = { id: el.dataset.drag, el, x: t.clientX, y: t.clientY, cx: t.clientX, cy: t.clientY, on: false, target: null };
+  tdrag.timer = setTimeout(() => {
+    const d = tdrag; if (!d) return; d.on = true;
+    const g = d.el.cloneNode(true); g.classList.add('drag-ghost'); g.style.width = Math.max(d.el.offsetWidth, 70) + 'px'; document.body.appendChild(g); d.g = g;
+    d.el.classList.add('dragging-src'); document.body.classList.add('is-dragging');
+    if (navigator.vibrate) navigator.vibrate(15);
+    tTarget(); tloop = requestAnimationFrame(tAuto);
+  }, 300);
+}, { passive: true });
+document.addEventListener('touchmove', (e) => {
+  if (!tdrag) return; const t = e.touches[0];
+  if (!tdrag.on) { if (Math.hypot(t.clientX - tdrag.x, t.clientY - tdrag.y) > 10) { clearTimeout(tdrag.timer); tdrag = null; } return; }
+  e.preventDefault(); tdrag.cx = t.clientX; tdrag.cy = t.clientY;
+}, { passive: false });
+document.addEventListener('touchend', (e) => { if (tdrag && tdrag.on) e.preventDefault(); tEnd(false); }, { passive: false });
+document.addEventListener('touchcancel', () => tEnd(true));
+document.addEventListener('contextmenu', (e) => { if (e.target.closest('[data-drag]')) e.preventDefault(); });
 
 let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
 render();
