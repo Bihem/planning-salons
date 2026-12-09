@@ -485,6 +485,22 @@ body{overscroll-behavior-y:none}
   .appnav button svg{width:20px;height:20px}
   .modal .btn{min-height:46px}
 }
+/* ===== v9 : un planning par salon ===== */
+.salon-sheet{margin-bottom:18px;border-top:4px solid var(--sc)}
+.pl thead th.sname{font-weight:700;color:#111;font-size:15px;text-align:left}
+.pl thead th.sname .dot{width:10px;height:10px;margin-right:8px;vertical-align:1px}
+.pl tr.guest th,.pl tr.guest td{background:#fafaf7}
+.rf{color:#6b5fb0;font-weight:600}
+.pl tr.rz th,.pl tr.rz td{padding:4px;background:#fff}
+.rz-l{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);font-weight:600}
+.rzb{border:1.5px dashed #d4d4d0;border-radius:9px;min-height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#b0b0aa;transition:background .15s ease,border-color .15s ease}
+body.is-dragging .rzb{border-color:var(--sc,#111);color:#111;background:rgba(169,157,220,.12)}
+.pl tr.rz td.drop-on .rzb{background:var(--sc,#a99ddc);color:#111;border-style:solid}
+@media(max-width:760px){
+  .pl thead th.sname{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .salon-sheet{margin:0 -12px 14px}
+  .rf{font-size:10.5px}
+}
 </style>
 </head>
 <body>
@@ -1472,6 +1488,52 @@ render = function (quiet) {
   const cg = $app.querySelector('.appnav [data-a="newleave"]'); if (cg && !cg.querySelector('span')) cg.insertAdjacentHTML('beforeend', '<span>Congé</span>');
   const an = $app.querySelector('main .appnav'); if (an && isMobile()) $app.appendChild(an); /* hors de la zone animée, pour rester collée en bas */
   const hm = $app.querySelector('.appnav .home'); if (hm && !hm.querySelector('span')) { const t = [...hm.childNodes].find((n) => n.nodeType === 3); if (t) { const sp = document.createElement('span'); sp.textContent = t.textContent; t.replaceWith(sp); } }
+};
+
+/* ===================== v9 : un planning par salon (avec ses dates), renforts d'un salon à l'autre ===================== */
+try { if (!localStorage.getItem(KEY + '-v9')) { ui.salon = 'all'; saveUi(); localStorage.setItem(KEY + '-v9', '1'); } } catch (e) {}
+weekGrid = function (shown) {
+  D.dnotes = D.dnotes || [];
+  const W = ui.week, days = [0, 1, 2, 3, 4, 5, 6].map((i) => addDays(W, i)), t = today();
+  const multi = D.salons.length > 1;
+  const sheets = shown.map((s) => {
+    const head = '<thead><tr><th class="who sname"><span class="dot" style="background:' + s.color + '"></span>' + esc(s.name) + '</th>' + days.map((d) => '<th class="' + (d === t ? 'today' : '') + '">' + DAYS[wd(d)] + '<b>' + parse(d).getDate() + '</b>' + (HOL[d] ? '<div class="hol">' + esc(HOL[d]) + '</div>' : '') + '</th>').join('') + '</tr></thead>';
+    const anyNote = days.some((d) => dnoteOf(s.id, d));
+    const notesRow = (!RO() || anyNote) ? '<tr class="dn"><th class="who"><span class="dn-l">' + ICON.note + 'Notes du jour</span></th>' + days.map((d) => { const n = dnoteOf(s.id, d); if (RO()) return '<td>' + (n ? '<div class="dnb has">' + esc(n.text) + '</div>' : '') + '</td>'; return '<td><button class="dnb' + (n ? ' has' : '') + '" data-a="dnote" data-s="' + s.id + '" data-d="' + d + '" aria-label="' + esc((n ? 'Modifier la note du ' : 'Ajouter une note pour ') + dLong(d)) + '">' + (n ? esc(n.text) : '+ note') + '</button></td>'; }).join('') + '</tr>' : '';
+    const home = D.people.filter((p) => p.salon === s.id);
+    const guestIds = [...new Set(D.shifts.filter((x) => x.sid === s.id && monday(x.date) === W && P(x.pid) && P(x.pid).salon !== s.id && (x.pub || !RO())).map((x) => x.pid))];
+    const row = (p, guest) => { const tot = weekHours(p.id, W); const from = SAL(p.salon); return '<tr' + (guest ? ' class="guest"' : '') + '><th class="who"><div class="person">' + avatar(p) + '<div><b>' + esc(p.first) + '<span class="ln"> ' + esc(p.last) + '</span></b><small class="' + (tot > p.hours && !guest ? 'over' : '') + '">' + (guest ? '<span class="rf">Renfort · ' + esc(from ? from.name : '') + '</span>' : (roleLbl(p) ? '<span class="rl">' + roleLbl(p) + ' · </span>' : '') + fmtH(tot) + '<span class="ln"> / ' + p.hours + 'h</span>') + '</small></div></div></th>' + days.map((d) => { const c = cell(p, s, d); return guest ? c.replace(/<span class="tag( late| pu)?">[^<]*<\/span>/g, '').replace(/<td class="closed">[^<]*<\/td>/, '<td class="closed"></td>') : c; }).join('') + '</tr>'; };
+    const rows = (home.map((p) => row(p, false)).join('') || '<tr><td colspan="8" class="empty" style="padding:16px">Personne dans ce salon. Ajoutez des employés dans l’onglet Équipe.</td></tr>') + guestIds.map((id) => row(P(id), true)).join('');
+    const zone = (multi && !RO()) ? '<tr class="rz"><th class="who"><span class="rz-l">' + ICON.swap + 'Renfort</span></th>' + days.map((d) => isOpen(d) ? '<td data-drop="1" data-s="' + s.id + '" data-d="' + d + '"><div class="rzb">Glisser ici</div></td>' : '<td class="closed"></td>').join('') + '</tr>' : '';
+    const tot = '<tr class="tot"><th class="who">Heures · présents</th>' + days.map((d) => { if (!isOpen(d)) return '<td></td>'; const n = present(s.id, d), h = D.shifts.filter((x) => x.sid === s.id && x.date === d).reduce((a, x) => a + hours(x), 0); return '<td>' + fmtH(h) + ' · <span class="' + (n < s.min ? 'low' : '') + '">' + n + '/' + s.min + '</span>' + (n < s.min && !RO() ? '<div><button class="btn ghost sm" data-a="replaceday" data-s="' + s.id + '" data-d="' + d + '">Trouver quelqu’un</button></div>' : '') + '</td>'; }).join('') + '</tr>';
+    return '<div class="sheet salon-sheet" style="--sc:' + s.color + '"><div class="scroll plsync"><table class="pl">' + head + '<tbody>' + notesRow + rows + zone + tot + '</tbody></table></div></div>';
+  }).join('');
+  const touch = 'ontouchstart' in window;
+  return sheets
+    + (RO() ? '' : '<p class="tip">Pour déplacer un horaire : ' + (touch ? 'gardez le doigt appuyé dessus une demi-seconde, puis faites-le glisser' : 'faites-le glisser avec la souris') + ' vers un autre jour, une autre personne' + (multi ? ', ou vers la ligne « Renfort » d’un autre salon pour y envoyer le salarié' : '') + '.</p>')
+    + '<p class="legend"><span><i style="background:#dbeafe;border-left:3px solid #93c5fd"></i>Publié</span><span><i style="background:#fff;border:1.5px dashed #93c5fd"></i>Pas encore publié</span><span><i style="background:#fff8c9"></i>Note</span><span><i style="background:#e8f7ee"></i>Congé</span><span><i style="background:var(--red-bg)"></i>Absent</span><span><i style="box-shadow:0 0 0 2px var(--orange)"></i>À vérifier</span></p>';
+};
+/* message clair quand un salarié change de salon */
+const _moveShift9 = moveShift;
+moveShift = function (id, t) {
+  const sh = D.shifts.find((x) => x.id === id); const before = sh && sh.sid;
+  _moveShift9(id, t);
+  const after = D.shifts.find((x) => x.id === id);
+  if (after && before && after.sid !== before) { const p = P(after.pid); toast((p ? p.first : '') + ' travaillera au ' + SAL(after.sid).name + ' le ' + dLong(after.date).toLowerCase() + (p && p.salon !== after.sid ? ' (renfort)' : '') + '.', true); }
+};
+/* défilement horizontal synchronisé : les jours restent alignés d'un salon à l'autre */
+let syncing = false;
+document.addEventListener('scroll', (e) => {
+  const el = e.target; if (!(el instanceof Element) || !el.classList.contains('plsync') || syncing) return;
+  syncing = true; document.querySelectorAll('.plsync').forEach((o) => { if (o !== el) o.scrollLeft = el.scrollLeft; }); requestAnimationFrame(() => { syncing = false; });
+}, true);
+/* défilement automatique pendant le glisser au doigt : la grille sous le doigt */
+tAuto = function () {
+  const d = tdrag; if (!d || !d.on) return;
+  const under = document.elementFromPoint(d.cx, d.cy), sc = (under && under.closest('.scroll')) || d.el.closest('.scroll');
+  if (sc) { const r = sc.getBoundingClientRect(); if (d.cx < r.left + 120) sc.scrollLeft -= 9; else if (d.cx > r.right - 40) sc.scrollLeft += 9; }
+  if (d.cy < 90) window.scrollBy(0, -10); else if (d.cy > window.innerHeight - 120) window.scrollBy(0, 10);
+  tTarget(); tloop = requestAnimationFrame(tAuto);
 };
 
 let wasM = isMobile(); window.addEventListener('resize', () => { const m = isMobile(); if (m !== wasM) { wasM = m; render(); } });
