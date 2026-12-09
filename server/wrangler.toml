@@ -1,0 +1,16 @@
+name = "planning-salons-api"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+account_id = "94fe63871b4834afccdc1148df91b4a2"
+workers_dev = true
+
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "PlanningStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PlanningStore"]
+
+[vars]
+ALLOWED_ORIGINS = "https://dikengadesign.fr,https://bihem.github.io,http://localhost:8788,null"
