@@ -1787,6 +1787,8 @@ A.notifs = function () { const unread = myNotifs().filter((n) => !n.read).length
 
 /* ===================== v12 : serveur Cloudflare — données partagées entre tous les appareils, temps réel,
    comptes (gérant : mot de passe ; salariés : lien personnel), hors connexion avec envoi au retour d'Internet ===================== */
+/* Serveur et connexion désactivés le temps de finir le logiciel : passer à true pour les remettre. */
+const SERVER_ON = false;
 const API_DEFAULT = 'https://planning-salons-api.talseumeclothes.workers.dev';
 const qs = new URLSearchParams(location.search);
 if (qs.get('api')) { try { localStorage.setItem(KEY + '-api', qs.get('api')); } catch (e) {} }
@@ -1971,6 +1973,7 @@ F.pwd = async (f, fd) => { try { await api('/password', { body: { password: fd.g
 A.signout = () => signOut(false);
 /* --- démarrage --- */
 (async function boot() {
+  if (!SERVER_ON) { auth = { demo: true }; render(); return; }
   const inv = qs.get('invite');
   if (inv) {
     history.replaceState(null, '', location.pathname);
